@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Módulo 02 - Materiais e Equipamentos. Escola Virtual de Arte de Acampar dos Embaixadores do Rei.">
+
+    <title>Módulo 02 | Materiais e Equipamentos - Arte de Acampar ER</title>
+
+    <link rel="stylesheet" href="../../css/acamp_er.css">
+    <link rel="stylesheet" href="../../css/componentes.css">
+    <link rel="stylesheet" href="../../css/responsivo.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --azul-principal: #102B49;
+            --azul-secundario: #183D61;
+            --azul-claro: #294F70;
+            --dourado: #C5A15B;
+            --dourado-claro: #E0C98F;
+            --creme: #F5F3EE;
+            --branco: #FFFFFF;
+            --texto: #263442;
+            --cinza: #687583;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--creme);
+            color: var(--texto);
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .cabecalho-modulo {
+            background: var(--azul-principal);
+            color: var(--branco);
+            padding: 22px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            border-bottom: 4px solid var(--dourado);
+        }
+
+        .identidade {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .identidade img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .identidade h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .identidade p {
+            margin: 4px 0 0;
+            color: var(--dourado-claro);
+            font-size: 0.8rem;
+        }
+
+        .botao-voltar {
+            color: var(--branco);
+            border: 1px solid var(--dourado);
+            padding: 10px 18px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+
+        .botao-voltar:hover {
+            background: var(--dourado);
+            color: var(--azul-principal);
+        }
+
+        .banner-modulo {
+            background: linear-gradient(120deg, #102B49, #294F70);
+            color: var(--branco);
+            padding: 65px 8%;
+            text-align: center;
+            border-bottom: 5px solid var(--dourado);
+        }
+
+        .numero-modulo {
+            display: inline-block;
+            color: var(--dourado-claro);
+            border: 1px solid var(--dourado);
+            padding: 7px 22px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .banner-modulo h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            margin: 10px 0;
+        }
+
+        .banner-modulo p {
+            max-width: 750px;
+            margin: 15px auto 0;
+            color: #E8EDF2;
+        }
+
+        .conteudo {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 22px;
+        }
+
+        .secao {
+            background: var(--branco);
+            padding: 30px;
+            margin-bottom: 28px;
+            border-radius: 9px;
+            border-left: 5px solid var(--dourado);
+            box-shadow: 0 3px 14px rgba(16, 43, 73, 0.07);
+        }
+
+        .secao h3 {
+            color: var(--azul-principal);
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        .secao h4 {
+            color: var(--azul-secundario);
+            margin-bottom: 8px;
+        }
+
+        .destaque {
+            background: #F5F3EE;
+            border-left: 4px solid var(--azul-claro);
+            padding: 18px 22px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .grade-equipamentos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .card-equipamento {
+            background: #F8F7F3;
+            border: 1px solid #E5E1D8;
+            border-radius: 8px;
+            padding: 22px;
+            transition: 0.3s;
+        }
+
+        .card-equipamento:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 5px 15px rgba(16, 43, 73, 0.10);
+        }
+
+        .icone-equipamento {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .card-equipamento h4 {
+            color: var(--azul-principal);
+            margin: 5px 0 10px;
+        }
+
+        .card-equipamento p {
+            font-size: 0.93rem;
+            margin: 0;
+        }
+
+        .lista-conteudo {
+            padding-left: 22px;
+        }
+
+        .lista-conteudo li {
+            margin-bottom: 10px;
+        }
+
+        .etapas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 22px;
+        }
+
+        .etapa {
+            background: var(--azul-principal);
+            color: var(--branco);
+            padding: 20px;
+            border-radius: 7px;
+            text-align: center;
+        }
+
+        .etapa strong {
+            display: block;
+            color: var(--dourado-claro);
+            font-family: 'Cinzel', serif;
+            margin-bottom: 8px;
+        }
+
+        .etapa span {
+            font-size: 0.9rem;
+        }
+
+        .alerta-seguranca {
+            background: #FFF8E8;
+            border: 1px solid #E0C98F;
+            border-left: 5px solid var(--dourado);
+            padding: 22px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .alerta-seguranca strong {
+            color: var(--azul-principal);
+        }
+
+        .reflexao {
+            background: var(--azul-principal);
+            color: var(--branco);
+            text-align: center;
+            padding: 35px;
+            border-radius: 8px;
+        }
+
+        .reflexao h3 {
+            color: var(--dourado-claro);
+        }
+
+        .reflexao p {
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        .versiculo {
+            text-align: center;
+            padding: 25px;
+            color: var(--azul-principal);
+            font-family: 'Cinzel', serif;
+            font-size: 1.05rem;
+        }
+
+        .acoes-modulo {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 40px 0;
+        }
+
+        .botao-acao {
+            background: var(--azul-principal);
+            color: var(--branco);
+            padding: 13px 25px;
+            border-radius: 5px;
+            border: 1px solid var(--azul-principal);
+            cursor: pointer;
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .botao-acao:hover {
+            background: var(--dourado);
+            border-color: var(--dourado);
+            color: var(--azul-principal);
+        }
+
+        .rodape-modulo {
+            background: var(--azul-principal);
+            color: var(--branco);
+            text-align: center;
+            padding: 25px;
+            border-top: 4px solid var(--dourado);
+            font-size: 0.85rem;
+        }
+
+        .rodape-modulo p {
+            margin: 5px;
+        }
+
+        @media (max-width: 650px) {
+            .cabecalho-modulo {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .identidade {
+                flex-direction: column;
+            }
+
+            .banner-modulo {
+                padding: 45px 20px;
+            }
+
+            .secao {
+                padding: 22px;
+            }
+
+            .acoes-modulo {
+                flex-direction: column;
+            }
+
+            .botao-acao {
+                width: 100%;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .cabecalho-modulo {
+                background: white;
+                color: var(--azul-principal);
+                border-bottom: 2px solid var(--dourado);
+            }
+
+            .botao-voltar,
+            .acoes-modulo {
+                display: none;
+            }
+
+            .banner-modulo {
+                background: white;
+                color: var(--azul-principal);
+                border-bottom: 2px solid var(--dourado);
+                padding: 25px;
+            }
+
+            .banner-modulo p {
+                color: var(--texto);
+            }
+
+            .secao {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+
+            .rodape-modulo {
+                background: white;
+                color: var(--azul-principal);
+            }
+
+            .card-equipamento,
+            .etapa {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho-modulo">
+
+        <div class="identidade">
+
+            <img src="../../imagens/identidade-er/insignia-er.png"
+                alt="Insígnia oficial dos Embaixadores do Rei">
+
+            <div>
+                <h1>EMBAIXADORES DO REI</h1>
+                <p>ESCOLA VIRTUAL DE ARTE DE ACAMPAR</p>
+            </div>
+
+        </div>
+
+        <a href="../../acamp_er.html" class="botao-voltar">
+            ← Página Inicial
+        </a>
+
+    </header>
+
+
+    <!-- BANNER -->
+
+    <section class="banner-modulo">
+
+        <span class="numero-modulo">MÓDULO 02</span>
+
+        <h2>Materiais e Equipamentos</h2>
+
+        <p>
+            Conhecer os materiais, compreender suas finalidades,
+            aprender a utilizá-los corretamente e desenvolver
+            responsabilidade na organização e conservação dos equipamentos.
+        </p>
+
+    </section>
+
+
+    <main class="conteudo">
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="secao">
+
+            <h3>1. Apresentação do Módulo</h3>
+
+            <p>
+                Uma atividade de acampamento exige preparação. Antes de
+                partir, é necessário conhecer os materiais que serão
+                utilizados, compreender sua finalidade e verificar se
+                estão em condições adequadas de uso.
+            </p>
+
+            <p>
+                Os equipamentos não são simples acessórios. Cada um
+                desempenha uma função importante na organização,
+                no conforto e na segurança dos participantes.
+            </p>
+
+            <div class="destaque">
+
+                <strong>Princípio fundamental:</strong>
+
+                <p>
+                    Um bom acampante não é aquele que possui muitos
+                    equipamentos, mas aquele que conhece os materiais
+                    necessários, sabe utilizá-los e cuida deles com
+                    responsabilidade.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- OBJETIVOS -->
+
+        <section class="secao">
+
+            <h3>2. Objetivos de Aprendizagem</h3>
+
+            <p>Ao concluir este módulo, o Embaixador deverá ser capaz de:</p>
+
+            <ul class="lista-conteudo">
+
+                <li>Identificar os principais materiais utilizados em acampamentos.</li>
+
+                <li>Compreender a finalidade dos diferentes equipamentos.</li>
+
+                <li>Distinguir materiais individuais e coletivos.</li>
+
+                <li>Reconhecer a importância da conservação dos equipamentos.</li>
+
+                <li>Participar da preparação e organização de materiais.</li>
+
+                <li>Identificar cuidados básicos de segurança durante o uso.</li>
+
+                <li>Desenvolver responsabilidade com os recursos disponíveis.</li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- CLASSIFICAÇÃO -->
+
+        <section class="secao">
+
+            <h3>3. Classificação dos Materiais</h3>
+
+            <p>
+                Os materiais utilizados em um acampamento podem ser
+                classificados de acordo com sua finalidade e com a
+                maneira como são utilizados.
+            </p>
+
+            <div class="grade-equipamentos">
+
+                <article class="card-equipamento">
+
+                    <div class="icone-equipamento">🎒</div>
+
+                    <h4>Materiais Individuais</h4>
+
+                    <p>
+                        São os itens destinados ao uso pessoal de cada
+                        participante, como roupas, objetos de higiene,
+                        lanterna e recipiente para água.
+                    </p>
+
+                </article>
+
+
+                <article class="card-equipamento">
+
+                    <div class="icone-equipamento">⛺</div>
+
+                    <h4>Materiais Coletivos</h4>
+
+                    <p>
+                        São equipamentos utilizados pelo grupo, como
+                        barracas, lonas, cordas, utensílios de cozinha
+                        e materiais de organização.
+                    </p>
+
+                </article>
+
+
+                <article class="card-equipamento">
+
+                    <div class="icone-equipamento">🧰</div>
+
+                    <h4>Materiais de Apoio</h4>
+
+                    <p>
+                        São recursos auxiliares utilizados na preparação,
+                        manutenção, organização e execução das atividades.
+                    </p>
+
+                </article>
+
+
+                <article class="card-equipamento">
+
+                    <div class="icone-equipamento">🩹</div>
+
+                    <h4>Materiais de Segurança</h4>
+
+                    <p>
+                        São recursos destinados à prevenção e ao apoio
+                        diante de situações que possam comprometer
+                        a integridade dos participantes.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- EQUIPAMENTOS INDIVIDUAIS -->
+
+        <section class="secao">
+
+            <h3>4. Principais Equipamentos Individuais</h3>
+
+            <p>
+                Cada participante deve conhecer seus próprios materiais
+                e saber organizá-los. A preparação individual contribui
+                para o bom funcionamento de toda a atividade.
+            </p>
+
+            <div class="grade-equipamentos">
+
+                <article class="card-equipamento">
+
+                    <div class="icone-equipamento">🎒</div>
+
+                    <h4>Mochila</h4>
+
+                    <p>
+                        Permite transportar os pertences pessoais.
+                        Deve ser organizada de maneira equilibrada,
+                        considerando o peso, o volume e a necessidade
+                        de acesso aos objetos.
+                    </p>
+
+                </article>
+
+
+                <article class="card-equipamento">
+
+                    <div class="icone-equipamento">👕</div>
+
+                    <h4>Roupas</h4>
+
+                    <p>
+                        Devem ser escolhidas conforme o clima, a duração
+                        da atividade e as condições do ambiente.
+                        É importante manter peças limpas e secas.
+                    </p>
+
+                </article>
+
+
+                <article class="card-equipamento">
+
+                    <div class="icone-equipamento">👟</div>
+
+                    <h4>Calçados</h4>
+
+                    <p>
+                        Precisam ser adequados ao terreno e à atividade.
+                        O conforto e a proteção dos pés são fundamentais
+                        durante caminhadas e deslocamentos.
+                    </p>
+
+                </article>
+
+
+                <article class="card-equipamento">
+
+                    <div class="icone-equipamento">🔦</div>
+
+                    <h4>Lanterna</h4>
+
+                    <p>
+                        Auxilia na iluminação durante a noite e em
+                        ambientes escuros. Deve ser verificada antes
+                        da atividade, incluindo suas pilhas ou bateria.
+                    </p>
+
+                </article>
+
+
+                <article class="card-equipamento">
+
+                    <div class="icone-equipamento">🚰</div>
+
+                    <h4>Recipiente para água</h4>
+
+                    <p>
+                        Permite transportar água potável para consumo
+                        individual. Deve estar limpo e ser utilizado
+                        adequadamente.
+                    </p>
+
+                </article>
+
+
+                <article class="card-equipamento">
+
+                    <div class="icone-equipamento">🪥</div>
+
+                    <h4>Material de higiene</h4>
+
+                    <p>
+                        Inclui os objetos necessários à higiene pessoal,
+                        contribuindo para a saúde, o bem-estar e a
+                        prevenção de doenças.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- EQUIPAMENTOS COLETIVOS -->
+
+        <section class="secao">
+
+            <h3>5. Principais Equipamentos Coletivos</h3>
+
+            <p>
+                Os equipamentos coletivos atendem às necessidades do
+                grupo e precisam ser organizados antes, durante e depois
+                do acampamento.
+            </p>
+
+            <div class="grade-equipamentos">
+
+                <article class="card-equipamento">
+
+                    <div class="icone-equipamento">⛺</div>
+
+                    <h4>Barracas</h4>
+
+                    <p>
+                        Oferecem abrigo e proteção aos participantes.
+                        Seus componentes devem ser conhecidos e
+                        inspecionados antes da montagem.
+                    </p>
+
+                </article>
+
+
+                <article class="card-equipamento">
+
+                    <div class="icone-equipamento">🪢</div>
+
+                    <h4>Cordas</h4>
+
+                    <p>
+                        São utilizadas em diferentes atividades,
+                        incluindo montagem de estruturas, amarrações
+                        e organização do espaço.
+                    </p>
+
+                </article>
+
+
+                <article class="card-equipamento">
+
+                    <div class="icone-equipamento">🛖</div>
+
+                    <h4>Lonas</h4>
+
+                    <p>
+                        Podem ser utilizadas na construção de coberturas
+                        e abrigos, conforme a finalidade e as condições
+                        da atividade.
+                    </p>
+
+                </article>
+
+
+                <article class="card-equipamento">
+
+                    <div class="icone-equipamento">🍲</div>
+
+                    <h4>Utensílios de cozinha</h4>
+
+                    <p>
+                        São utilizados na preparação e no consumo
+                        de alimentos. Precisam ser higienizados
+                        e armazenados corretamente.
+                    </p>
+
+                </article>
+
+
+                <article class="card-equipamento">
+
+                    <div class="icone-equipamento">🧹</div>
+
+                    <h4>Materiais de limpeza</h4>
+
+                    <p>
+                        Auxiliam na manutenção da higiene dos espaços
+                        utilizados pelo grupo e na organização do
+                        ambiente após as atividades.
+                    </p>
+
+                </article>
+
+
+                <article class="card-equipamento">
+
+                    <div class="icone-equipamento">🩺</div>
+
+                    <h4>Kit de primeiros socorros</h4>
+
+                    <p>
+                        Deve estar disponível sob responsabilidade
+                        de um adulto capacitado, com materiais
+                        adequados às necessidades da atividade.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ESCOLHA -->
+
+        <section class="secao">
+
+            <h3>6. Escolha e Preparação dos Equipamentos</h3>
+
+            <p>
+                A escolha dos materiais deve considerar as características
+                da atividade. Não existe uma lista única que sirva para
+                todos os acampamentos.
+            </p>
+
+            <p>Antes de preparar os equipamentos, é necessário observar:</p>
+
+            <ul class="lista-conteudo">
+
+                <li><strong>Duração:</strong> quantos dias ou horas terá a atividade?</li>
+
+                <li><strong>Local:</strong> onde será realizado o acampamento?</li>
+
+                <li><strong>Clima:</strong> quais são as condições climáticas previstas?</li>
+
+                <li><strong>Atividades:</strong> quais tarefas serão realizadas?</li>
+
+                <li><strong>Participantes:</strong> quais são as necessidades do grupo?</li>
+
+                <li><strong>Transporte:</strong> como os materiais serão levados?</li>
+
+            </ul>
+
+            <div class="destaque">
+
+                <strong>Atenção:</strong>
+
+                <p>
+                    Equipamentos desnecessários aumentam o peso e dificultam
+                    a organização. Por outro lado, a falta de materiais
+                    essenciais pode comprometer a atividade.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONSERVAÇÃO -->
+
+        <section class="secao">
+
+            <h3>7. Conservação e Organização</h3>
+
+            <p>
+                O cuidado com os equipamentos começa antes do acampamento
+                e continua depois que a atividade termina.
+            </p>
+
+            <div class="etapas">
+
+                <div class="etapa">
+                    <strong>01. Inspecionar</strong>
+                    <span>Verificar as condições dos materiais antes do uso.</span>
+                </div>
+
+                <div class="etapa">
+                    <strong>02. Organizar</strong>
+                    <span>Separar os materiais conforme sua finalidade.</span>
+                </div>
+
+                <div class="etapa">
+                    <strong>03. Utilizar</strong>
+                    <span>Empregar cada equipamento corretamente.</span>
+                </div>
+
+                <div class="etapa">
+                    <strong>04. Limpar</strong>
+                    <span>Higienizar os materiais conforme sua natureza.</span>
+                </div>
+
+                <div class="etapa">
+                    <strong>05. Armazenar</strong>
+                    <span>Guardar os equipamentos em condições apropriadas.</span>
+                </div>
+
+            </div>
+
+            <p style="margin-top: 25px;">
+                Cordas, barracas, lonas e outros materiais devem ser
+                guardados limpos e secos, respeitando as orientações
+                de conservação de cada fabricante.
+            </p>
+
+        </section>
+
+
+        <!-- SEGURANÇA -->
+
+        <section class="secao">
+
+            <h3>8. Segurança no Uso dos Equipamentos</h3>
+
+            <p>
+                Conhecer um equipamento também significa compreender
+                seus limites e reconhecer os riscos de sua utilização.
+            </p>
+
+            <ul class="lista-conteudo">
+
+                <li>Não utilizar materiais danificados ou inadequados.</li>
+
+                <li>Não improvisar equipamentos destinados à segurança.</li>
+
+                <li>Não utilizar ferramentas sem orientação e supervisão adulta.</li>
+
+                <li>Manter objetos cortantes e ferramentas em locais seguros.</li>
+
+                <li>Respeitar as instruções dos fabricantes.</li>
+
+                <li>Informar imediatamente ao responsável qualquer defeito encontrado.</li>
+
+                <li>Não utilizar cordas e estruturas comuns para sustentar pessoas ou realizar escaladas.</li>
+
+            </ul>
+
+            <div class="alerta-seguranca">
+
+                <strong>IMPORTANTE — RESPONSABILIDADE E SUPERVISÃO</strong>
+
+                <p>
+                    Crianças e adolescentes devem aprender a utilizar
+                    equipamentos de acordo com sua idade e capacidade,
+                    sempre sob supervisão de adultos responsáveis.
+                    A segurança deve estar presente em todas as etapas
+                    da atividade.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ATIVIDADE PRÁTICA -->
+
+        <section class="secao">
+
+            <h3>9. Aprender a Fazer — Preparando os Materiais</h3>
+
+            <p>
+                A aprendizagem sobre equipamentos não deve ficar restrita
+                à leitura. É importante que o Embaixador tenha contato
+                com os materiais e participe de sua preparação.
+            </p>
+
+            <h4>Atividade prática sugerida</h4>
+
+            <p>
+                Sob orientação do conselheiro, o grupo deverá realizar
+                uma atividade de identificação e organização dos
+                equipamentos disponíveis.
+            </p>
+
+            <ol class="lista-conteudo">
+
+                <li>Separar os materiais individuais e coletivos.</li>
+
+                <li>Identificar a finalidade de cada equipamento.</li>
+
+                <li>Verificar visualmente suas condições de conservação.</li>
+
+                <li>Organizar os materiais por categoria.</li>
+
+                <li>Preparar uma relação dos equipamentos necessários para uma atividade de acampamento.</li>
+
+                <li>Apresentar ao grupo os cuidados necessários com cada categoria.</li>
+
+            </ol>
+
+            <div class="destaque">
+
+                <strong>Resultado esperado:</strong>
+
+                <p>
+                    O Embaixador deverá demonstrar que compreende a
+                    finalidade dos materiais, reconhece sua importância
+                    e participa de sua organização com responsabilidade.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- REFLEXÃO -->
+
+        <section class="reflexao">
+
+            <h3>10. Reflexão Final</h3>
+
+            <p>
+                "Tudo, porém, seja feito com decência e ordem."
+            </p>
+
+            <strong>1 Coríntios 14:40</strong>
+
+            <p style="font-style: normal; font-size: 0.95rem; margin-top: 20px;">
+
+                A organização e o cuidado com os materiais também
+                demonstram responsabilidade. O Embaixador do Rei
+                deve aprender a cuidar dos recursos que lhe são
+                confiados, respeitando as pessoas e o ambiente.
+
+            </p>
+
+        </section>
+
+
+        <!-- ENCERRAMENTO -->
+
+        <section class="secao">
+
+            <h3>Conclusão do Módulo</h3>
+
+            <p>
+                Conhecer os materiais e equipamentos é uma etapa
+                indispensável na preparação para o acampamento.
+                A escolha adequada, a organização e a conservação
+                contribuem para atividades mais seguras e produtivas.
+            </p>
+
+            <p>
+                O Embaixador preparado não apenas utiliza os equipamentos:
+                ele compreende sua finalidade, respeita seus limites
+                e assume a responsabilidade de cuidar deles.
+            </p>
+
+        </section>
+
+
+        <div class="versiculo">
+
+            <p>
+                "Tudo quanto fizerdes, fazei-o de todo o coração,
+                como ao Senhor e não aos homens."
+            </p>
+
+            <strong>Colossenses 3:23</strong>
+
+        </div>
+
+
+        <!-- AÇÕES -->
+
+        <div class="acoes-modulo">
+
+            <a href="../modulo-01/acamp_01.html" class="botao-acao">
+                ← Módulo 01
+            </a>
+
+            <button class="botao-acao" onclick="window.print()">
+                Imprimir / Salvar PDF
+            </button>
+
+            <a href="../../acamp_er.html" class="botao-acao">
+                Página Inicial
+            </a>
+
+            <a href="../modulo-03/acamp_03.html" class="botao-acao">
+                Próximo Módulo →
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer class="rodape-modulo">
+
+        <p><strong>EMBAIXADORES DO REI</strong></p>
+
+        <p>Escola Virtual de Arte de Acampar</p>
+
+        <p>Conhecimento, preparo, responsabilidade e serviço.</p>
+
+    </footer>
+
+</body>
+
+</html>
