@@ -1,0 +1,1451 @@
+/* ==========================================================
+   FORMAÇÃO DE CONSELHEIROS DOS EMBAIXADORES DO REI
+   ESTILIZAÇÃO DAS PÁGINAS DOS MÓDULOS E UNIDADES
+   Arquivo: css/modulos.css
+========================================================== */
+
+
+/* ==========================================================
+   1. VARIÁVEIS E CONFIGURAÇÕES GERAIS
+========================================================== */
+
+:root {
+    --azul-marinho: #102B49;
+    --azul-medio: #183D61;
+    --azul-claro: #294F70;
+
+    --dourado: #C5A15B;
+    --dourado-claro: #E0C98F;
+
+    --creme: #F5F3EE;
+    --branco: #FFFFFF;
+
+    --cinza-texto: #555D65;
+    --cinza-claro: #E8E8E5;
+
+    --fonte-titulos: "Cinzel", serif;
+    --fonte-textos: "Open Sans", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--creme);
+    color: var(--cinza-texto);
+    font-family: var(--fonte-textos);
+    line-height: 1.7;
+}
+
+
+/* ==========================================================
+   2. CONTAINER GERAL DOS MÓDULOS
+========================================================== */
+
+.container-modulo {
+    width: min(1120px, 90%);
+    margin: 0 auto;
+}
+
+
+/* ==========================================================
+   3. CABEÇALHO DOS MÓDULOS
+========================================================== */
+
+.cabecalho-modulo {
+    width: 100%;
+    background-color: var(--azul-marinho);
+    border-bottom: 3px solid var(--dourado);
+    padding: 18px 0;
+}
+
+.cabecalho-modulo .container-modulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.identidade-modulo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.identidade-modulo img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+}
+
+.identidade-texto {
+    display: flex;
+    flex-direction: column;
+}
+
+.identidade-organizacao {
+    color: var(--dourado-claro);
+    font-family: var(--fonte-titulos);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.identidade-texto h1 {
+    margin: 2px 0;
+    color: var(--branco);
+    font-family: var(--fonte-titulos);
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.identidade-subtitulo {
+    color: #D5DDE5;
+    font-size: 12px;
+}
+
+
+/* ==========================================================
+   4. BOTÃO DE VOLTAR
+========================================================== */
+
+.botao-voltar {
+    display: inline-block;
+    padding: 10px 19px;
+    background-color: transparent;
+    border: 1px solid var(--dourado);
+    border-radius: 4px;
+    color: var(--dourado-claro);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.botao-voltar:hover {
+    background-color: var(--dourado);
+    color: var(--azul-marinho);
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================================
+   5. APRESENTAÇÃO DO MÓDULO
+========================================================== */
+
+.apresentacao-modulo {
+    position: relative;
+    padding: 85px 20px 90px;
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        var(--azul-marinho),
+        var(--azul-medio)
+    );
+
+    color: var(--branco);
+    overflow: hidden;
+}
+
+.apresentacao-modulo::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border: 1px solid rgba(224, 201, 143, 0.13);
+    border-radius: 50%;
+    top: -180px;
+    right: -80px;
+}
+
+.apresentacao-modulo::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(224, 201, 143, 0.10);
+    border-radius: 50%;
+    bottom: -160px;
+    left: -70px;
+}
+
+.apresentacao-modulo .container-modulo {
+    position: relative;
+    z-index: 1;
+}
+
+.numero-modulo {
+    display: inline-block;
+    padding: 8px 22px;
+    margin-bottom: 22px;
+    border: 1px solid var(--dourado);
+    color: var(--dourado-claro);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.apresentacao-modulo h2 {
+    margin: 0 auto;
+    color: var(--branco);
+    font-family: var(--fonte-titulos);
+    font-size: clamp(27px, 4vw, 43px);
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.linha-dourada {
+    width: 100px;
+    height: 3px;
+    margin: 27px auto;
+    background-color: var(--dourado);
+}
+
+.subtitulo-modulo {
+    max-width: 720px;
+    margin: 0 auto 25px;
+    color: #E2E8ED;
+    font-size: 17px;
+}
+
+.texto-biblico-modulo {
+    margin-top: 30px;
+    color: var(--dourado-claro);
+    font-family: var(--fonte-titulos);
+    font-size: 16px;
+}
+
+.texto-biblico-modulo strong {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--fonte-textos);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================================
+   6. CONTEÚDO PRINCIPAL DO MÓDULO
+========================================================== */
+
+.conteudo-modulo {
+    padding: 75px 0 85px;
+    background-color: var(--creme);
+}
+
+.titulo-secao-modulo {
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.titulo-secao-modulo > span {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--dourado);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.titulo-secao-modulo h2 {
+    margin: 0;
+    color: var(--azul-marinho);
+    font-family: var(--fonte-titulos);
+    font-size: clamp(23px, 3vw, 32px);
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.titulo-secao-modulo p {
+    max-width: 760px;
+    margin: 15px auto 0;
+    color: var(--cinza-texto);
+    font-size: 15px;
+}
+
+
+/* ==========================================================
+   7. INTRODUÇÃO
+========================================================== */
+
+.texto-introdutorio {
+    max-width: 900px;
+    margin: 0 auto 75px;
+    padding: 30px 35px;
+    background-color: var(--branco);
+    border-left: 4px solid var(--dourado);
+    box-shadow: 0 4px 18px rgba(16, 43, 73, 0.06);
+    border-radius: 4px;
+    color: #102B49;
+}
+
+.texto-introdutorio p {
+    margin: 0 0 18px;
+    font-size: 15px;
+    text-align: justify;
+    color: var(--azul-marinho) ;
+}
+
+.texto-introdutorio p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ==========================================================
+   8. OBJETIVOS DE APRENDIZAGEM
+========================================================== */
+
+.bloco-objetivos {
+    margin-bottom: 85px;
+    padding: 45px;
+    background-color: #ECEAE3;
+    border-radius: 6px;
+}
+
+.bloco-objetivos > p {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.lista-objetivos {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.lista-objetivos li {
+    position: relative;
+    margin-bottom: 15px;
+    padding: 12px 15px 12px 42px;
+    background-color: var(--branco);
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.lista-objetivos li::before {
+    content: "✓";
+    position: absolute;
+    left: 15px;
+    top: 11px;
+    color: var(--dourado);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+
+/* ==========================================================
+   9. GRADE DAS UNIDADES
+========================================================== */
+
+.grade-unidades {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 45px;
+    margin-bottom: 90px;
+}
+
+.cartao-unidade {
+    position: relative;
+    min-height: 235px;
+    padding: 35px 30px;
+    background-color: var(--branco);
+    border: 1px solid #E5E2DA;
+    border-top: 4px solid var(--dourado);
+    border-radius: 5px;
+    box-shadow: 0 5px 16px rgba(16, 43, 73, 0.05);
+    transition: 0.3s ease;
+}
+
+.cartao-unidade:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(16, 43, 73, 0.10);
+}
+
+.numero-unidade {
+    display: block;
+    margin-bottom: 15px;
+    color: var(--dourado);
+    font-family: var(--fonte-titulos);
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.cartao-unidade h3 {
+    margin: 0 0 13px;
+    color: var(--azul-marinho);
+    font-family: var(--fonte-titulos);
+    font-size: 18px;
+    line-height: 1.45;
+}
+
+.cartao-unidade p {
+    margin: 0 0 20px;
+    color: var(--cinza-texto);
+    font-size: 14px;
+}
+
+.status-unidade {
+    display: inline-block;
+    padding: 5px 12px;
+    background-color: #F4F0E5;
+    border-radius: 3px;
+    color: var(--azul-medio);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+
+/* ==========================================================
+   10. REFERÊNCIAS HISTÓRICAS DOS MÓDULOS
+========================================================== */
+
+.referencias-modulo {
+    margin-bottom: 85px;
+}
+
+.cartao-referencia {
+    margin-bottom: 16px;
+    padding: 25px 30px;
+    background-color: var(--branco);
+    border-left: 4px solid var(--azul-medio);
+    border-radius: 4px;
+    box-shadow: 0 3px 12px rgba(16, 43, 73, 0.04);
+}
+
+.cartao-referencia h3 {
+    margin: 0 0 8px;
+    color: var(--azul-marinho);
+    font-family: var(--fonte-titulos);
+    font-size: 17px;
+}
+
+.cartao-referencia p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.cartao-referencia > span {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--dourado);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================================
+   11. REFLEXÃO FINAL DOS MÓDULOS
+========================================================== */
+
+.reflexao-modulo {
+    padding: 55px 40px;
+    background-color: var(--azul-marinho);
+    border-bottom: 4px solid var(--dourado);
+    text-align: center;
+    color:var(--branco);
+}
+
+.reflexao-modulo > span {
+    display: block;
+    margin-bottom: 20px;
+    color: var(--dourado-claro);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.reflexao-modulo h2 {
+    max-width: 800px;
+    margin: 0 auto 25px;
+    color: var(--branco);
+    font-family: var(--fonte-titulos);
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.5;
+}
+
+.reflexao-modulo p {
+    max-width: 750px;
+    margin: 12px auto;
+    color: #a8bdce;
+    font-size: 14px;
+}
+
+
+/* ==========================================================
+   12. NAVEGAÇÃO DOS MÓDULOS
+========================================================== */
+
+.navegacao-modulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 55px;
+    padding-top: 30px;
+    border-top: 1px solid #DCD8CF;
+}
+
+.identificacao-modulo {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    color: var(--cinza-texto);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.identificacao-modulo strong {
+    margin-top: 4px;
+    color: var(--azul-marinho);
+    font-family: var(--fonte-titulos);
+    font-size: 15px;
+}
+
+
+/* ==========================================================
+   13. CABEÇALHO DAS UNIDADES
+========================================================== */
+
+.cabecalho-modulo .container-cabecalho {
+    width: min(1120px, 90%);
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.insignia-cabecalho {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.identidade-cabecalho {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.nome-organizacao {
+    margin: 0 0 5px;
+    color: var(--dourado-claro);
+    font-family: var(--fonte-titulos);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.identidade-cabecalho h1 {
+    margin: 0;
+    color: var(--branco);
+    font-family: var(--fonte-titulos);
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.identidade-cabecalho > span {
+    margin-top: 5px;
+    color: #D5DDE5;
+    font-size: 12px;
+}
+
+
+/* ==========================================================
+   14. APRESENTAÇÃO DAS UNIDADES
+========================================================== */
+
+.conteudo-unidade {
+    width: 100%;
+    padding-bottom: 75px;
+}
+
+.apresentacao-unidade {
+    position: relative;
+    padding: 80px 20px 75px;
+
+    background: linear-gradient(
+        135deg,
+        var(--azul-marinho),
+        var(--azul-medio)
+    );
+
+    text-align: center;
+    color: var(--branco);
+    overflow: hidden;
+}
+
+.apresentacao-unidade::before {
+    content: "";
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    top: -180px;
+    right: -100px;
+    border: 1px solid rgba(224, 201, 143, 0.14);
+    border-radius: 50%;
+}
+
+.apresentacao-unidade::after {
+    content: "";
+    position: absolute;
+    width: 270px;
+    height: 270px;
+    bottom: -150px;
+    left: -70px;
+    border: 1px solid rgba(224, 201, 143, 0.12);
+    border-radius: 50%;
+}
+
+.apresentacao-unidade > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Identificação do módulo dentro da apresentação */
+
+.apresentacao-unidade .identificacao-modulo {
+    display: inline-block;
+    margin-bottom: 15px;
+    padding: 7px 18px;
+
+    border: 1px solid var(--dourado);
+    color: var(--dourado-claro);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* Número da unidade */
+
+.apresentacao-unidade .numero-unidade {
+    display: block;
+    margin: 8px 0 18px;
+    color: var(--dourado-claro);
+    font-family: var(--fonte-textos);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+/* Título principal */
+
+.apresentacao-unidade h1 {
+    max-width: 950px;
+    margin: 0 auto 20px;
+    color: var(--branco);
+    font-family: var(--fonte-titulos);
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+/* Subtítulo */
+
+.subtitulo-unidade {
+    max-width: 760px;
+    margin: 0 auto 30px;
+    color: #E2E8ED;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Versículo em destaque */
+
+.versiculo-destaque {
+    max-width: 760px;
+    margin: 35px auto 0;
+    padding: 25px 30px;
+
+    background-color: rgba(255, 255, 255, 0.07);
+    border-top: 2px solid var(--dourado);
+    border-bottom: 1px solid rgba(224, 201, 143, 0.35);
+}
+
+.versiculo-destaque p {
+    margin: 0;
+    color: var(--dourado-claro);
+    font-family: var(--fonte-titulos);
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.versiculo-destaque strong {
+    display: block;
+    margin-top: 12px;
+    color: var(--branco);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+
+/* ==========================================================
+   15. SEÇÕES DE CONTEÚDO DAS UNIDADES
+========================================================== */
+
+.secao-conteudo,
+.secao-reflexao,
+.secao-atividade,
+.secao-sintese,
+.secao-referencias {
+    width: min(1000px, 90%);
+    margin: 45px auto;
+    padding: 35px 40px;
+
+    background-color: var(--branco);
+    border-radius: 5px;
+    box-shadow: 0 4px 18px rgba(16, 43, 73, 0.045);
+}
+
+.secao-conteudo h2,
+.secao-reflexao h2,
+.secao-atividade h2,
+.secao-sintese h2,
+.secao-referencias h2 {
+    margin: 0 0 25px;
+    padding-bottom: 15px;
+
+    border-bottom: 2px solid var(--dourado);
+
+    color: var(--azul-marinho);
+    font-family: var(--fonte-titulos);
+    font-size: clamp(20px, 2.5vw, 25px);
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.secao-conteudo p,
+.secao-reflexao p,
+.secao-atividade p,
+.secao-sintese p {
+    margin: 0 0 18px;
+    color: var(--cinza-texto);
+    font-size: 15px;
+    line-height: 1.9;
+    text-align: justify;
+}
+
+.secao-conteudo p:last-child,
+.secao-reflexao p:last-child,
+.secao-sintese p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ==========================================================
+   16. LISTAS DE CONTEÚDO
+========================================================== */
+
+.lista-conteudo {
+    margin: 20px 0 25px;
+    padding: 0;
+    list-style: none;
+}
+
+.lista-conteudo li {
+    position: relative;
+    margin-bottom: 12px;
+    padding: 12px 18px 12px 43px;
+
+    background-color: #F7F6F2;
+    border-left: 3px solid var(--dourado);
+    border-radius: 3px;
+
+    color: var(--cinza-texto);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.lista-conteudo li::before {
+    content: "✓";
+    position: absolute;
+    top: 11px;
+    left: 15px;
+
+    color: var(--dourado);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+/* ==========================================================
+   17. CAIXAS DE DESTAQUE
+========================================================== */
+
+.caixa-destaque {
+    margin: 28px 0;
+    padding: 27px 30px;
+
+    background-color: #F5F3EE;
+    border-left: 4px solid var(--dourado);
+    border-radius: 4px;
+}
+
+.caixa-destaque h3 {
+    margin: 0 0 15px;
+    color: var(--azul-marinho);
+    font-family: var(--fonte-titulos);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.caixa-destaque p {
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.caixa-destaque p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ==========================================================
+   18. QUADRO COMPARATIVO
+========================================================== */
+
+.quadro-comparativo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.item-comparativo {
+    padding: 25px 20px;
+
+    background-color: #F5F3EE;
+    border-top: 4px solid var(--dourado);
+    border-radius: 4px;
+}
+
+.item-comparativo h3 {
+    margin: 0 0 15px;
+    color: var(--azul-marinho);
+    font-family: var(--fonte-titulos);
+    font-size: 16px;
+    text-align: center;
+}
+
+.item-comparativo p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+
+/* ==========================================================
+   19. REFLEXÃO PARA O CONSELHEIRO
+========================================================== */
+
+.secao-reflexao {
+    background-color: var(--azul-marinho);
+    border-bottom: 4px solid var(--dourado);
+}
+
+.secao-reflexao h2 {
+    color: var(--branco);
+    border-bottom-color: var(--dourado);
+}
+
+.secao-reflexao > p {
+    color: #E2E8ED;
+}
+
+.pergunta-reflexao {
+    margin: 30px 0;
+    padding: 28px 30px;
+
+    background-color: rgba(255, 255, 255, 0.07);
+    border-left: 4px solid var(--dourado);
+}
+
+.pergunta-reflexao h3 {
+    margin: 0 0 12px;
+    color: var(--dourado-claro);
+    font-family: var(--fonte-titulos);
+    font-size: 17px;
+}
+
+.pergunta-reflexao p {
+    margin: 0;
+    color: var(--branco);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.8;
+}
+
+
+/* ==========================================================
+   20. ATIVIDADE DE APRENDIZAGEM
+========================================================== */
+
+.secao-atividade {
+    background-color: #ECEAE3;
+    border-top: 4px solid var(--dourado);
+}
+
+.secao-atividade h3 {
+    margin: 0 0 15px;
+    color: var(--azul-medio);
+    font-family: var(--fonte-titulos);
+    font-size: 18px;
+}
+
+.lista-atividade {
+    margin: 20px 0 0;
+    padding-left: 28px;
+}
+
+.lista-atividade li {
+    margin-bottom: 17px;
+    padding-left: 8px;
+    color: var(--cinza-texto);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.lista-atividade li::marker {
+    color: var(--dourado);
+    font-weight: 700;
+}
+
+
+/* ==========================================================
+   21. SÍNTESE DA UNIDADE
+========================================================== */
+
+.secao-sintese {
+    border-top: 4px solid var(--azul-medio);
+}
+
+.frase-final {
+    margin-top: 30px;
+    padding: 28px 30px;
+
+    background-color: var(--azul-marinho);
+    border-left: 4px solid var(--dourado);
+    border-radius: 3px;
+}
+
+.frase-final p {
+    margin: 0;
+    color: var(--dourado-claro);
+    font-family: var(--fonte-titulos);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.8;
+    text-align: center;
+}
+
+
+/* ==========================================================
+   22. REFERÊNCIAS DAS UNIDADES
+========================================================== */
+
+.secao-referencias {
+    background-color: #F0EEE8;
+}
+
+.secao-referencias ul {
+    margin: 0;
+    padding-left: 25px;
+}
+
+.secao-referencias li {
+    margin-bottom: 13px;
+    padding-left: 5px;
+
+    color: var(--cinza-texto);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.secao-referencias li::marker {
+    color: var(--dourado);
+}
+
+
+/* ==========================================================
+   23. NAVEGAÇÃO ENTRE UNIDADES
+========================================================== */
+
+.navegacao-unidades {
+    width: min(1000px, 90%);
+    margin: 55px auto 0;
+    padding-top: 30px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    border-top: 1px solid #DCD8CF;
+}
+
+.botao-navegacao {
+    display: inline-block;
+    padding: 12px 20px;
+
+    background-color: var(--azul-marinho);
+    border: 1px solid var(--azul-marinho);
+    border-radius: 4px;
+
+    color: var(--branco);
+    text-decoration: none;
+    text-align: center;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+.botao-navegacao:hover {
+    background-color: var(--dourado);
+    border-color: var(--dourado);
+    color: var(--azul-marinho);
+    transform: translateY(-2px);
+}
+
+.botao-central {
+    background-color: transparent;
+    border-color: var(--dourado);
+    color: var(--azul-marinho);
+}
+
+.botao-central:hover {
+    background-color: var(--dourado);
+    color: var(--azul-marinho);
+}
+
+
+/* ==========================================================
+   24. RODAPÉ DOS MÓDULOS E UNIDADES
+========================================================== */
+
+.rodape-modulo {
+    padding: 35px 20px;
+
+    background-color: var(--azul-marinho);
+    border-top: 3px solid var(--dourado);
+
+    text-align: center;
+}
+
+.rodape-modulo p {
+    margin: 0;
+    color: var(--dourado-claro);
+    font-family: var(--fonte-titulos);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.rodape-modulo span {
+    display: block;
+    margin-top: 8px;
+    color: var(--branco);
+    font-size: 13px;
+}
+
+.rodape-modulo small {
+    display: block;
+    margin-top: 12px;
+    color: #B9C5D0;
+    font-size: 11px;
+}
+
+.rodape-modulo a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 9px 18px;
+
+    border: 1px solid var(--dourado);
+    border-radius: 4px;
+
+    color: var(--dourado-claro);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.3s ease;
+}
+
+.rodape-modulo a:hover {
+    background-color: var(--dourado);
+    color: var(--azul-marinho);
+}
+
+
+/* ==========================================================
+   25. RESPONSIVIDADE — TABLETS
+========================================================== */
+
+@media (max-width: 850px) {
+
+    .cabecalho-modulo .container-modulo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cabecalho-modulo .botao-voltar {
+        align-self: flex-start;
+    }
+
+    .grade-unidades {
+        grid-template-columns: 1fr;
+    }
+
+    .cartao-unidade {
+        min-height: auto;
+    }
+
+    .bloco-objetivos {
+        padding: 30px 22px;
+    }
+
+    .quadro-comparativo {
+        grid-template-columns: 1fr;
+    }
+
+    .item-comparativo {
+        padding: 25px;
+    }
+
+    .secao-conteudo,
+    .secao-reflexao,
+    .secao-atividade,
+    .secao-sintese,
+    .secao-referencias {
+        padding: 30px;
+    }
+}
+
+
+/* ==========================================================
+   26. RESPONSIVIDADE — CELULARES
+========================================================== */
+
+@media (max-width: 550px) {
+
+    .container-modulo {
+        width: 92%;
+    }
+
+    /* Cabeçalho dos módulos */
+
+    .identidade-modulo {
+        gap: 12px;
+    }
+
+    .identidade-modulo img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .identidade-organizacao {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .identidade-texto h1 {
+        font-size: 17px;
+    }
+
+    .identidade-subtitulo {
+        font-size: 10px;
+    }
+
+    /* Apresentação dos módulos */
+
+    .apresentacao-modulo {
+        padding: 65px 15px;
+    }
+
+    .apresentacao-modulo h2 {
+        font-size: 25px;
+    }
+
+    .subtitulo-modulo {
+        font-size: 14px;
+    }
+
+    .texto-biblico-modulo {
+        font-size: 13px;
+    }
+
+    .conteudo-modulo {
+        padding: 50px 0;
+    }
+
+    .texto-introdutorio {
+        padding: 22px;
+    }
+
+    .texto-introdutorio p {
+        font-size: 13px;
+        text-align: left;
+    }
+
+    .bloco-objetivos {
+        padding: 25px 18px;
+    }
+
+    .lista-objetivos li {
+        font-size: 13px;
+        padding-right: 10px;
+    }
+
+    .cartao-unidade {
+        padding: 28px 23px;
+    }
+
+    .cartao-unidade h3 {
+        font-size: 16px;
+    }
+
+    .cartao-referencia {
+        padding: 22px;
+    }
+
+    .reflexao-modulo {
+        padding: 40px 22px;
+    }
+
+    .navegacao-modulo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .identificacao-modulo {
+        text-align: left;
+    }
+
+    /* Cabeçalho das unidades */
+
+    .cabecalho-modulo .container-cabecalho {
+        width: 92%;
+        gap: 13px;
+    }
+
+    .insignia-cabecalho {
+        width: 58px;
+        height: 58px;
+    }
+
+    .nome-organizacao {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .identidade-cabecalho h1 {
+        font-size: 15px;
+    }
+
+    .identidade-cabecalho > span {
+        font-size: 10px;
+    }
+
+    /* Apresentação das unidades */
+
+    .apresentacao-unidade {
+        padding: 60px 18px;
+    }
+
+    .apresentacao-unidade h1 {
+        font-size: 27px;
+    }
+
+    .apresentacao-unidade .identificacao-modulo {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .subtitulo-unidade {
+        font-size: 13px;
+    }
+
+    .versiculo-destaque {
+        padding: 20px 17px;
+    }
+
+    .versiculo-destaque p {
+        font-size: 14px;
+    }
+
+    /* Conteúdo das unidades */
+
+    .secao-conteudo,
+    .secao-reflexao,
+    .secao-atividade,
+    .secao-sintese,
+    .secao-referencias {
+        width: 92%;
+        margin: 30px auto;
+        padding: 23px 20px;
+    }
+
+    .secao-conteudo h2,
+    .secao-reflexao h2,
+    .secao-atividade h2,
+    .secao-sintese h2,
+    .secao-referencias h2 {
+        font-size: 19px;
+    }
+
+    .secao-conteudo p,
+    .secao-reflexao p,
+    .secao-atividade p,
+    .secao-sintese p {
+        font-size: 13px;
+        text-align: left;
+    }
+
+    .lista-conteudo li {
+        font-size: 12px;
+        padding-right: 10px;
+    }
+
+    .caixa-destaque {
+        padding: 22px 19px;
+    }
+
+    .caixa-destaque h3 {
+        font-size: 16px;
+    }
+
+    .item-comparativo {
+        padding: 22px 17px;
+    }
+
+    .pergunta-reflexao {
+        padding: 22px 18px;
+    }
+
+    .pergunta-reflexao p {
+        font-size: 14px;
+    }
+
+    .lista-atividade li {
+        font-size: 13px;
+    }
+
+    .frase-final {
+        padding: 22px 18px;
+    }
+
+    .frase-final p {
+        font-size: 14px;
+    }
+
+    .secao-referencias li {
+        font-size: 12px;
+    }
+
+    /* Navegação */
+
+    .navegacao-unidades {
+        width: 92%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .botao-navegacao {
+        width: 100%;
+    }
+
+    /* Rodapé */
+
+    .rodape-modulo {
+        padding: 30px 18px;
+    }
+
+    .rodape-modulo p {
+        font-size: 14px;
+    }
+
+}
+
+
+/* ==========================================================
+   27. IMPRESSÃO
+========================================================== */
+
+@media print {
+
+    body {
+        background-color: var(--branco);
+        color: #222222;
+    }
+
+    .cabecalho-modulo {
+        background-color: var(--azul-marinho) !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .botao-voltar,
+    .botao-navegacao,
+    .navegacao-modulo,
+    .navegacao-unidades,
+    .rodape-modulo a {
+        display: none !important;
+    }
+
+    .apresentacao-modulo,
+    .apresentacao-unidade,
+    .reflexao-modulo,
+    .secao-reflexao,
+    .rodape-modulo {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .cartao-unidade,
+    .cartao-referencia,
+    .texto-introdutorio,
+    .secao-conteudo,
+    .secao-atividade,
+    .secao-sintese,
+    .secao-referencias {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .grade-unidades {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .quadro-comparativo {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .secao-conteudo,
+    .secao-reflexao,
+    .secao-atividade,
+    .secao-sintese,
+    .secao-referencias {
+        width: 100%;
+    }
+
+}

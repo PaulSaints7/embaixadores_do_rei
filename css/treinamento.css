@@ -1,0 +1,1049 @@
+
+/* =====================================================
+   ESCOLA DE FORMAÇÃO DE CONSELHEIROS
+   EMBAIXADORES DO REI
+
+   IDENTIDADE VISUAL E APRESENTAÇÃO
+===================================================== */
+
+
+/* =====================================================
+   1. CONFIGURAÇÕES GERAIS
+===================================================== */
+
+:root {
+
+    --azul-marinho: #102B49;
+    --azul-institucional: #183D61;
+    --azul-secundario: #294F70;
+
+    --dourado: #C5A15B;
+    --dourado-claro: #E0C98F;
+
+    --creme: #F5F3EE;
+    --branco: #FFFFFF;
+
+    --texto-suave: #D8DFE7;
+
+    --fonte-titulos: 'Cinzel', serif;
+    --fonte-textos: 'Open Sans', sans-serif;
+
+    --transicao: 0.4s ease;
+
+}
+
+
+/* =====================================================
+   2. RESET E CONFIGURAÇÕES DO DOCUMENTO
+===================================================== */
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+html,
+body {
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+}
+
+
+body {
+
+    font-family: var(--fonte-textos);
+
+    background: var(--azul-marinho);
+
+    color: var(--creme);
+
+}
+
+
+/* =====================================================
+   3. ÁREA PRINCIPAL DA APRESENTAÇÃO
+===================================================== */
+
+#apresentacao {
+
+    width: 100vw;
+    height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    background:
+
+        radial-gradient(
+            circle at 50% 45%,
+            #183D61 0%,
+            #102B49 65%,
+            #091B2E 100%
+        );
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+/* =====================================================
+   4. CABEÇALHO
+===================================================== */
+
+.cabecalho {
+
+    height: 12%;
+
+    min-height: 75px;
+
+    padding: 0 5%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    border-bottom: 1px solid rgba(197, 161, 91, 0.35);
+
+    position: relative;
+
+    z-index: 5;
+
+}
+
+
+.identidade {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+}
+
+
+.logo-er {
+
+    width: 58px;
+    height: 58px;
+
+    object-fit: contain;
+
+}
+
+
+.identidade-texto {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+}
+
+
+.identidade-texto span {
+
+    font-family: var(--fonte-titulos);
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: var(--dourado-claro);
+
+}
+
+
+.identidade-texto small {
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: var(--texto-suave);
+
+}
+
+
+.indicador {
+
+    font-family: var(--fonte-titulos);
+
+    font-size: 20px;
+
+    color: var(--dourado-claro);
+
+}
+
+
+.separador {
+
+    margin: 0 8px;
+
+    color: rgba(245, 243, 238, 0.5);
+
+}
+
+
+/* =====================================================
+   5. PALCO DE APRESENTAÇÃO
+===================================================== */
+
+.palco {
+
+    width: 100%;
+
+    height: 78%;
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+.slide {
+
+    width: 100%;
+    height: 100%;
+
+    padding: 4% 9%;
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateX(35px);
+
+    transition:
+
+        opacity 0.5s ease,
+        transform 0.5s ease,
+        visibility 0.5s ease;
+
+}
+
+
+.slide.ativo {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateX(0);
+
+    z-index: 2;
+
+}
+
+
+.conteudo-slide {
+
+    width: 100%;
+
+    max-width: 1250px;
+
+    margin: 0 auto;
+
+}
+
+
+.centralizado {
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+/* =====================================================
+   6. ELEMENTOS DECORATIVOS
+===================================================== */
+
+.linha-dourada {
+
+    width: 110px;
+
+    height: 4px;
+
+    background: var(--dourado);
+
+    margin: 28px auto;
+
+    border-radius: 5px;
+
+}
+
+
+.etiqueta {
+
+    display: inline-block;
+
+    margin-bottom: 25px;
+
+    padding: 9px 20px;
+
+    border: 1px solid var(--dourado);
+
+    color: var(--dourado-claro);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+}
+
+
+/* =====================================================
+   7. TIPOGRAFIA DOS SLIDES
+===================================================== */
+
+h1,
+h2,
+h3 {
+
+    font-family: var(--fonte-titulos);
+
+}
+
+
+h1 {
+
+    font-size: clamp(45px, 6vw, 82px);
+
+    line-height: 1.2;
+
+    letter-spacing: 4px;
+
+    color: var(--creme);
+
+}
+
+
+h1 span {
+
+    display: block;
+
+    color: var(--dourado-claro);
+
+}
+
+
+h2 {
+
+    font-size: clamp(30px, 4vw, 52px);
+
+    line-height: 1.35;
+
+    font-weight: 600;
+
+    color: var(--creme);
+
+    letter-spacing: 1px;
+
+}
+
+
+h3 {
+
+    font-size: 19px;
+
+    color: var(--dourado-claro);
+
+}
+
+
+.introducao {
+
+    max-width: 950px;
+
+    margin-top: 25px;
+
+    font-size: 21px;
+
+    line-height: 1.7;
+
+    color: var(--texto-suave);
+
+}
+
+
+.texto-abertura {
+
+    margin-top: 25px;
+
+    font-size: 21px;
+
+    color: var(--texto-suave);
+
+    line-height: 1.7;
+
+}
+
+
+.subtitulo {
+
+    margin-bottom: 20px;
+
+    color: var(--dourado-claro);
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    letter-spacing: 4px;
+
+}
+
+
+.frase-impacto {
+
+    max-width: 1000px;
+
+    margin-top: 20px;
+
+    font-size: clamp(25px, 3vw, 39px);
+
+    font-weight: 600;
+
+    line-height: 1.6;
+
+    color: var(--dourado-claro);
+
+}
+
+
+.referencia {
+
+    margin-top: 35px;
+
+    font-family: var(--fonte-titulos);
+
+    font-size: 17px;
+
+    letter-spacing: 3px;
+
+    color: var(--dourado);
+
+}
+
+
+.assinatura {
+
+    margin-top: 45px;
+
+    font-family: var(--fonte-titulos);
+
+    font-size: 19px;
+
+    letter-spacing: 4px;
+
+    color: var(--dourado-claro);
+
+}
+
+
+/* =====================================================
+   8. VERSÍCULO DA ABERTURA
+===================================================== */
+
+.versiculo {
+
+    margin-top: 45px;
+
+    padding: 20px 30px;
+
+    border-left: 3px solid var(--dourado);
+
+    background: rgba(255, 255, 255, 0.045);
+
+}
+
+
+.versiculo p {
+
+    font-size: 19px;
+
+    font-style: italic;
+
+    color: var(--creme);
+
+}
+
+
+.versiculo strong {
+
+    display: block;
+
+    margin-top: 12px;
+
+    font-family: var(--fonte-titulos);
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+    color: var(--dourado-claro);
+
+}
+
+
+/* =====================================================
+   9. CARTÕES INFORMATIVOS
+===================================================== */
+
+.cartoes {
+
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+
+    margin-top: 45px;
+
+}
+
+
+.cartao {
+
+    min-height: 190px;
+
+    padding: 30px 25px;
+
+    background: rgba(255, 255, 255, 0.055);
+
+    border: 1px solid rgba(197, 161, 91, 0.35);
+
+    border-top: 4px solid var(--dourado);
+
+    transition: var(--transicao);
+
+}
+
+
+.cartao:hover {
+
+    transform: translateY(-7px);
+
+    background: rgba(255, 255, 255, 0.10);
+
+}
+
+
+.cartao > span {
+
+    display: block;
+
+    margin-bottom: 15px;
+
+    font-family: var(--fonte-titulos);
+
+    font-size: 25px;
+
+    color: var(--dourado);
+
+}
+
+
+.cartao h3 {
+
+    margin-bottom: 15px;
+
+    letter-spacing: 1px;
+
+}
+
+
+.cartao p {
+
+    font-size: 16px;
+
+    line-height: 1.6;
+
+    color: var(--texto-suave);
+
+}
+
+
+/* =====================================================
+   10. LISTAS DE DESTAQUE
+===================================================== */
+
+.lista-destaque {
+
+    width: 100%;
+
+    max-width: 1050px;
+
+    margin-top: 30px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+}
+
+
+.lista-destaque div {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 22px;
+
+    padding: 17px 22px;
+
+    background: rgba(255, 255, 255, 0.055);
+
+    border-left: 4px solid var(--dourado);
+
+}
+
+
+.lista-destaque span {
+
+    font-family: var(--fonte-titulos);
+
+    font-size: 19px;
+
+    font-weight: 700;
+
+    color: var(--dourado-claro);
+
+}
+
+
+.lista-destaque p {
+
+    font-size: 19px;
+
+    color: var(--creme);
+
+    line-height: 1.5;
+
+}
+
+
+.conclusao {
+
+    margin-top: 25px;
+
+    font-size: 17px;
+
+    line-height: 1.6;
+
+    color: var(--dourado-claro);
+
+}
+
+
+/* =====================================================
+   11. CONTROLES DA APRESENTAÇÃO
+===================================================== */
+
+.controles {
+
+    height: 10%;
+
+    min-height: 65px;
+
+    padding: 0 5%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    border-top: 1px solid rgba(197, 161, 91, 0.35);
+
+    background: rgba(0, 0, 0, 0.15);
+
+    z-index: 5;
+
+}
+
+
+.controles button {
+
+    padding: 12px 20px;
+
+    border: 1px solid var(--dourado);
+
+    background: transparent;
+
+    color: var(--dourado-claro);
+
+    font-family: var(--fonte-textos);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: var(--transicao);
+
+}
+
+
+.controles button:hover {
+
+    background: var(--dourado);
+
+    color: var(--azul-marinho);
+
+}
+
+
+.controles button:disabled {
+
+    opacity: 0.3;
+
+    cursor: not-allowed;
+
+}
+
+
+.progresso-container {
+
+    flex: 1;
+
+    height: 5px;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    overflow: hidden;
+
+    border-radius: 10px;
+
+}
+
+
+#barra-progresso {
+
+    width: 10%;
+
+    height: 100%;
+
+    background: var(--dourado);
+
+    transition: width 0.4s ease;
+
+}
+
+
+/* =====================================================
+   12. ANIMAÇÕES
+===================================================== */
+
+@keyframes aparecer {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+.slide.ativo .conteudo-slide {
+
+    animation: aparecer 0.7s ease both;
+
+}
+
+
+/* =====================================================
+   13. MODO TELA CHEIA
+===================================================== */
+
+#apresentacao:fullscreen {
+
+    width: 100vw;
+
+    height: 100vh;
+
+}
+
+
+#apresentacao:fullscreen .palco {
+
+    height: 78%;
+
+}
+
+
+/* =====================================================
+   14. RESPONSIVIDADE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .cartoes {
+
+        gap: 12px;
+
+    }
+
+    .cartao {
+
+        padding: 20px 15px;
+
+    }
+
+    .cartao p {
+
+        font-size: 14px;
+
+    }
+
+    .lista-destaque p {
+
+        font-size: 16px;
+
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .cabecalho {
+
+        padding: 0 3%;
+
+    }
+
+    .identidade {
+
+        gap: 8px;
+
+    }
+
+    .logo-er {
+
+        width: 40px;
+
+        height: 40px;
+
+    }
+
+    .identidade-texto span {
+
+        font-size: 11px;
+
+    }
+
+    .identidade-texto small {
+
+        font-size: 8px;
+
+    }
+
+    .indicador {
+
+        font-size: 14px;
+
+    }
+
+    .slide {
+
+        padding: 5%;
+
+    }
+
+    .cartoes {
+
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+
+        margin-top: 20px;
+
+    }
+
+    .cartao {
+
+        min-height: auto;
+
+        padding: 15px;
+
+    }
+
+    .controles {
+
+        padding: 0 10px;
+
+        gap: 7px;
+
+    }
+
+    .controles button {
+
+        padding: 10px 8px;
+
+        font-size: 9px;
+
+    }
+
+}
+
+
+/* =====================================================
+   15. IMPRESSÃO
+===================================================== */
+
+@media print {
+
+    body {
+
+        overflow: visible;
+
+    }
+
+    .controles {
+
+        display: none;
+
+    }
+
+    .slide {
+
+        position: relative;
+
+        opacity: 1;
+
+        visibility: visible;
+
+        width: 100%;
+
+        height: 100vh;
+
+        page-break-after: always;
+
+    }
+
+}
+
+/* =========================================
+   CENTRALIZAÇÃO DOS TÍTULOS E SUBTÍTULOS
+========================================= */
+
+.conteudo-slide > h1,
+.conteudo-slide > h2,
+.conteudo-slide > .subtitulo,
+.conteudo-slide > .etiqueta,
+.conteudo-slide > .introducao,
+.conteudo-slide > .frase-impacto,
+.conteudo-slide > .referencia,
+.conteudo-slide > .linha-dourada {
+
+    text-align: center;
+
+}
+
+/* Títulos principais */
+
+.conteudo-slide > h2 {
+
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+
+}
+
+/* Subtítulos */
+
+.conteudo-slide > .subtitulo {
+
+    width: 100%;
+    letter-spacing: 3px;
+
+}
+
+/* Etiquetas dos módulos */
+
+.conteudo-slide > .etiqueta {
+
+    margin-left: auto;
+    margin-right: auto;
+
+}
+
+/* Introduções */
+
+.conteudo-slide > .introducao {
+
+    margin-left: auto;
+    margin-right: auto;
+
+}
+
+/* Linhas decorativas */
+
+.conteudo-slide > .linha-dourada {
+
+    margin-left: auto;
+    margin-right: auto;
+
+}
