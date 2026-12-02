@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Módulo 04 - Amarras e Pioneirias. Escola Virtual de Arte de Acampar dos Embaixadores do Rei.">
+
+    <title>Módulo 04 | Amarras e Pioneirias - Arte de Acampar ER</title>
+
+    <link rel="stylesheet" href="../../css/acamp_er.css">
+    <link rel="stylesheet" href="../../css/componentes.css">
+    <link rel="stylesheet" href="../../css/responsivo.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --azul-principal: #102B49;
+            --azul-secundario: #183D61;
+            --azul-claro: #294F70;
+            --dourado: #C5A15B;
+            --dourado-claro: #E0C98F;
+            --creme: #F5F3EE;
+            --branco: #FFFFFF;
+            --texto: #263442;
+            --cinza: #687583;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--creme);
+            color: var(--texto);
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .cabecalho-modulo {
+            background: var(--azul-principal);
+            color: var(--branco);
+            padding: 22px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            border-bottom: 4px solid var(--dourado);
+        }
+
+        .identidade {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .identidade img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .identidade h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .identidade p {
+            margin: 4px 0 0;
+            color: var(--dourado-claro);
+            font-size: 0.8rem;
+        }
+
+        .botao-voltar {
+            color: var(--branco);
+            border: 1px solid var(--dourado);
+            padding: 10px 18px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+
+        .botao-voltar:hover {
+            background: var(--dourado);
+            color: var(--azul-principal);
+        }
+
+        .banner-modulo {
+            background: linear-gradient(120deg, #102B49, #294F70);
+            color: var(--branco);
+            padding: 65px 8%;
+            text-align: center;
+            border-bottom: 5px solid var(--dourado);
+        }
+
+        .numero-modulo {
+            display: inline-block;
+            color: var(--dourado-claro);
+            border: 1px solid var(--dourado);
+            padding: 7px 22px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .banner-modulo h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            margin: 10px 0;
+        }
+
+        .banner-modulo p {
+            max-width: 780px;
+            margin: 15px auto 0;
+            color: #E8EDF2;
+        }
+
+        .conteudo {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 22px;
+        }
+
+        .secao {
+            background: var(--branco);
+            padding: 30px;
+            margin-bottom: 28px;
+            border-radius: 9px;
+            border-left: 5px solid var(--dourado);
+            box-shadow: 0 3px 14px rgba(16, 43, 73, 0.07);
+        }
+
+        .secao h3 {
+            color: var(--azul-principal);
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        .secao h4 {
+            color: var(--azul-secundario);
+            margin-bottom: 8px;
+        }
+
+        .destaque {
+            background: #F5F3EE;
+            border-left: 4px solid var(--azul-claro);
+            padding: 18px 22px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .grade-amarras {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .card-amarra {
+            background: #F8F7F3;
+            border: 1px solid #E5E1D8;
+            border-radius: 8px;
+            padding: 23px;
+            transition: 0.3s;
+        }
+
+        .card-amarra:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 5px 15px rgba(16, 43, 73, 0.10);
+        }
+
+        .numero-amarra {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--azul-principal);
+            color: var(--dourado-claro);
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .card-amarra h4 {
+            color: var(--azul-principal);
+            margin: 0 0 10px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .card-amarra p {
+            font-size: 0.93rem;
+            margin: 0;
+        }
+
+        .finalidade {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 5px 10px;
+            background: #E9EDF1;
+            color: var(--azul-principal);
+            border-radius: 4px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .lista-conteudo {
+            padding-left: 22px;
+        }
+
+        .lista-conteudo li {
+            margin-bottom: 10px;
+        }
+
+        .etapas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 15px;
+            margin-top: 22px;
+        }
+
+        .etapa {
+            background: var(--azul-principal);
+            color: var(--branco);
+            padding: 20px;
+            border-radius: 7px;
+            text-align: center;
+        }
+
+        .etapa strong {
+            display: block;
+            color: var(--dourado-claro);
+            font-family: 'Cinzel', serif;
+            margin-bottom: 8px;
+        }
+
+        .etapa span {
+            font-size: 0.9rem;
+        }
+
+        .quadro-atencao {
+            background: #F8EEEE;
+            border-left: 5px solid #9B4545;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .quadro-atencao strong {
+            color: #813636;
+        }
+
+        .alerta-seguranca {
+            background: #FFF8E8;
+            border: 1px solid #E0C98F;
+            border-left: 5px solid var(--dourado);
+            padding: 22px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .alerta-seguranca strong {
+            color: var(--azul-principal);
+        }
+
+        .reflexao {
+            background: var(--azul-principal);
+            color: var(--branco);
+            text-align: center;
+            padding: 35px;
+            border-radius: 8px;
+        }
+
+        .reflexao h3 {
+            color: var(--dourado-claro);
+        }
+
+        .reflexao p {
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        .versiculo {
+            text-align: center;
+            padding: 25px;
+            color: var(--azul-principal);
+            font-family: 'Cinzel', serif;
+            font-size: 1.05rem;
+        }
+
+        .acoes-modulo {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 40px 0;
+        }
+
+        .botao-acao {
+            background: var(--azul-principal);
+            color: var(--branco);
+            padding: 13px 25px;
+            border-radius: 5px;
+            border: 1px solid var(--azul-principal);
+            cursor: pointer;
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .botao-acao:hover {
+            background: var(--dourado);
+            border-color: var(--dourado);
+            color: var(--azul-principal);
+        }
+
+        .rodape-modulo {
+            background: var(--azul-principal);
+            color: var(--branco);
+            text-align: center;
+            padding: 25px;
+            border-top: 4px solid var(--dourado);
+            font-size: 0.85rem;
+        }
+
+        .rodape-modulo p {
+            margin: 5px;
+        }
+
+        @media (max-width: 650px) {
+            .cabecalho-modulo {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .identidade {
+                flex-direction: column;
+            }
+
+            .banner-modulo {
+                padding: 45px 20px;
+            }
+
+            .secao {
+                padding: 22px;
+            }
+
+            .acoes-modulo {
+                flex-direction: column;
+            }
+
+            .botao-acao {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .cabecalho-modulo {
+                background: white;
+                color: var(--azul-principal);
+                border-bottom: 2px solid var(--dourado);
+            }
+
+            .botao-voltar,
+            .acoes-modulo {
+                display: none;
+            }
+
+            .banner-modulo {
+                background: white;
+                color: var(--azul-principal);
+                border-bottom: 2px solid var(--dourado);
+                padding: 25px;
+            }
+
+            .banner-modulo p {
+                color: var(--texto);
+            }
+
+            .secao {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+
+            .rodape-modulo {
+                background: white;
+                color: var(--azul-principal);
+            }
+
+            .card-amarra,
+            .etapa {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho-modulo">
+
+        <div class="identidade">
+
+            <img src="../../imagens/identidade-er/insignia-er.png"
+                alt="Insígnia oficial dos Embaixadores do Rei">
+
+            <div>
+                <h1>EMBAIXADORES DO REI</h1>
+                <p>ESCOLA VIRTUAL DE ARTE DE ACAMPAR</p>
+            </div>
+
+        </div>
+
+        <a href="../../index.html" class="botao-voltar">
+            ← Página Inicial
+        </a>
+
+    </header>
+
+
+    <!-- BANNER -->
+
+    <section class="banner-modulo">
+
+        <span class="numero-modulo">MÓDULO 04</span>
+
+        <h2>Amarras e Pioneirias</h2>
+
+        <p>
+            Aprender a unir bastões e peças de madeira por meio de
+            amarras, compreender os princípios das pioneirias e
+            desenvolver habilidades de planejamento, organização
+            e trabalho em equipe.
+        </p>
+
+    </section>
+
+
+    <main class="conteudo">
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="secao">
+
+            <h3>1. Apresentação do Módulo</h3>
+
+            <p>
+                No módulo anterior, estudamos os nós e suas aplicações.
+                Agora vamos avançar para uma utilização muito importante
+                das cordas: a união de bastões e peças de madeira por
+                meio das amarras.
+            </p>
+
+            <p>
+                As amarras permitem construir estruturas simples,
+                organizadores, suportes e modelos de pioneirias.
+                Elas demonstram como conhecimentos aparentemente
+                simples podem ser combinados para resolver problemas
+                práticos.
+            </p>
+
+            <p>
+                A construção de pioneirias também desenvolve a
+                capacidade de planejar, dividir tarefas, trabalhar
+                em equipe e cuidar dos materiais.
+            </p>
+
+            <div class="destaque">
+
+                <strong>Princípio fundamental:</strong>
+
+                <p>
+                    Uma pioneiria bem planejada começa antes da primeira
+                    amarra. É necessário compreender sua finalidade,
+                    escolher os materiais e avaliar cuidadosamente
+                    a segurança da construção.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- OBJETIVOS -->
+
+        <section class="secao">
+
+            <h3>2. Objetivos de Aprendizagem</h3>
+
+            <p>Ao concluir este módulo, o Embaixador deverá ser capaz de:</p>
+
+            <ul class="lista-conteudo">
+
+                <li>Compreender a finalidade das amarras.</li>
+
+                <li>Distinguir os principais tipos de amarras.</li>
+
+                <li>Reconhecer a relação entre nós e amarras.</li>
+
+                <li>Identificar os materiais utilizados em exercícios de pioneiria.</li>
+
+                <li>Compreender os princípios de união entre bastões.</li>
+
+                <li>Participar do planejamento de construções simples e didáticas.</li>
+
+                <li>Trabalhar em equipe durante atividades práticas.</li>
+
+                <li>Reconhecer os limites e os riscos das estruturas improvisadas.</li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- CONCEITO -->
+
+        <section class="secao">
+
+            <h3>3. O que são Amarras?</h3>
+
+            <p>
+                Amarras são conjuntos de voltas e passagens realizadas
+                com cordas ou cabos para unir peças, especialmente
+                bastões e troncos, de acordo com uma determinada
+                disposição.
+            </p>
+
+            <p>
+                Enquanto alguns nós são utilizados para unir cordas,
+                formar alças ou prender uma extremidade a um suporte,
+                as amarras são empregadas para manter peças reunidas
+                em uma configuração específica.
+            </p>
+
+            <h4>Elementos de uma amarra</h4>
+
+            <ul class="lista-conteudo">
+
+                <li>
+                    <strong>Bastões:</strong>
+                    peças que serão reunidas.
+                </li>
+
+                <li>
+                    <strong>Corda:</strong>
+                    material utilizado para realizar a amarração.
+                </li>
+
+                <li>
+                    <strong>Nó de início:</strong>
+                    recurso utilizado para iniciar ou prender a amarra,
+                    conforme a técnica escolhida.
+                </li>
+
+                <li>
+                    <strong>Voltas:</strong>
+                    passagens da corda ao redor dos bastões.
+                </li>
+
+                <li>
+                    <strong>Voltas de aperto:</strong>
+                    passagens destinadas a aproximar e ajustar
+                    as peças, conforme o tipo de amarra.
+                </li>
+
+                <li>
+                    <strong>Arremate:</strong>
+                    finalização da amarra.
+                </li>
+
+            </ul>
+
+            <div class="destaque">
+
+                <strong>Não confunda:</strong>
+
+                <p>
+                    Nó e amarra não são a mesma coisa. O nó é uma
+                    estrutura formada pela corda; a amarra utiliza
+                    uma sequência de passagens e nós para unir peças.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MATERIAIS -->
+
+        <section class="secao">
+
+            <h3>4. Materiais para as Atividades de Pioneiria</h3>
+
+            <p>
+                Para os exercícios deste módulo, podem ser utilizados
+                materiais simples, desde que estejam em boas condições
+                e sejam adequados à atividade.
+            </p>
+
+            <div class="grade-amarras">
+
+                <article class="card-amarra">
+
+                    <div class="numero-amarra">01</div>
+
+                    <h4>Bastões</h4>
+
+                    <p>
+                        Peças de madeira utilizadas como elementos
+                        de união e composição das estruturas didáticas.
+                        Devem estar íntegras, sem farpas ou rachaduras.
+                    </p>
+
+                    <span class="finalidade">Estrutura</span>
+
+                </article>
+
+
+                <article class="card-amarra">
+
+                    <div class="numero-amarra">02</div>
+
+                    <h4>Cordas</h4>
+
+                    <p>
+                        Utilizadas na execução das amarras. Devem ser
+                        apropriadas ao exercício, estar em boas condições
+                        e ser inspecionadas antes do uso.
+                    </p>
+
+                    <span class="finalidade">União</span>
+
+                </article>
+
+
+                <article class="card-amarra">
+
+                    <div class="numero-amarra">03</div>
+
+                    <h4>Troncos e varas</h4>
+
+                    <p>
+                        Podem ser utilizados em modelos de construção,
+                        respeitando as dimensões, o peso e as limitações
+                        da atividade.
+                    </p>
+
+                    <span class="finalidade">Composição</span>
+
+                </article>
+
+
+                <article class="card-amarra">
+
+                    <div class="numero-amarra">04</div>
+
+                    <h4>Área de trabalho</h4>
+
+                    <p>
+                        Espaço organizado, plano e livre de obstáculos,
+                        permitindo que os participantes trabalhem
+                        com tranquilidade.
+                    </p>
+
+                    <span class="finalidade">Organização</span>
+
+                </article>
+
+            </div>
+
+            <div class="alerta-seguranca">
+
+                <strong>Cuidado com os materiais</strong>
+
+                <p>
+                    Não utilizar madeira podre, rachada, com pontas
+                    perigosas ou farpas. As cordas devem ser verificadas
+                    antes dos exercícios e substituídas quando
+                    apresentarem danos.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CLASSIFICAÇÃO -->
+
+        <section class="secao">
+
+            <h3>5. Principais Tipos de Amarras</h3>
+
+            <p>
+                Existem diferentes formas de unir bastões. A escolha
+                depende da posição das peças e da finalidade da
+                construção.
+            </p>
+
+            <div class="grade-amarras">
+
+                <article class="card-amarra">
+
+                    <div class="numero-amarra">01</div>
+
+                    <h4>Amarra Quadrada</h4>
+
+                    <p>
+                        Utilizada para unir dois bastões que se cruzam,
+                        geralmente formando um ângulo próximo de 90 graus.
+                        É uma das amarras tradicionais da pioneiria.
+                    </p>
+
+                    <span class="finalidade">União em ângulo reto</span>
+
+                </article>
+
+
+                <article class="card-amarra">
+
+                    <div class="numero-amarra">02</div>
+
+                    <h4>Amarra Diagonal</h4>
+
+                    <p>
+                        Empregada na união de bastões que precisam
+                        permanecer juntos em uma disposição diagonal.
+                        Sua estrutura envolve passagens cruzadas.
+                    </p>
+
+                    <span class="finalidade">União diagonal</span>
+
+                </article>
+
+
+                <article class="card-amarra">
+
+                    <div class="numero-amarra">03</div>
+
+                    <h4>Amarra Paralela ou Redonda</h4>
+
+                    <p>
+                        Utilizada para reunir peças posicionadas
+                        paralelamente, especialmente em exercícios
+                        de união de extremidades de bastões.
+                    </p>
+
+                    <span class="finalidade">União paralela</span>
+
+                </article>
+
+
+                <article class="card-amarra">
+
+                    <div class="numero-amarra">04</div>
+
+                    <h4>Amarra Quadrada Japonesa</h4>
+
+                    <p>
+                        Outra modalidade de união de dois bastões
+                        em ângulo reto, com uma disposição própria
+                        das voltas ao redor das peças.
+                    </p>
+
+                    <span class="finalidade">União em ângulo reto</span>
+
+                </article>
+
+            </div>
+
+            <div class="destaque">
+
+                <strong>Importante:</strong>
+
+                <p>
+                    As amarras apresentadas possuem características
+                    próprias. Não se deve escolher uma delas apenas
+                    pela aparência: é preciso compreender a disposição
+                    das peças e a finalidade da união.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- AMARRA QUADRADA -->
+
+        <section class="secao">
+
+            <h3>6. Amarra Quadrada</h3>
+
+            <p>
+                A Amarra Quadrada é tradicionalmente empregada para
+                unir dois bastões que se cruzam em ângulo reto.
+                É uma das técnicas mais conhecidas da pioneiria.
+            </p>
+
+            <h4>Características</h4>
+
+            <ul class="lista-conteudo">
+
+                <li>É utilizada na união de dois bastões cruzados.</li>
+
+                <li>Possui voltas que envolvem os dois elementos.</li>
+
+                <li>Apresenta passagens de aperto entre as peças.</li>
+
+                <li>Exige atenção à disposição e ao ajuste das voltas.</li>
+
+            </ul>
+
+            <h4>O que observar durante a demonstração?</h4>
+
+            <ul class="lista-conteudo">
+
+                <li>Posição inicial dos dois bastões.</li>
+
+                <li>Local em que a amarra começa.</li>
+
+                <li>Sentido das voltas ao redor das peças.</li>
+
+                <li>Organização das passagens de aperto.</li>
+
+                <li>Forma de finalização.</li>
+
+            </ul>
+
+            <div class="destaque">
+
+                <strong>Aplicação didática:</strong>
+
+                <p>
+                    O primeiro exercício poderá utilizar dois bastões
+                    pequenos, apoiados sobre uma mesa, para que o
+                    estudante observe a disposição da amarra e
+                    compreenda sua finalidade.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- AMARRA DIAGONAL -->
+
+        <section class="secao">
+
+            <h3>7. Amarra Diagonal</h3>
+
+            <p>
+                A Amarra Diagonal é utilizada quando os bastões
+                precisam ser unidos em uma disposição diagonal.
+                Sua característica marcante é a presença de
+                passagens cruzadas ao redor das peças.
+            </p>
+
+            <h4>Características</h4>
+
+            <ul class="lista-conteudo">
+
+                <li>É utilizada para unir bastões em posição diagonal.</li>
+
+                <li>Apresenta voltas cruzadas.</li>
+
+                <li>Exige atenção ao posicionamento inicial.</li>
+
+                <li>O ajuste deve manter as peças organizadas.</li>
+
+            </ul>
+
+            <div class="destaque">
+
+                <strong>Aplicação didática:</strong>
+
+                <p>
+                    Utilizar dois bastões de treinamento cruzados
+                    em uma disposição diagonal. O estudante deverá
+                    observar como a amarra envolve as peças e
+                    como as passagens se organizam.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- AMARRA PARALELA -->
+
+        <section class="secao">
+
+            <h3>8. Amarra Paralela ou Redonda</h3>
+
+            <p>
+                A Amarra Paralela ou Redonda é utilizada para unir
+                bastões posicionados paralelamente. É especialmente
+                interessante para estudar a organização das voltas
+                em torno de duas peças.
+            </p>
+
+            <h4>Características</h4>
+
+            <ul class="lista-conteudo">
+
+                <li>É empregada na união de bastões paralelos.</li>
+
+                <li>Apresenta voltas distribuídas ao redor das peças.</li>
+
+                <li>Exige atenção à disposição dos bastões.</li>
+
+                <li>Precisa ser ajustada e inspecionada após a execução.</li>
+
+            </ul>
+
+            <div class="destaque">
+
+                <strong>Aplicação didática:</strong>
+
+                <p>
+                    Utilizar dois bastões curtos e paralelos para
+                    observar como a corda reúne as peças em uma
+                    configuração organizada.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUADRADA JAPONESA -->
+
+        <section class="secao">
+
+            <h3>9. Amarra Quadrada Japonesa</h3>
+
+            <p>
+                A Amarra Quadrada Japonesa é outra modalidade de
+                união de bastões em ângulo reto. Sua disposição
+                das voltas apresenta características diferentes
+                da amarra quadrada tradicional.
+            </p>
+
+            <h4>Características</h4>
+
+            <ul class="lista-conteudo">
+
+                <li>É utilizada para unir dois bastões em ângulo reto.</li>
+
+                <li>Apresenta uma disposição própria das passagens da corda.</li>
+
+                <li>Permite comparar diferentes formas de realizar uma união.</li>
+
+                <li>Exige observação cuidadosa da sequência de execução.</li>
+
+            </ul>
+
+            <div class="destaque">
+
+                <strong>Aplicação didática:</strong>
+
+                <p>
+                    Comparar visualmente a Amarra Quadrada tradicional
+                    e a Quadrada Japonesa, identificando semelhanças
+                    e diferenças na organização das voltas.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PIONEIRIAS -->
+
+        <section class="secao">
+
+            <h3>10. O que são Pioneirias?</h3>
+
+            <p>
+                Pioneirias são construções realizadas, tradicionalmente,
+                com bastões, troncos, cordas e amarras. Elas permitem
+                desenvolver soluções práticas para necessidades
+                de organização e apoio em atividades ao ar livre.
+            </p>
+
+            <p>
+                A construção de pioneirias exige planejamento,
+                conhecimento dos materiais, organização do trabalho
+                e compreensão das limitações de cada estrutura.
+            </p>
+
+            <h4>Exemplos de construções didáticas</h4>
+
+            <ul class="lista-conteudo">
+
+                <li>
+                    <strong>Modelo de banco:</strong>
+                    representação em pequena escala de uma estrutura
+                    simples de assento.
+                </li>
+
+                <li>
+                    <strong>Suporte para materiais:</strong>
+                    modelo demonstrativo para compreender a união
+                    de bastões.
+                </li>
+
+                <li>
+                    <strong>Estrutura geométrica:</strong>
+                    construção pequena para observar cruzamentos,
+                    ângulos e disposição das peças.
+                </li>
+
+                <li>
+                    <strong>Modelo de tripé:</strong>
+                    representação didática da união de três bastões.
+                </li>
+
+                <li>
+                    <strong>Maquete de portal:</strong>
+                    representação em escala reduzida de uma entrada
+                    decorativa para uma área de atividade.
+                </li>
+
+            </ul>
+
+            <div class="quadro-atencao">
+
+                <strong>Limite das atividades deste curso</strong>
+
+                <p>
+                    Os exemplos serão estudados inicialmente em
+                    pequena escala ou em estruturas demonstrativas
+                    apoiadas no chão. Não serão utilizados para
+                    construir pontes, torres, andaimes, plataformas
+                    elevadas ou estruturas destinadas a sustentar
+                    pessoas.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PLANEJAMENTO -->
+
+        <section class="secao">
+
+            <h3>11. Planejamento de uma Pioneiria</h3>
+
+            <p>
+                Uma construção começa com a identificação de uma
+                necessidade. Antes de separar os materiais, é
+                necessário definir o que será construído e como
+                a atividade será realizada.
+            </p>
+
+            <div class="etapas">
+
+                <div class="etapa">
+                    <strong>01. Definir</strong>
+                    <span>Identificar a finalidade da construção.</span>
+                </div>
+
+                <div class="etapa">
+                    <strong>02. Desenhar</strong>
+                    <span>Representar a ideia em um esquema simples.</span>
+                </div>
+
+                <div class="etapa">
+                    <strong>03. Selecionar</strong>
+                    <span>Escolher os materiais adequados ao exercício.</span>
+                </div>
+
+                <div class="etapa">
+                    <strong>04. Organizar</strong>
+                    <span>Distribuir as tarefas entre os participantes.</span>
+                </div>
+
+                <div class="etapa">
+                    <strong>05. Montar</strong>
+                    <span>Executar a atividade com orientação.</span>
+                </div>
+
+                <div class="etapa">
+                    <strong>06. Verificar</strong>
+                    <span>Inspecionar o resultado e organizar os materiais.</span>
+                </div>
+
+            </div>
+
+            <div class="destaque">
+
+                <strong>Uma boa construção começa no planejamento.</strong>
+
+                <p>
+                    O desenho, a escolha dos materiais e a distribuição
+                    das tarefas ajudam a evitar improvisações e
+                    contribuem para uma atividade mais organizada.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRABALHO EM EQUIPE -->
+
+        <section class="secao">
+
+            <h3>12. Trabalho em Equipe</h3>
+
+            <p>
+                As pioneirias também são oportunidades de desenvolver
+                cooperação. Uma construção coletiva exige comunicação,
+                paciência e respeito ao trabalho dos demais participantes.
+            </p>
+
+            <h4>Atitudes importantes</h4>
+
+            <ul class="lista-conteudo">
+
+                <li>Ouvir as orientações do conselheiro.</li>
+
+                <li>Respeitar a função de cada integrante.</li>
+
+                <li>Compartilhar os materiais de maneira organizada.</li>
+
+                <li>Solicitar ajuda quando houver dificuldade.</li>
+
+                <li>Não executar movimentos sem compreender a tarefa.</li>
+
+                <li>Contribuir para a limpeza e organização do local.</li>
+
+            </ul>
+
+            <div class="destaque">
+
+                <strong>Formação do caráter:</strong>
+
+                <p>
+                    O trabalho em equipe ensina que uma realização
+                    coletiva depende da contribuição responsável
+                    de cada participante.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRÁTICA -->
+
+        <section class="secao">
+
+            <h3>13. Aprender a Fazer — Oficina de Amarras</h3>
+
+            <p>
+                A oficina deverá começar com exercícios simples,
+                utilizando bastões pequenos e cordas de treinamento.
+                O objetivo inicial é compreender a disposição das
+                peças e observar a organização das amarras.
+            </p>
+
+            <h4>Materiais necessários</h4>
+
+            <ul class="lista-conteudo">
+
+                <li>Dois ou três bastões pequenos e sem farpas.</li>
+
+                <li>Cordas apropriadas para treinamento.</li>
+
+                <li>Superfície plana para apoiar os materiais.</li>
+
+                <li>Desenhos ou demonstrações das amarras estudadas.</li>
+
+                <li>Orientação do conselheiro.</li>
+
+            </ul>
+
+            <h4>Atividades sugeridas</h4>
+
+            <ol class="lista-conteudo">
+
+                <li>Identificar os materiais utilizados em uma amarra.</li>
+
+                <li>Observar dois bastões em posição perpendicular.</li>
+
+                <li>Comparar a disposição de uma amarra quadrada e de uma diagonal.</li>
+
+                <li>Observar a união de dois bastões paralelos.</li>
+
+                <li>Construir uma pequena representação geométrica.</li>
+
+                <li>Explicar ao grupo a finalidade da amarra escolhida.</li>
+
+            </ol>
+
+            <div class="alerta-seguranca">
+
+                <strong>Orientação para o conselheiro</strong>
+
+                <p>
+                    As atividades práticas devem ser realizadas
+                    com materiais leves, em pequena escala e sob
+                    supervisão. Não permitir que os participantes
+                    subam, pendurem-se ou apoiem seu peso nas
+                    estruturas construídas.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEGURANÇA -->
+
+        <section class="secao">
+
+            <h3>14. Segurança nas Amarras e Pioneirias</h3>
+
+            <p>
+                Uma estrutura aparentemente firme não é necessariamente
+                segura. A resistência depende dos materiais, da
+                execução, da geometria, das condições de apoio e
+                de muitos outros fatores.
+            </p>
+
+            <ul class="lista-conteudo">
+
+                <li>Inspecionar todos os bastões antes da atividade.</li>
+
+                <li>Verificar as cordas e descartar materiais danificados.</li>
+
+                <li>Manter a área de trabalho organizada.</li>
+
+                <li>Não utilizar ferramentas sem supervisão e orientação.</li>
+
+                <li>Não construir estruturas elevadas como exercício improvisado.</li>
+
+                <li>Não permitir que pessoas subam ou se apoiem nas pioneirias didáticas.</li>
+
+                <li>Não utilizar as amarras para sustentação de pessoas ou cargas críticas.</li>
+
+                <li>Desmontar e guardar os materiais ao término da atividade.</li>
+
+            </ul>
+
+            <div class="alerta-seguranca">
+
+                <strong>SEGURANÇA EM PRIMEIRO LUGAR</strong>
+
+                <p>
+                    Este módulo ensina fundamentos de amarras e
+                    construções didáticas. Pontes, torres, andaimes,
+                    plataformas, estruturas elevadas e instalações
+                    destinadas a suportar pessoas exigem projeto,
+                    dimensionamento e supervisão técnica especializada.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- REFLEXÃO -->
+
+        <section class="reflexao">
+
+            <h3>15. Reflexão Final</h3>
+
+            <p>
+                "Melhor é serem dois do que um, porque têm melhor
+                paga do seu trabalho."
+            </p>
+
+            <strong>Eclesiastes 4:9</strong>
+
+            <p style="font-style: normal; font-size: 0.95rem; margin-top: 20px;">
+
+                A construção coletiva ensina cooperação, paciência
+                e responsabilidade. Cada participante tem uma
+                contribuição importante para o resultado do grupo.
+
+            </p>
+
+        </section>
+
+
+        <!-- CONCLUSÃO -->
+
+        <section class="secao">
+
+            <h3>Conclusão do Módulo</h3>
+
+            <p>
+                O estudo das amarras amplia as possibilidades de
+                utilização das cordas e dos bastões nas atividades
+                de Arte de Acampar.
+            </p>
+
+            <p>
+                Ao compreender os diferentes tipos de amarras,
+                o Embaixador desenvolve habilidades de observação,
+                planejamento, organização e trabalho em equipe.
+            </p>
+
+            <p>
+                As pioneirias representam a aplicação prática
+                desses conhecimentos, sempre respeitando os
+                materiais, os limites das construções e a
+                segurança dos participantes.
+            </p>
+
+            <p>
+                No próximo módulo, estudaremos as barracas,
+                seus componentes, sua organização e os cuidados
+                necessários para sua montagem e conservação.
+            </p>
+
+        </section>
+
+
+        <div class="versiculo">
+
+            <p>
+                "Tudo quanto fizerdes, fazei-o de todo o coração,
+                como ao Senhor e não aos homens."
+            </p>
+
+            <strong>Colossenses 3:23</strong>
+
+        </div>
+
+
+        <!-- AÇÕES -->
+
+        <div class="acoes-modulo">
+
+            <a href="../modulo-03/acamp_03.html" class="botao-acao">
+                ← Módulo 03
+            </a>
+
+            <button class="botao-acao" onclick="window.print()">
+                Imprimir / Salvar PDF
+            </button>
+
+            <a href="../../acamp_er.html" class="botao-acao">
+                Página Inicial
+            </a>
+
+            <a href="../modulo-05/acamp_05.html" class="botao-acao">
+                Próximo Módulo →
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer class="rodape-modulo">
+
+        <p><strong>EMBAIXADORES DO REI</strong></p>
+
+        <p>Escola Virtual de Arte de Acampar</p>
+
+        <p>Conhecimento, preparo, responsabilidade e serviço.</p>
+
+    </footer>
+
+</body>
+
+</html>
