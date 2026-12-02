@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Módulo 06 - Construção de Abrigos. Escola Virtual de Arte de Acampar dos Embaixadores do Rei.">
+
+    <meta name="theme-color" content="#102B49">
+
+    <title>Módulo 06 | Construção de Abrigos - Embaixadores do Rei</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --azul-escuro: #102B49;
+            --azul-medio: #183D61;
+            --azul-claro: #294F70;
+            --dourado: #C5A15B;
+            --dourado-claro: #E0C98F;
+            --creme: #F5F3EE;
+            --branco: #FFFFFF;
+            --texto: #303943;
+            --cinza: #66717D;
+            --borda: #DCE1E6;
+            --verde: #526D52;
+            --sombra: 0 8px 24px rgba(16, 43, 73, 0.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #F0F2F4;
+            color: var(--texto);
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.75;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .cabecalho {
+            background: var(--azul-escuro);
+            color: var(--branco);
+            padding: 18px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            border-bottom: 4px solid var(--dourado);
+        }
+
+        .identidade {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .identidade img {
+            width: 68px;
+            height: 68px;
+            object-fit: contain;
+        }
+
+        .identidade-texto span {
+            color: var(--dourado-claro);
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .identidade-texto h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.25rem;
+            line-height: 1.4;
+        }
+
+        .identidade-texto p {
+            font-size: 0.78rem;
+            color: #D8E0E8;
+        }
+
+        .menu-superior {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .menu-superior a {
+            color: var(--branco);
+            font-size: 0.86rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .menu-superior a:hover {
+            color: var(--dourado-claro);
+        }
+
+        .banner {
+            background:
+                linear-gradient(110deg,
+                    rgba(16, 43, 73, 0.97),
+                    rgba(24, 61, 97, 0.92));
+            color: var(--branco);
+            padding: 75px 8%;
+            text-align: center;
+            border-bottom: 5px solid var(--dourado);
+        }
+
+        .banner .numero {
+            display: inline-block;
+            color: var(--dourado-claro);
+            border: 1px solid var(--dourado);
+            padding: 7px 20px;
+            letter-spacing: 2px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .banner h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            margin-bottom: 15px;
+        }
+
+        .banner p {
+            max-width: 760px;
+            margin: auto;
+            color: #E3EAF0;
+            font-size: 1.05rem;
+        }
+
+        .conteudo {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 22px;
+        }
+
+        .bloco {
+            background: var(--branco);
+            padding: 35px;
+            margin-bottom: 28px;
+            border-radius: 9px;
+            box-shadow: var(--sombra);
+            border-left: 5px solid var(--dourado);
+        }
+
+        .titulo-secao {
+            margin-bottom: 22px;
+        }
+
+        .titulo-secao span {
+            color: var(--dourado);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .titulo-secao h2 {
+            color: var(--azul-escuro);
+            font-family: 'Cinzel', serif;
+            font-size: 1.65rem;
+            line-height: 1.4;
+            margin-top: 5px;
+        }
+
+        .bloco h3 {
+            color: var(--azul-medio);
+            font-size: 1.15rem;
+            margin: 25px 0 10px;
+        }
+
+        .bloco p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .bloco ul,
+        .bloco ol {
+            padding-left: 25px;
+            margin: 12px 0 18px;
+        }
+
+        .bloco li {
+            margin-bottom: 9px;
+        }
+
+        .destaque {
+            background: var(--creme);
+            border-left: 4px solid var(--dourado);
+            padding: 20px 24px;
+            margin: 22px 0;
+            border-radius: 5px;
+        }
+
+        .destaque strong {
+            color: var(--azul-escuro);
+        }
+
+        .alerta {
+            background: #FFF4E8;
+            border-left: 5px solid #C47B37;
+            padding: 20px 24px;
+            margin: 22px 0;
+            border-radius: 5px;
+        }
+
+        .alerta strong {
+            color: #8B4F1F;
+        }
+
+        .seguranca {
+            background: #EDF3ED;
+            border-left: 5px solid var(--verde);
+            padding: 20px 24px;
+            margin: 22px 0;
+            border-radius: 5px;
+        }
+
+        .seguranca strong {
+            color: #405A40;
+        }
+
+        .grade-modelos {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .modelo {
+            border: 1px solid var(--borda);
+            border-radius: 8px;
+            padding: 22px;
+            background: #FCFCFB;
+        }
+
+        .modelo .numero-modelo {
+            display: inline-block;
+            color: var(--dourado);
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .modelo h3 {
+            margin: 0 0 12px;
+            color: var(--azul-escuro);
+        }
+
+        .modelo p {
+            font-size: 0.94rem;
+            margin-bottom: 0;
+        }
+
+        .lista-etapas {
+            counter-reset: etapa;
+            list-style: none;
+            padding: 0 !important;
+        }
+
+        .lista-etapas li {
+            counter-increment: etapa;
+            position: relative;
+            padding: 12px 15px 12px 55px;
+            margin-bottom: 12px;
+            background: #F7F8F9;
+            border-radius: 5px;
+        }
+
+        .lista-etapas li::before {
+            content: counter(etapa, decimal-leading-zero);
+            position: absolute;
+            left: 14px;
+            top: 11px;
+            color: var(--dourado);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .atividade {
+            background: var(--azul-escuro);
+            color: var(--branco);
+            padding: 35px;
+            border-radius: 9px;
+            margin-bottom: 28px;
+        }
+
+        .atividade h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--dourado-claro);
+            margin-bottom: 18px;
+        }
+
+        .atividade p {
+            margin-bottom: 15px;
+        }
+
+        .atividade ul {
+            padding-left: 25px;
+        }
+
+        .atividade li {
+            margin-bottom: 10px;
+        }
+
+        .questao {
+            border-bottom: 1px solid var(--borda);
+            padding: 20px 0;
+        }
+
+        .questao:last-child {
+            border-bottom: none;
+        }
+
+        .questao p {
+            font-weight: 700;
+            color: var(--azul-escuro);
+        }
+
+        .questao label {
+            display: block;
+            padding: 6px 0;
+            cursor: pointer;
+        }
+
+        .questao input {
+            margin-right: 8px;
+        }
+
+        .botao-avaliar {
+            background: var(--azul-escuro);
+            color: var(--branco);
+            border: none;
+            padding: 13px 27px;
+            border-radius: 5px;
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .botao-avaliar:hover {
+            background: var(--azul-claro);
+        }
+
+        #resultado {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: 700;
+            display: none;
+        }
+
+        .navegacao-modulos {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 35px 0;
+            flex-wrap: wrap;
+        }
+
+        .botao-navegacao {
+            display: inline-block;
+            padding: 13px 22px;
+            background: var(--azul-escuro);
+            color: var(--branco);
+            border-radius: 5px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .botao-navegacao:hover {
+            background: var(--azul-claro);
+        }
+
+        .botao-imprimir {
+            display: block;
+            margin: 30px auto;
+            padding: 13px 25px;
+            border: 2px solid var(--dourado);
+            background: transparent;
+            color: var(--azul-escuro);
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .botao-imprimir:hover {
+            background: var(--dourado);
+            color: var(--branco);
+        }
+
+        .rodape {
+            background: var(--azul-escuro);
+            color: var(--branco);
+            text-align: center;
+            padding: 35px 20px;
+            border-top: 4px solid var(--dourado);
+        }
+
+        .rodape h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--dourado-claro);
+            margin-bottom: 8px;
+        }
+
+        .rodape p {
+            font-size: 0.85rem;
+            color: #D8E0E8;
+        }
+
+        @media (max-width: 760px) {
+            .cabecalho {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .menu-superior {
+                justify-content: center;
+                gap: 12px 18px;
+            }
+
+            .identidade {
+                flex-direction: column;
+            }
+
+            .grade-modelos {
+                grid-template-columns: 1fr;
+            }
+
+            .bloco {
+                padding: 23px;
+            }
+
+            .navegacao-modulos {
+                flex-direction: column;
+            }
+
+            .botao-navegacao {
+                text-align: center;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                font-size: 11pt;
+            }
+
+            .cabecalho,
+            .navegacao-modulos,
+            .botao-imprimir,
+            .botao-avaliar,
+            .rodape {
+                display: none !important;
+            }
+
+            .banner {
+                padding: 25px;
+                background: white !important;
+                color: var(--azul-escuro);
+                border: 1px solid var(--dourado);
+            }
+
+            .banner p {
+                color: var(--texto);
+            }
+
+            .conteudo {
+                max-width: 100%;
+                margin: 15px auto;
+            }
+
+            .bloco,
+            .atividade {
+                box-shadow: none;
+                break-inside: avoid;
+                border: 1px solid #CCC;
+                margin-bottom: 15px;
+            }
+
+            .atividade {
+                background: white;
+                color: var(--texto);
+            }
+
+            .atividade h2 {
+                color: var(--azul-escuro);
+            }
+
+            .modelo {
+                break-inside: avoid;
+            }
+
+            a {
+                color: inherit;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho">
+
+        <div class="identidade">
+
+            <img src="../../imagens/identidade-er/insignia-er.png"
+                alt="Insígnia oficial dos Embaixadores do Rei">
+
+            <div class="identidade-texto">
+                <span>ESCOLA VIRTUAL</span>
+                <h1>ARTE DE ACAMPAR</h1>
+                <p>Embaixadores do Rei</p>
+            </div>
+
+        </div>
+
+        <nav class="menu-superior">
+            <a href="../../index.html">Início</a>
+            <a href="#conteudo">Conteúdo</a>
+            <a href="#modelos">Modelos</a>
+            <a href="#atividade">Prática</a>
+            <a href="#avaliacao">Avaliação</a>
+        </nav>
+
+    </header>
+
+
+    <!-- APRESENTAÇÃO -->
+
+    <section class="banner">
+
+        <span class="numero">MÓDULO 06</span>
+
+        <h2>CONSTRUÇÃO DE ABRIGOS</h2>
+
+        <p>
+            Aprendendo a planejar e construir diferentes formas
+            de proteção temporária utilizando materiais,
+            estruturas e recursos disponíveis.
+        </p>
+
+    </section>
+
+
+    <main class="conteudo" id="conteudo">
+
+
+        <!-- 1. INTRODUÇÃO -->
+
+        <section class="bloco">
+
+            <div class="titulo-secao">
+                <span>UNIDADE 01</span>
+                <h2>O que é um abrigo?</h2>
+            </div>
+
+            <p>
+                Na Arte de Acampar, abrigo é uma estrutura ou espaço
+                organizado para oferecer proteção temporária contra
+                determinadas condições do ambiente, como sol, vento
+                e chuva.
+            </p>
+
+            <p>
+                Construir um abrigo exige observação, planejamento,
+                criatividade e conhecimento dos materiais disponíveis.
+                É necessário compreender como a cobertura será sustentada,
+                como a água será conduzida para fora e de que maneira
+                a estrutura poderá permanecer estável.
+            </p>
+
+            <p>
+                Diferentemente de uma barraca industrializada, que possui
+                componentes e estrutura próprios, muitos abrigos podem
+                ser construídos ou adaptados a partir de mantas, lonas,
+                varas, taquaras e outros materiais adequados.
+            </p>
+
+            <div class="destaque">
+                <strong>Princípio fundamental:</strong>
+                um bom abrigo não depende apenas de sua aparência.
+                Ele precisa ser planejado de acordo com o ambiente,
+                os materiais disponíveis, a finalidade e os limites
+                de segurança da construção.
+            </div>
+
+        </section>
+
+
+        <!-- 2. FINALIDADES -->
+
+        <section class="bloco">
+
+            <div class="titulo-secao">
+                <span>UNIDADE 02</span>
+                <h2>Finalidades e características dos abrigos</h2>
+            </div>
+
+            <p>
+                Os abrigos podem apresentar diferentes formas,
+                dimensões e materiais. A escolha depende das
+                necessidades da atividade e das condições ambientais.
+            </p>
+
+            <h3>Principais finalidades</h3>
+
+            <ul>
+                <li>Proporcionar sombra e proteção contra o sol.</li>
+                <li>Reduzir a exposição direta ao vento.</li>
+                <li>Oferecer cobertura contra chuva moderada, quando
+                    construídos com materiais apropriados.</li>
+                <li>Proteger equipamentos e materiais da umidade.</li>
+                <li>Servir como estrutura de apoio em atividades
+                    educativas ao ar livre.</li>
+                <li>Demonstrar a capacidade de planejamento e
+                    adaptação aos recursos disponíveis.</li>
+            </ul>
+
+            <h3>O que determina a qualidade de um abrigo?</h3>
+
+            <ul>
+                <li>Escolha adequada do local.</li>
+                <li>Resistência e adequação dos materiais.</li>
+                <li>Estabilidade dos pontos de sustentação.</li>
+                <li>Inclinação e disposição da cobertura.</li>
+                <li>Proteção contra vento e escoamento da água.</li>
+                <li>Possibilidade de montagem e desmontagem seguras.</li>
+            </ul>
+
+        </section>
+
+
+        <!-- 3. MATERIAIS -->
+
+        <section class="bloco">
+
+            <div class="titulo-secao">
+                <span>UNIDADE 03</span>
+                <h2>Materiais utilizados na construção</h2>
+            </div>
+
+            <p>
+                A construção de abrigos pode utilizar diferentes
+                materiais. Cada um possui características próprias
+                e deve ser escolhido conforme a finalidade da estrutura.
+            </p>
+
+            <h3>Materiais para cobertura</h3>
+
+            <ul>
+                <li><strong>Lona plástica:</strong> pode oferecer
+                    proteção contra chuva, desde que seja apropriada,
+                    esteja em boas condições e seja corretamente instalada.</li>
+
+                <li><strong>Manta ou tecido resistente:</strong>
+                    pode ser utilizado em demonstrações e em estruturas
+                    compatíveis com suas características.</li>
+
+                <li><strong>Materiais vegetais:</strong> folhas,
+                    capim seco e outros elementos naturais aparecem
+                    em modelos tradicionais de abrigos, mas seu uso
+                    depende de autorização, disponibilidade e condições
+                    ambientais.</li>
+            </ul>
+
+            <h3>Materiais para estrutura e sustentação</h3>
+
+            <ul>
+                <li>Varas de madeira adequadas.</li>
+                <li>Taquaras resistentes e em boas condições.</li>
+                <li>Cordas apropriadas para fixação.</li>
+                <li>Estacas adequadas ao terreno.</li>
+                <li>Escoras e elementos auxiliares de sustentação.</li>
+            </ul>
+
+            <div class="alerta">
+                <strong>Atenção:</strong>
+                nunca retire galhos de árvores vivas ou destrua
+                vegetação para construir abrigos. O uso de materiais
+                naturais deve respeitar as regras do local e a
+                preservação ambiental. Dê preferência a materiais
+                trazidos previamente ou encontrados no solo, quando
+                seu recolhimento for permitido.
+            </div>
+
+        </section>
+
+
+        <!-- 4. MODELOS -->
+
+        <section class="bloco" id="modelos">
+
+            <div class="titulo-secao">
+                <span>UNIDADE 04</span>
+                <h2>Diferentes modelos de abrigos</h2>
+            </div>
+
+            <p>
+                Os modelos de abrigo variam conforme os materiais,
+                a finalidade e as condições do ambiente. Conhecer
+                essas possibilidades permite compreender como uma
+                cobertura pode ser organizada de diferentes maneiras.
+            </p>
+
+            <div class="grade-modelos">
+
+                <article class="modelo">
+
+                    <span class="numero-modelo">01</span>
+
+                    <h3>Abrigo inclinado ou tipo toldo</h3>
+
+                    <p>
+                        Possui uma cobertura inclinada, sustentada
+                        por pontos de apoio e fixação. É uma configuração
+                        simples, que pode oferecer proteção contra
+                        sol e chuva, conforme sua orientação e montagem.
+                    </p>
+
+                </article>
+
+
+                <article class="modelo">
+
+                    <span class="numero-modelo">02</span>
+
+                    <h3>Abrigo em duas águas</h3>
+
+                    <p>
+                        Apresenta uma cobertura com duas superfícies
+                        inclinadas que se encontram em uma parte mais
+                        elevada. A inclinação permite conduzir a água
+                        para os lados da estrutura.
+                    </p>
+
+                </article>
+
+
+                <article class="modelo">
+
+                    <span class="numero-modelo">03</span>
+
+                    <h3>Abrigo com abas de fechamento</h3>
+
+                    <p>
+                        Alguns modelos possuem abas que podem ser
+                        posicionadas para reduzir a entrada de vento
+                        e aumentar a proteção lateral. O abrigo conhecido
+                        como modelo de ratoeira, apresentado no manual
+                        de referência, utiliza essa característica.
+                    </p>
+
+                </article>
+
+
+                <article class="modelo">
+
+                    <span class="numero-modelo">04</span>
+
+                    <h3>Abrigo tipo vivac</h3>
+
+                    <p>
+                        É uma estrutura simples, de construção
+                        relativamente rápida, que pode receber uma
+                        cobertura de materiais apropriados. O manual
+                        apresenta modelos tradicionais revestidos
+                        com materiais vegetais.
+                    </p>
+
+                </article>
+
+
+                <article class="modelo">
+
+                    <span class="numero-modelo">05</span>
+
+                    <h3>Abrigo com varas ou taquaras</h3>
+
+                    <p>
+                        Pode ser organizado a partir de um ponto
+                        de origem, de onde partem varas inclinadas
+                        apoiadas por escoras. A cobertura pode ser
+                        feita com lona ou manta apropriada.
+                    </p>
+
+                </article>
+
+
+                <article class="modelo">
+
+                    <span class="numero-modelo">06</span>
+
+                    <h3>Abrigo de recursos naturais</h3>
+
+                    <p>
+                        Utiliza elementos naturais disponíveis
+                        e permitidos no ambiente. Pode apresentar
+                        diferentes formas de cobertura e proteção,
+                        sempre respeitando a conservação do local.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="destaque">
+                <strong>Observação:</strong>
+                os modelos apresentados representam configurações
+                diferentes de abrigo. A escolha não deve ser feita
+                apenas pela facilidade de construção, mas pela
+                adequação às condições reais de uso.
+            </div>
+
+        </section>
+
+
+        <!-- 5. ABRIGOS COM LONA -->
+
+        <section class="bloco">
+
+            <div class="titulo-secao">
+                <span>UNIDADE 05</span>
+                <h2>Abrigos construídos com lona ou manta</h2>
+            </div>
+
+            <p>
+                A lona é um dos materiais mais versáteis para a
+                construção de abrigos temporários. Com uma cobertura
+                adequada, cordas e pontos de sustentação, é possível
+                organizar diferentes configurações.
+            </p>
+
+            <p>
+                A forma de posicionar a lona influencia diretamente
+                a proteção oferecida. Uma cobertura muito horizontal,
+                por exemplo, pode acumular água. Já uma cobertura
+                inclinada facilita o escoamento, desde que esteja
+                corretamente tensionada e fixada.
+            </p>
+
+            <h3>Princípios de montagem</h3>
+
+            <ol class="lista-etapas">
+
+                <li>
+                    <strong>Escolher o local:</strong>
+                    observar o terreno, a drenagem natural,
+                    a exposição ao vento e os perigos existentes.
+                </li>
+
+                <li>
+                    <strong>Definir o formato:</strong>
+                    decidir se a cobertura será inclinada,
+                    em duas águas ou organizada em outra configuração.
+                </li>
+
+                <li>
+                    <strong>Planejar os apoios:</strong>
+                    identificar os pontos de sustentação e os
+                    materiais adequados para a estrutura.
+                </li>
+
+                <li>
+                    <strong>Posicionar a cobertura:</strong>
+                    distribuir a lona de maneira que ofereça
+                    proteção e permita o escoamento da água.
+                </li>
+
+                <li>
+                    <strong>Verificar a fixação:</strong>
+                    conferir os pontos de apoio, as cordas
+                    e a estabilidade geral da estrutura.
+                </li>
+
+            </ol>
+
+            <div class="alerta">
+                <strong>Importante:</strong>
+                um lençol comum pode ser utilizado em atividades
+                demonstrativas para compreender formatos e
+                posicionamento de apoios, mas não deve ser considerado
+                uma cobertura impermeável adequada para um acampamento.
+            </div>
+
+        </section>
+
+
+        <!-- 6. ABRIGOS COM ESTRUTURAS DE VARAS -->
+
+        <section class="bloco">
+
+            <div class="titulo-secao">
+                <span>UNIDADE 06</span>
+                <h2>Abrigos construídos com varas e taquaras</h2>
+            </div>
+
+            <p>
+                Uma possibilidade interessante da Arte de Acampar
+                é construir uma estrutura de sustentação utilizando
+                varas ou taquaras. Esse tipo de construção exige
+                planejamento e compreensão da distribuição dos apoios.
+            </p>
+
+            <p>
+                O manual Série Ar Livre 02 apresenta um modelo no
+                qual várias varas partem de uma região comum e são
+                projetadas para a frente. Escoras ajudam a organizar
+                e sustentar a estrutura, que recebe uma cobertura
+                de lona ou manta.
+            </p>
+
+            <h3>Elementos da estrutura</h3>
+
+            <ul>
+                <li><strong>Ponto de origem:</strong> região na qual
+                    as varas são organizadas para formar a estrutura.</li>
+
+                <li><strong>Varas principais:</strong> elementos
+                    que definem o formato e a projeção do abrigo.</li>
+
+                <li><strong>Escoras:</strong> elementos auxiliares
+                    que ajudam a manter a disposição da estrutura.</li>
+
+                <li><strong>Cobertura:</strong> lona ou manta
+                    apropriada, posicionada sobre a armação.</li>
+
+                <li><strong>Fixações:</strong> elementos que mantêm
+                    as partes organizadas e estáveis.</li>
+            </ul>
+
+            <div class="destaque">
+                <strong>O que o aluno deve compreender:</strong>
+                a estrutura não é formada pela simples reunião
+                de galhos. É necessário planejar a disposição
+                das varas, os pontos de apoio, as escoras e a
+                maneira como a cobertura será sustentada.
+            </div>
+
+            <p>
+                A construção prática desse modelo deverá ser
+                acompanhada por um conselheiro, utilizando materiais
+                previamente selecionados e uma sequência de montagem
+                adequada à atividade.
+            </p>
+
+        </section>
+
+
+        <!-- 7. ABRIGOS NATURAIS E VIVAC -->
+
+        <section class="bloco">
+
+            <div class="titulo-secao">
+                <span>UNIDADE 07</span>
+                <h2>Abrigos naturais e o modelo vivac</h2>
+            </div>
+
+            <p>
+                Os abrigos tradicionais podem utilizar materiais
+                naturais como folhas, capim seco e outros elementos
+                vegetais. O manual apresenta o modelo vivac como
+                uma cabana que pode ser construída rapidamente
+                e revestida com materiais apropriados.
+            </p>
+
+            <p>
+                Esses modelos ajudam a compreender como a cobertura
+                pode ser organizada em camadas e como a disposição
+                dos materiais influencia a proteção oferecida.
+            </p>
+
+            <h3>Aspectos que precisam ser observados</h3>
+
+            <ul>
+                <li>A cobertura deve impedir, tanto quanto possível,
+                    a entrada direta da água.</li>
+
+                <li>Os materiais utilizados precisam estar em
+                    condições adequadas de higiene e conservação.</li>
+
+                <li>É necessário observar a presença de insetos,
+                    animais, fungos e plantas que possam causar irritação
+                    ou outros riscos.</li>
+
+                <li>A estrutura precisa permitir ventilação apropriada.</li>
+
+                <li>O local deve ser escolhido sem comprometer
+                    a vegetação e a fauna.</li>
+            </ul>
+
+            <div class="alerta">
+                <strong>Limite importante:</strong>
+                a construção de abrigos com vegetação não autoriza
+                retirar plantas, cortar árvores ou modificar o
+                ambiente natural. Em áreas protegidas, parques e
+                propriedades particulares, devem ser respeitadas
+                as regras específicas do local.
+            </div>
+
+        </section>
+
+
+        <!-- 8. ABRIGOS EM ACAMPAMENTOS VOLANTES -->
+
+        <section class="bloco">
+
+            <div class="titulo-secao">
+                <span>UNIDADE 08</span>
+                <h2>Abrigos em acampamentos volantes</h2>
+            </div>
+
+            <p>
+                Em atividades de deslocamento, caminhadas e
+                acampamentos volantes, pode ser necessário
+                transportar equipamentos mais leves e compactos.
+                Por isso, uma lona adequada pode representar
+                um recurso importante para a construção de
+                uma proteção temporária.
+            </p>
+
+            <p>
+                O manual de referência apresenta diferentes
+                configurações de abrigos para esse tipo de
+                atividade. Algumas utilizam pontos de apoio
+                e cordas; outras aproveitam estruturas simples
+                para organizar a cobertura.
+            </p>
+
+            <h3>O que considerar?</h3>
+
+            <ul>
+                <li>Peso e volume dos materiais transportados.</li>
+                <li>Facilidade de montagem e desmontagem.</li>
+                <li>Tempo necessário para organizar a proteção.</li>
+                <li>Condições do terreno e exposição ao vento.</li>
+                <li>Proteção da cabeça e do corpo contra as condições
+                    ambientais.</li>
+                <li>Possibilidade de abandonar o local rapidamente
+                    se as condições se tornarem perigosas.</li>
+            </ul>
+
+            <div class="destaque">
+                <strong>Aprendizado:</strong>
+                em um acampamento volante, o planejamento do
+                equipamento é fundamental. A capacidade de montar
+                um abrigo simples não substitui a necessidade de
+                levar materiais adequados e prever as condições
+                ambientais da atividade.
+            </div>
+
+        </section>
+
+
+        <!-- 9. ESCOLHA DO LOCAL -->
+
+        <section class="bloco">
+
+            <div class="titulo-secao">
+                <span>UNIDADE 09</span>
+                <h2>Escolha e preparação do local</h2>
+            </div>
+
+            <p>
+                Antes de construir qualquer abrigo, é necessário
+                observar cuidadosamente o ambiente. Uma estrutura
+                bem construída pode se tornar perigosa quando
+                instalada em um local inadequado.
+            </p>
+
+            <h3>Locais que devem ser evitados</h3>
+
+            <ul>
+                <li>Leitos de rios, córregos e áreas sujeitas
+                    a enxurradas.</li>
+
+                <li>Depressões onde a água da chuva possa se acumular.</li>
+
+                <li>Áreas sob galhos secos, árvores danificadas
+                    ou estruturas instáveis.</li>
+
+                <li>Encostas com sinais de erosão ou risco de
+                    deslizamento.</li>
+
+                <li>Locais próximos de barrancos, pedras soltas
+                    ou outros elementos que possam cair.</li>
+
+                <li>Áreas com presença de animais perigosos,
+                    ninhos ou vegetação desconhecida.</li>
+            </ul>
+
+            <h3>Preparação responsável</h3>
+
+            <p>
+                A preparação deve priorizar a limpeza cuidadosa
+                de pequenos resíduos que possam causar desconforto
+                ou acidentes, sem alterar desnecessariamente
+                o terreno ou a vegetação.
+            </p>
+
+            <div class="seguranca">
+                <strong>Prática ambiental responsável:</strong>
+                não abra valetas ao redor dos abrigos. A drenagem
+                deve ser considerada no momento da escolha do local,
+                respeitando o escoamento natural da água e evitando
+                alterações no solo.
+            </div>
+
+        </section>
+
+
+        <!-- 10. SEGURANÇA -->
+
+        <section class="bloco">
+
+            <div class="titulo-secao">
+                <span>UNIDADE 10</span>
+                <h2>Segurança na construção de abrigos</h2>
+            </div>
+
+            <p>
+                Toda construção exige atenção aos materiais,
+                aos pontos de sustentação e às condições do ambiente.
+                A segurança deve estar presente desde o planejamento
+                até a desmontagem.
+            </p>
+
+            <h3>Cuidados fundamentais</h3>
+
+            <ul>
+                <li>Utilizar varas resistentes, sem rachaduras
+                    ou pontas perigosas.</li>
+
+                <li>Não utilizar árvores ou galhos instáveis
+                    como pontos de sustentação.</li>
+
+                <li>Evitar estruturas improvisadas que possam
+                    desabar sobre os participantes.</li>
+
+                <li>Não deixar cordas atravessadas em caminhos
+                    de circulação.</li>
+
+                <li>Manter estacas e elementos de fixação
+                    devidamente identificados e protegidos.</li>
+
+                <li>Não realizar montagens durante tempestades,
+                    ventos fortes ou condições climáticas perigosas.</li>
+
+                <li>Não utilizar fogo, fogareiros ou chamas
+                    dentro de abrigos.</li>
+
+                <li>Não utilizar estruturas didáticas como
+                    suporte para pessoas, escaladas ou cargas
+                    que não tenham sido tecnicamente dimensionadas.</li>
+
+                <li>Realizar todas as atividades práticas
+                    com supervisão do conselheiro.</li>
+            </ul>
+
+            <div class="alerta">
+                <strong>Atenção especial:</strong>
+                um abrigo improvisado não deve ser considerado
+                automaticamente seguro para pernoite ou para
+                enfrentar chuva intensa, vento forte e outras
+                condições severas. A atividade precisa ser
+                interrompida quando houver risco.
+            </div>
+
+        </section>
+
+
+        <!-- 11. CONSERVAÇÃO E DESMONTAGEM -->
+
+        <section class="bloco">
+
+            <div class="titulo-secao">
+                <span>UNIDADE 11</span>
+                <h2>Desmontagem e conservação dos materiais</h2>
+            </div>
+
+            <p>
+                A atividade não termina quando o abrigo fica pronto.
+                A desmontagem correta e a conservação dos materiais
+                também fazem parte da formação.
+            </p>
+
+            <h3>Procedimentos de encerramento</h3>
+
+            <ol>
+                <li>Retirar os materiais de cobertura com cuidado.</li>
+                <li>Recolher cordas, estacas e elementos auxiliares.</li>
+                <li>Separar os materiais que precisam de limpeza.</li>
+                <li>Secar lonas e mantas antes de guardá-las.</li>
+                <li>Verificar se houve danos nos equipamentos.</li>
+                <li>Recolher todos os resíduos produzidos durante
+                    a atividade.</li>
+                <li>Deixar o local organizado, sem alterações
+                    desnecessárias.</li>
+            </ol>
+
+            <div class="destaque">
+                <strong>Responsabilidade:</strong>
+                o bom acampador não deixa para trás resíduos,
+                materiais abandonados ou sinais desnecessários
+                de sua passagem pelo ambiente.
+            </div>
+
+        </section>
+
+
+        <!-- 12. ATIVIDADE PRÁTICA -->
+
+        <section class="atividade" id="atividade">
+
+            <h2>ATIVIDADE PRÁTICA ORIENTADA</h2>
+
+            <p>
+                Proposta: planejamento e construção de um abrigo
+                demonstrativo utilizando materiais previamente
+                selecionados.
+            </p>
+
+            <p>
+                Sob orientação do conselheiro, os participantes
+                deverão:
+            </p>
+
+            <ul>
+                <li>Identificar a finalidade do abrigo escolhido.</li>
+
+                <li>Selecionar os materiais necessários.</li>
+
+                <li>Representar em um desenho o formato da estrutura.</li>
+
+                <li>Identificar os pontos de apoio e sustentação.</li>
+
+                <li>Explicar como a cobertura será posicionada.</li>
+
+                <li>Participar da montagem de uma estrutura
+                    demonstrativa em escala adequada.</li>
+
+                <li>Verificar a estabilidade e os cuidados
+                    de segurança.</li>
+
+                <li>Realizar a desmontagem e organizar os materiais.</li>
+            </ul>
+
+            <p>
+                A atividade deve utilizar uma estrutura simples,
+                previamente planejada e compatível com a idade
+                e a experiência dos participantes.
+            </p>
+
+        </section>
+
+
+        <!-- 13. VERIFICAÇÃO -->
+
+        <section class="bloco" id="avaliacao">
+
+            <div class="titulo-secao">
+                <span>VERIFICAÇÃO DA APRENDIZAGEM</span>
+                <h2>O que você aprendeu?</h2>
+            </div>
+
+            <form id="form-avaliacao">
+
+                <div class="questao">
+
+                    <p>1. Qual é a principal finalidade de um abrigo?</p>
+
+                    <label>
+                        <input type="radio" name="q1" value="a">
+                        Servir apenas como decoração do acampamento.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q1" value="b">
+                        Oferecer proteção temporária contra condições
+                        do ambiente.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q1" value="c">
+                        Substituir todos os equipamentos de acampamento.
+                    </label>
+
+                </div>
+
+
+                <div class="questao">
+
+                    <p>2. Qual material pode ser utilizado na cobertura
+                        de um abrigo?</p>
+
+                    <label>
+                        <input type="radio" name="q2" value="a">
+                        Lona apropriada.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q2" value="b">
+                        Papel comum.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q2" value="c">
+                        Material sem resistência à umidade.
+                    </label>
+
+                </div>
+
+
+                <div class="questao">
+
+                    <p>3. O que caracteriza um abrigo construído
+                        com varas ou taquaras?</p>
+
+                    <label>
+                        <input type="radio" name="q3" value="a">
+                        A ausência de qualquer ponto de sustentação.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q3" value="b">
+                        O uso exclusivo de tecido.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q3" value="c">
+                        Uma estrutura organizada com varas,
+                        apoios e cobertura.
+                    </label>
+
+                </div>
+
+
+                <div class="questao">
+
+                    <p>4. O que deve ser observado antes da construção
+                        de um abrigo?</p>
+
+                    <label>
+                        <input type="radio" name="q4" value="a">
+                        Apenas a aparência do local.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q4" value="b">
+                        As condições do terreno, os riscos ambientais
+                        e os pontos de sustentação.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q4" value="c">
+                        Somente a distância da entrada do acampamento.
+                    </label>
+
+                </div>
+
+
+                <div class="questao">
+
+                    <p>5. Qual atitude demonstra respeito ao ambiente?</p>
+
+                    <label>
+                        <input type="radio" name="q5" value="a">
+                        Cortar árvores para obter varas.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q5" value="b">
+                        Abrir valetas ao redor de qualquer abrigo.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q5" value="c">
+                        Utilizar materiais autorizados e recolher
+                        todos os resíduos.
+                    </label>
+
+                </div>
+
+
+                <div class="questao">
+
+                    <p>6. Um abrigo improvisado pode ser considerado
+                        automaticamente seguro durante uma tempestade?</p>
+
+                    <label>
+                        <input type="radio" name="q6" value="a">
+                        Sim, desde que tenha uma lona.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q6" value="b">
+                        Não. As condições ambientais e os limites
+                        da estrutura precisam ser considerados.
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q6" value="c">
+                        Sim, desde que tenha muitas cordas.
+                    </label>
+
+                </div>
+
+
+                <button type="button" class="botao-avaliar"
+                    onclick="corrigirAvaliacao()">
+                    VERIFICAR RESPOSTAS
+                </button>
+
+                <div id="resultado" aria-live="polite"></div>
+
+            </form>
+
+        </section>
+
+
+        <!-- CONCLUSÃO -->
+
+        <section class="bloco">
+
+            <div class="titulo-secao">
+                <span>CONCLUSÃO</span>
+                <h2>Conhecimento, habilidade e responsabilidade</h2>
+            </div>
+
+            <p>
+                Construir abrigos é uma atividade que desenvolve
+                observação, criatividade, planejamento e capacidade
+                de trabalhar em equipe.
+            </p>
+
+            <p>
+                O Embaixador do Rei deve aprender a reconhecer
+                diferentes estruturas, compreender a finalidade
+                dos materiais e respeitar os limites de cada
+                construção.
+            </p>
+
+            <p>
+                Mais importante do que construir um abrigo
+                impressionante é saber planejar uma estrutura
+                adequada, segura e responsável.
+            </p>
+
+            <div class="destaque">
+                <strong>Princípio para guardar:</strong>
+                habilidade sem responsabilidade pode produzir
+                riscos. O conhecimento deve sempre caminhar
+                junto com a prudência.
+            </div>
+
+            <p style="text-align:center; color:var(--azul-escuro); font-weight:700; margin-top:25px;">
+                "Tudo quanto te vier à mão para fazer, faze-o conforme
+                as tuas forças."
+            </p>
+
+            <p style="text-align:center; color:var(--dourado); font-weight:700;">
+                Eclesiastes 9:10
+            </p>
+
+        </section>
+
+
+        <!-- NAVEGAÇÃO -->
+
+        <div class="navegacao-modulos">
+
+            <a href="../modulo-05/acamp_05.html"
+                class="botao-navegacao">
+                ← Módulo 05 — Barracas
+            </a>
+
+            <a href="../../acamp_er.html"
+                class="botao-navegacao">
+                Página Inicial
+            </a>
+
+            <a href="../modulo-07/acamp_07.html"
+                class="botao-navegacao">
+                Módulo 07 — Organização e Segurança →
+            </a>
+
+        </div>
+
+
+        <button class="botao-imprimir" onclick="window.print()">
+            IMPRIMIR / SALVAR EM PDF
+        </button>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer class="rodape">
+
+        <h3>EMBAIXADORES DO REI</h3>
+
+        <p>Escola Virtual de Arte de Acampar</p>
+
+        <p>Conhecimento, habilidade, serviço e responsabilidade.</p>
+
+        <p style="margin-top:15px;">
+            © 2026 — Projeto educativo independente.
+        </p>
+
+    </footer>
+
+
+    <!-- AVALIAÇÃO -->
+
+    <script>
+
+        function corrigirAvaliacao() {
+
+            const respostas = {
+                q1: "b",
+                q2: "a",
+                q3: "c",
+                q4: "b",
+                q5: "c",
+                q6: "b"
+            };
+
+            let acertos = 0;
+            let respondidas = 0;
+
+            for (let pergunta in respostas) {
+
+                const selecionada = document.querySelector(
+                    'input[name="' + pergunta + '"]:checked'
+                );
+
+                if (selecionada) {
+
+                    respondidas++;
+
+                    if (selecionada.value === respostas[pergunta]) {
+                        acertos++;
+                    }
+
+                }
+
+            }
+
+            const resultado = document.getElementById("resultado");
+
+            resultado.style.display = "block";
+
+            if (respondidas < 6) {
+
+                resultado.style.background = "#FFF4E8";
+                resultado.style.color = "#8B4F1F";
+
+                resultado.textContent =
+                    "Você respondeu " + respondidas +
+                    " de 6 questões. Responda todas para verificar sua aprendizagem.";
+
+                return;
+
+            }
+
+            const percentual = Math.round((acertos / 6) * 100);
+
+            resultado.style.background = "#EDF3ED";
+            resultado.style.color = "#405A40";
+
+            resultado.innerHTML =
+                "Você acertou " + acertos + " de 6 questões.<br>" +
+                "Aproveitamento: " + percentual + "%.";
+
+            resultado.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
