@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Módulo 03 - Nós e suas Aplicações. Escola Virtual de Arte de Acampar dos Embaixadores do Rei.">
+
+    <title>Módulo 03 | Nós e suas Aplicações - Arte de Acampar ER</title>
+
+    <link rel="stylesheet" href="../../css/acamp_er.css">
+    <link rel="stylesheet" href="../../css/componentes.css">
+    <link rel="stylesheet" href="../../css/responsivo.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --azul-principal: #102B49;
+            --azul-secundario: #183D61;
+            --azul-claro: #294F70;
+            --dourado: #C5A15B;
+            --dourado-claro: #E0C98F;
+            --creme: #F5F3EE;
+            --branco: #FFFFFF;
+            --texto: #263442;
+            --cinza: #687583;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--creme);
+            color: var(--texto);
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .cabecalho-modulo {
+            background: var(--azul-principal);
+            color: var(--branco);
+            padding: 22px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            border-bottom: 4px solid var(--dourado);
+        }
+
+        .identidade {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .identidade img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .identidade h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .identidade p {
+            margin: 4px 0 0;
+            color: var(--dourado-claro);
+            font-size: 0.8rem;
+        }
+
+        .botao-voltar {
+            color: var(--branco);
+            border: 1px solid var(--dourado);
+            padding: 10px 18px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+
+        .botao-voltar:hover {
+            background: var(--dourado);
+            color: var(--azul-principal);
+        }
+
+        .banner-modulo {
+            background: linear-gradient(120deg, #102B49, #294F70);
+            color: var(--branco);
+            padding: 65px 8%;
+            text-align: center;
+            border-bottom: 5px solid var(--dourado);
+        }
+
+        .numero-modulo {
+            display: inline-block;
+            color: var(--dourado-claro);
+            border: 1px solid var(--dourado);
+            padding: 7px 22px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .banner-modulo h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            margin: 10px 0;
+        }
+
+        .banner-modulo p {
+            max-width: 760px;
+            margin: 15px auto 0;
+            color: #E8EDF2;
+        }
+
+        .conteudo {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 22px;
+        }
+
+        .secao {
+            background: var(--branco);
+            padding: 30px;
+            margin-bottom: 28px;
+            border-radius: 9px;
+            border-left: 5px solid var(--dourado);
+            box-shadow: 0 3px 14px rgba(16, 43, 73, 0.07);
+        }
+
+        .secao h3 {
+            color: var(--azul-principal);
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        .secao h4 {
+            color: var(--azul-secundario);
+            margin-bottom: 8px;
+        }
+
+        .destaque {
+            background: #F5F3EE;
+            border-left: 4px solid var(--azul-claro);
+            padding: 18px 22px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .grade-nos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .card-no {
+            background: #F8F7F3;
+            border: 1px solid #E5E1D8;
+            border-radius: 8px;
+            padding: 23px;
+            transition: 0.3s;
+        }
+
+        .card-no:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 5px 15px rgba(16, 43, 73, 0.10);
+        }
+
+        .numero-no {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--azul-principal);
+            color: var(--dourado-claro);
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .card-no h4 {
+            color: var(--azul-principal);
+            margin: 0 0 10px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .card-no p {
+            font-size: 0.93rem;
+            margin: 0;
+        }
+
+        .finalidade {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 5px 10px;
+            background: #E9EDF1;
+            color: var(--azul-principal);
+            border-radius: 4px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .lista-conteudo {
+            padding-left: 22px;
+        }
+
+        .lista-conteudo li {
+            margin-bottom: 10px;
+        }
+
+        .etapas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 22px;
+        }
+
+        .etapa {
+            background: var(--azul-principal);
+            color: var(--branco);
+            padding: 20px;
+            border-radius: 7px;
+            text-align: center;
+        }
+
+        .etapa strong {
+            display: block;
+            color: var(--dourado-claro);
+            font-family: 'Cinzel', serif;
+            margin-bottom: 8px;
+        }
+
+        .etapa span {
+            font-size: 0.9rem;
+        }
+
+        .alerta-seguranca {
+            background: #FFF8E8;
+            border: 1px solid #E0C98F;
+            border-left: 5px solid var(--dourado);
+            padding: 22px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .alerta-seguranca strong {
+            color: var(--azul-principal);
+        }
+
+        .quadro-atencao {
+            background: #F8EEEE;
+            border-left: 5px solid #9B4545;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .quadro-atencao strong {
+            color: #813636;
+        }
+
+        .reflexao {
+            background: var(--azul-principal);
+            color: var(--branco);
+            text-align: center;
+            padding: 35px;
+            border-radius: 8px;
+        }
+
+        .reflexao h3 {
+            color: var(--dourado-claro);
+        }
+
+        .reflexao p {
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        .versiculo {
+            text-align: center;
+            padding: 25px;
+            color: var(--azul-principal);
+            font-family: 'Cinzel', serif;
+            font-size: 1.05rem;
+        }
+
+        .acoes-modulo {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 40px 0;
+        }
+
+        .botao-acao {
+            background: var(--azul-principal);
+            color: var(--branco);
+            padding: 13px 25px;
+            border-radius: 5px;
+            border: 1px solid var(--azul-principal);
+            cursor: pointer;
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .botao-acao:hover {
+            background: var(--dourado);
+            border-color: var(--dourado);
+            color: var(--azul-principal);
+        }
+
+        .rodape-modulo {
+            background: var(--azul-principal);
+            color: var(--branco);
+            text-align: center;
+            padding: 25px;
+            border-top: 4px solid var(--dourado);
+            font-size: 0.85rem;
+        }
+
+        .rodape-modulo p {
+            margin: 5px;
+        }
+
+        @media (max-width: 650px) {
+            .cabecalho-modulo {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .identidade {
+                flex-direction: column;
+            }
+
+            .banner-modulo {
+                padding: 45px 20px;
+            }
+
+            .secao {
+                padding: 22px;
+            }
+
+            .acoes-modulo {
+                flex-direction: column;
+            }
+
+            .botao-acao {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .cabecalho-modulo {
+                background: white;
+                color: var(--azul-principal);
+                border-bottom: 2px solid var(--dourado);
+            }
+
+            .botao-voltar,
+            .acoes-modulo {
+                display: none;
+            }
+
+            .banner-modulo {
+                background: white;
+                color: var(--azul-principal);
+                border-bottom: 2px solid var(--dourado);
+                padding: 25px;
+            }
+
+            .banner-modulo p {
+                color: var(--texto);
+            }
+
+            .secao {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+
+            .rodape-modulo {
+                background: white;
+                color: var(--azul-principal);
+            }
+
+            .card-no,
+            .etapa {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho-modulo">
+
+        <div class="identidade">
+
+            <img src="../../imagens/identidade-er/insignia-er.png"
+                alt="Insígnia oficial dos Embaixadores do Rei">
+
+            <div>
+                <h1>EMBAIXADORES DO REI</h1>
+                <p>ESCOLA VIRTUAL DE ARTE DE ACAMPAR</p>
+            </div>
+
+        </div>
+
+        <a href="../../index.html" class="botao-voltar">
+            ← Página Inicial
+        </a>
+
+    </header>
+
+
+    <!-- BANNER -->
+
+    <section class="banner-modulo">
+
+        <span class="numero-modulo">MÓDULO 03</span>
+
+        <h2>Nós e suas Aplicações</h2>
+
+        <p>
+            Conhecer os diferentes tipos de nós, compreender suas
+            finalidades e aprender a trabalhar com cordas de maneira
+            organizada, responsável e segura.
+        </p>
+
+    </section>
+
+
+    <main class="conteudo">
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="secao">
+
+            <h3>1. Apresentação do Módulo</h3>
+
+            <p>
+                Desde os tempos antigos, as cordas acompanham o ser humano
+                em suas atividades. São utilizadas para unir objetos,
+                prender materiais, organizar cargas, montar estruturas
+                simples e realizar inúmeras tarefas.
+            </p>
+
+            <p>
+                Entretanto, uma corda só pode cumprir adequadamente sua
+                finalidade quando sabemos como utilizá-la. É nesse
+                contexto que os nós se tornam conhecimentos fundamentais
+                para a Arte de Acampar.
+            </p>
+
+            <p>
+                Aprender nós não significa apenas memorizar desenhos.
+                Significa compreender a finalidade de cada um, reconhecer
+                suas características e saber escolher o nó adequado
+                para determinada situação.
+            </p>
+
+            <div class="destaque">
+
+                <strong>Princípio fundamental:</strong>
+
+                <p>
+                    Não existe um único nó adequado para todas as situações.
+                    Cada nó possui características, aplicações e limitações
+                    que precisam ser compreendidas.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- OBJETIVOS -->
+
+        <section class="secao">
+
+            <h3>2. Objetivos de Aprendizagem</h3>
+
+            <p>Ao concluir este módulo, o Embaixador deverá ser capaz de:</p>
+
+            <ul class="lista-conteudo">
+
+                <li>Compreender a importância dos nós nas atividades de campo.</li>
+
+                <li>Identificar as partes de uma corda.</li>
+
+                <li>Distinguir nós de união, fixação, alça e arremate.</li>
+
+                <li>Reconhecer as finalidades dos principais nós estudados.</li>
+
+                <li>Relacionar cada nó à sua aplicação apropriada.</li>
+
+                <li>Executar exercícios básicos com cordas sob orientação.</li>
+
+                <li>Reconhecer situações em que um nó não deve ser utilizado.</li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- PARTES DA CORDA -->
+
+        <section class="secao">
+
+            <h3>3. Conhecendo uma Corda</h3>
+
+            <p>
+                Antes de aprender os nós, precisamos conhecer algumas
+                expressões utilizadas no trabalho com cordas.
+            </p>
+
+            <h4>Partes fundamentais</h4>
+
+            <ul class="lista-conteudo">
+
+                <li>
+                    <strong>Ponta de trabalho:</strong>
+                    extremidade utilizada para executar o nó.
+                </li>
+
+                <li>
+                    <strong>Parte fixa:</strong>
+                    trecho da corda que permanece como referência
+                    durante a execução.
+                </li>
+
+                <li>
+                    <strong>Seio:</strong>
+                    parte curva formada quando a corda é dobrada,
+                    sem que suas partes se cruzem necessariamente.
+                </li>
+
+                <li>
+                    <strong>Alça:</strong>
+                    abertura formada pela corda, que pode ser fixa
+                    ou ajustável, conforme o nó.
+                </li>
+
+                <li>
+                    <strong>Chicote:</strong>
+                    denominação tradicional para uma extremidade
+                    livre da corda.
+                </li>
+
+            </ul>
+
+            <div class="destaque">
+
+                <strong>Observe:</strong>
+
+                <p>
+                    Conhecer essas partes facilita a compreensão das
+                    instruções e permite acompanhar corretamente
+                    as demonstrações ilustradas.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CLASSIFICAÇÃO -->
+
+        <section class="secao">
+
+            <h3>4. Classificação dos Nós</h3>
+
+            <p>
+                Para estudar os nós de maneira organizada, podemos
+                agrupá-los conforme sua finalidade principal.
+            </p>
+
+            <div class="grade-nos">
+
+                <article class="card-no">
+
+                    <div class="numero-no">01</div>
+
+                    <h4>Nós de União</h4>
+
+                    <p>
+                        Utilizados para unir duas cordas ou dois
+                        segmentos de corda, conforme suas
+                        características.
+                    </p>
+
+                    <span class="finalidade">Exemplo: Nó de Escota</span>
+
+                </article>
+
+
+                <article class="card-no">
+
+                    <div class="numero-no">02</div>
+
+                    <h4>Nós de Fixação</h4>
+
+                    <p>
+                        Utilizados para prender uma corda a um
+                        suporte ou objeto, em aplicações apropriadas.
+                    </p>
+
+                    <span class="finalidade">Exemplo: Volta do Fiel</span>
+
+                </article>
+
+
+                <article class="card-no">
+
+                    <div class="numero-no">03</div>
+
+                    <h4>Nós de Alça</h4>
+
+                    <p>
+                        Formam uma abertura na corda, que pode
+                        apresentar características fixas ou ajustáveis.
+                    </p>
+
+                    <span class="finalidade">Exemplo: Lais de Guia</span>
+
+                </article>
+
+
+                <article class="card-no">
+
+                    <div class="numero-no">04</div>
+
+                    <h4>Nós de Arremate</h4>
+
+                    <p>
+                        São utilizados para formar um acabamento
+                        ou impedir que a extremidade de uma corda
+                        passe por determinada abertura.
+                    </p>
+
+                    <span class="finalidade">Exemplo: Nó em Oito</span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- NÓ DIREITO -->
+
+        <section class="secao">
+
+            <h3>5. Nó Direito</h3>
+
+            <p>
+                O Nó Direito é tradicionalmente utilizado para unir
+                duas cordas de mesmo diâmetro, em situações simples
+                nas quais não exista risco associado à falha da união.
+            </p>
+
+            <h4>Características</h4>
+
+            <ul class="lista-conteudo">
+
+                <li>É formado por duas pontas que se cruzam em sentidos alternados.</li>
+
+                <li>Apresenta formato relativamente plano quando corretamente ajustado.</li>
+
+                <li>É conhecido por sua simplicidade de execução.</li>
+
+                <li>Precisa ser corretamente identificado para não ser confundido com o Nó de Avó.</li>
+
+            </ul>
+
+            <div class="destaque">
+
+                <strong>Aplicação didática:</strong>
+
+                <p>
+                    O Embaixador poderá estudar sua formação e praticar
+                    sua execução com duas cordas de mesmo diâmetro,
+                    sem utilizar a união para sustentar pessoas,
+                    cargas suspensas ou estruturas.
+                </p>
+
+            </div>
+
+            <div class="quadro-atencao">
+
+                <strong>Limitação importante</strong>
+
+                <p>
+                    O Nó Direito não é apropriado para situações nas
+                    quais a união esteja sujeita a cargas críticas,
+                    trancos ou condições que possam provocar seu
+                    deslocamento ou desfazimento.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- NÓ DE ESCOTA -->
+
+        <section class="secao">
+
+            <h3>6. Nó de Escota</h3>
+
+            <p>
+                O Nó de Escota é utilizado tradicionalmente para unir
+                duas cordas de diâmetros diferentes.
+            </p>
+
+            <h4>Características</h4>
+
+            <ul class="lista-conteudo">
+
+                <li>Permite trabalhar com cordas de espessuras diferentes.</li>
+
+                <li>Possui uma estrutura de união entre as duas cordas.</li>
+
+                <li>É importante observar o posicionamento das pontas.</li>
+
+                <li>Deve ser corretamente ajustado e inspecionado.</li>
+
+            </ul>
+
+            <div class="destaque">
+
+                <strong>Aplicação didática:</strong>
+
+                <p>
+                    Utilizar duas cordas de espessuras diferentes
+                    para observar como o nó estabelece a união
+                    entre elas.
+                </p>
+
+            </div>
+
+            <p>
+                O estudo visual deverá destacar a formação da alça
+                inicial, a passagem da segunda corda e a posição
+                final das extremidades.
+            </p>
+
+        </section>
+
+
+        <!-- NÓ EM OITO -->
+
+        <section class="secao">
+
+            <h3>7. Nó em Oito</h3>
+
+            <p>
+                O Nó em Oito é conhecido por sua utilização como
+                nó de arremate. Sua forma característica facilita
+                a identificação visual.
+            </p>
+
+            <h4>Características</h4>
+
+            <ul class="lista-conteudo">
+
+                <li>Apresenta formato semelhante ao número oito.</li>
+
+                <li>Pode ser utilizado como arremate em determinadas cordas.</li>
+
+                <li>É importante observar a organização das passagens.</li>
+
+                <li>Permite compreender como um nó pode formar um volume de retenção.</li>
+
+            </ul>
+
+            <div class="destaque">
+
+                <strong>Aplicação didática:</strong>
+
+                <p>
+                    Estudar sua formação na extremidade de uma corda
+                    e observar como o nó funciona como um arremate.
+                </p>
+
+            </div>
+
+            <p>
+                Neste módulo, o Nó em Oito será estudado como
+                conhecimento básico de Arte de Acampar, não como
+                equipamento de segurança para escalada ou sustentação
+                de pessoas.
+            </p>
+
+        </section>
+
+
+        <!-- LAIS DE GUIA -->
+
+        <section class="secao">
+
+            <h3>8. Lais de Guia</h3>
+
+            <p>
+                O Lais de Guia é um nó tradicional que forma uma
+                alça fixa na extremidade de uma corda.
+            </p>
+
+            <h4>Características</h4>
+
+            <ul class="lista-conteudo">
+
+                <li>Forma uma alça que não deve funcionar como laço corrediço.</li>
+
+                <li>É conhecido por sua ampla presença na tradição de nós e amarras.</li>
+
+                <li>Possui uma estrutura que exige atenção na execução.</li>
+
+                <li>Deve ser inspecionado após sua formação.</li>
+
+            </ul>
+
+            <div class="destaque">
+
+                <strong>Aplicação didática:</strong>
+
+                <p>
+                    O estudante poderá observar a formação de uma
+                    alça fixa em uma corda e compreender a diferença
+                    entre uma alça fixa e uma alça ajustável.
+                </p>
+
+            </div>
+
+            <div class="quadro-atencao">
+
+                <strong>Limite de utilização</strong>
+
+                <p>
+                    Embora algumas publicações antigas apresentem
+                    aplicações de salvamento e sustentação de pessoas,
+                    este curso não ensinará a utilizar o Lais de Guia
+                    para essas finalidades. Isso exige formação
+                    especializada, equipamentos apropriados e
+                    procedimentos técnicos específicos.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- VOLTA DO FIEL -->
+
+        <section class="secao">
+
+            <h3>9. Volta do Fiel</h3>
+
+            <p>
+                A Volta do Fiel é um nó de fixação utilizado para
+                prender uma corda a um suporte, como uma vara ou
+                um poste, em aplicações adequadas.
+            </p>
+
+            <h4>Características</h4>
+
+            <ul class="lista-conteudo">
+
+                <li>É utilizado para iniciar determinadas amarrações.</li>
+
+                <li>Permite fixar uma corda a um suporte.</li>
+
+                <li>Seu comportamento depende da direção e das condições de tensão.</li>
+
+                <li>Deve ser corretamente ajustado e verificado.</li>
+
+            </ul>
+
+            <div class="destaque">
+
+                <strong>Aplicação didática:</strong>
+
+                <p>
+                    Utilizar uma vara de madeira apoiada no chão
+                    para observar como uma corda pode ser fixada
+                    ao redor de um suporte.
+                </p>
+
+            </div>
+
+            <p>
+                A Volta do Fiel também será importante nos estudos
+                posteriores de amarras e construção de estruturas
+                simples de campo.
+            </p>
+
+        </section>
+
+
+        <!-- ESCOLHA DO NÓ -->
+
+        <section class="secao">
+
+            <h3>10. Como Escolher o Nó Adequado?</h3>
+
+            <p>
+                Antes de executar qualquer nó, é necessário compreender
+                a tarefa que será realizada.
+            </p>
+
+            <ul class="lista-conteudo">
+
+                <li>Preciso unir duas cordas?</li>
+
+                <li>As cordas possuem o mesmo diâmetro?</li>
+
+                <li>Preciso formar uma alça?</li>
+
+                <li>Preciso prender uma corda a um suporte?</li>
+
+                <li>Preciso apenas arrematar uma extremidade?</li>
+
+                <li>O uso envolve algum risco ou esforço significativo?</li>
+
+            </ul>
+
+            <div class="destaque">
+
+                <strong>Uma boa escolha começa com uma boa pergunta:</strong>
+
+                <p>
+                    Qual é a finalidade do nó e quais são as
+                    limitações do material que estou utilizando?
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRÁTICA -->
+
+        <section class="secao">
+
+            <h3>11. Aprender a Fazer — Oficina de Nós</h3>
+
+            <p>
+                O aprendizado dos nós deve acontecer progressivamente.
+                O estudante precisa observar, experimentar, corrigir
+                e repetir os movimentos até compreender a formação
+                de cada estrutura.
+            </p>
+
+            <h4>Materiais necessários</h4>
+
+            <ul class="lista-conteudo">
+
+                <li>Cordas de treinamento, limpas e em boas condições.</li>
+
+                <li>Cordas de dois diâmetros diferentes.</li>
+
+                <li>Uma vara ou suporte simples para exercícios de fixação.</li>
+
+                <li>Superfície organizada para a demonstração.</li>
+
+                <li>Orientação e acompanhamento do conselheiro.</li>
+
+            </ul>
+
+            <h4>Sequência de aprendizagem</h4>
+
+            <div class="etapas">
+
+                <div class="etapa">
+                    <strong>01. Conhecer</strong>
+                    <span>Identificar o nome e a finalidade do nó.</span>
+                </div>
+
+                <div class="etapa">
+                    <strong>02. Observar</strong>
+                    <span>Acompanhar a demonstração de sua execução.</span>
+                </div>
+
+                <div class="etapa">
+                    <strong>03. Experimentar</strong>
+                    <span>Reproduzir os movimentos com orientação.</span>
+                </div>
+
+                <div class="etapa">
+                    <strong>04. Corrigir</strong>
+                    <span>Identificar erros e ajustar a formação.</span>
+                </div>
+
+                <div class="etapa">
+                    <strong>05. Demonstrar</strong>
+                    <span>Executar o exercício e explicar sua finalidade.</span>
+                </div>
+
+            </div>
+
+            <div class="destaque">
+
+                <strong>Orientação pedagógica:</strong>
+
+                <p>
+                    Cada nó deverá ser ensinado com uma demonstração
+                    visual própria. O conselheiro deverá verificar
+                    a execução antes de considerar a aprendizagem
+                    concluída.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEGURANÇA -->
+
+        <section class="secao">
+
+            <h3>12. Segurança no Trabalho com Cordas</h3>
+
+            <p>
+                O conhecimento de nós não significa que qualquer
+                corda ou amarração possa ser utilizada para suportar
+                grandes esforços.
+            </p>
+
+            <ul class="lista-conteudo">
+
+                <li>Inspecionar as cordas antes de qualquer exercício.</li>
+
+                <li>Não utilizar cordas desgastadas, cortadas ou danificadas.</li>
+
+                <li>Não utilizar cordas de treinamento para sustentar pessoas.</li>
+
+                <li>Não realizar escaladas, descidas ou atividades de salvamento.</li>
+
+                <li>Não pendurar objetos pesados em estruturas improvisadas.</li>
+
+                <li>Manter os exercícios sob supervisão adulta.</li>
+
+                <li>Guardar as cordas limpas, secas e organizadas.</li>
+
+                <li>Respeitar as limitações de cada nó e de cada material.</li>
+
+            </ul>
+
+            <div class="alerta-seguranca">
+
+                <strong>SEGURANÇA EM PRIMEIRO LUGAR</strong>
+
+                <p>
+                    Os exercícios deste módulo são destinados à
+                    aprendizagem básica de nós. Não devem ser
+                    utilizados em escalada, salvamento, suspensão
+                    de pessoas, transporte de pessoas ou sustentação
+                    de cargas críticas.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- REFLEXÃO -->
+
+        <section class="reflexao">
+
+            <h3>13. Reflexão Final</h3>
+
+            <p>
+                "Tudo, porém, seja feito com decência e ordem."
+            </p>
+
+            <strong>1 Coríntios 14:40</strong>
+
+            <p style="font-style: normal; font-size: 0.95rem; margin-top: 20px;">
+
+                O cuidado com os detalhes, a atenção durante a execução
+                e a responsabilidade na utilização dos materiais
+                também fazem parte da formação do Embaixador do Rei.
+
+            </p>
+
+        </section>
+
+
+        <!-- CONCLUSÃO -->
+
+        <section class="secao">
+
+            <h3>Conclusão do Módulo</h3>
+
+            <p>
+                Os nós são conhecimentos fundamentais para a Arte
+                de Acampar. Compreender suas finalidades permite
+                utilizar as cordas de maneira mais consciente
+                e organizada.
+            </p>
+
+            <p>
+                O verdadeiro aprendizado não está em memorizar
+                muitos nomes, mas em compreender cada nó,
+                reconhecer suas limitações e saber quando
+                sua utilização é apropriada.
+            </p>
+
+            <p>
+                No próximo módulo, avançaremos do estudo dos nós
+                para as amarras e suas aplicações na construção
+                de estruturas simples de campo.
+            </p>
+
+        </section>
+
+
+        <div class="versiculo">
+
+            <p>
+                "Tudo quanto fizerdes, fazei-o de todo o coração,
+                como ao Senhor e não aos homens."
+            </p>
+
+            <strong>Colossenses 3:23</strong>
+
+        </div>
+
+
+        <!-- AÇÕES -->
+
+        <div class="acoes-modulo">
+
+            <a href="../modulo-02/acamp_02.html" class="botao-acao">
+                ← Módulo 02
+            </a>
+
+            <button class="botao-acao" onclick="window.print()">
+                Imprimir / Salvar PDF
+            </button>
+
+            <a href="../../acamp_er.html" class="botao-acao">
+                Página Inicial
+            </a>
+
+            <a href="../modulo-04/acamp_04.html" class="botao-acao">
+                Próximo Módulo →
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer class="rodape-modulo">
+
+        <p><strong>EMBAIXADORES DO REI</strong></p>
+
+        <p>Escola Virtual de Arte de Acampar</p>
+
+        <p>Conhecimento, preparo, responsabilidade e serviço.</p>
+
+    </footer>
+
+</body>
+
+</html>
