@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Módulo 05 - Construção e Montagem de Barracas. Escola Virtual de Arte de Acampar dos Embaixadores do Rei.">
+
+    <title>Módulo 05 | Construção e Montagem de Barracas - Embaixadores do Rei</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Open+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --azul-escuro: #102B49;
+            --azul-medio: #183D61;
+            --azul-claro: #294F70;
+            --dourado: #C5A15B;
+            --dourado-claro: #E0C98F;
+            --creme: #F5F3EE;
+            --branco: #FFFFFF;
+            --texto: #263747;
+            --texto-suave: #637181;
+            --borda: #DFE4E8;
+            --verde: #496C55;
+            --alerta: #8B542E;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: var(--creme);
+            color: var(--texto);
+            line-height: 1.75;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .cabecalho {
+            background: var(--azul-escuro);
+            color: var(--branco);
+            padding: 22px 6%;
+            border-bottom: 4px solid var(--dourado);
+        }
+
+        .cabecalho-conteudo {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            width: 78px;
+            height: 78px;
+            object-fit: contain;
+            background: var(--branco);
+            border-radius: 50%;
+            padding: 5px;
+        }
+
+        .identidade h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            letter-spacing: 1.5px;
+            color: var(--dourado-claro);
+        }
+
+        .identidade p {
+            font-size: .82rem;
+            color: #E8EDF2;
+            letter-spacing: 1px;
+        }
+
+        .menu {
+            background: var(--azul-medio);
+            padding: 12px 6%;
+        }
+
+        .menu-conteudo {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .menu a {
+            color: var(--branco);
+            font-size: .88rem;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .menu a:hover {
+            color: var(--dourado-claro);
+        }
+
+        .hero {
+            background:
+                linear-gradient(120deg, rgba(16, 43, 73, .97), rgba(24, 61, 97, .92));
+            color: var(--branco);
+            padding: 75px 6%;
+            text-align: center;
+            border-bottom: 5px solid var(--dourado);
+        }
+
+        .hero-conteudo {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .numero-modulo {
+            display: inline-block;
+            padding: 7px 20px;
+            border: 1px solid var(--dourado);
+            border-radius: 30px;
+            color: var(--dourado-claro);
+            font-size: .82rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.9rem, 4vw, 3rem);
+            line-height: 1.25;
+            margin-bottom: 20px;
+            color: var(--dourado-claro);
+        }
+
+        .hero p {
+            max-width: 760px;
+            margin: auto;
+            font-size: 1.05rem;
+            color: #E9EEF3;
+        }
+
+        .conteudo {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 22px;
+        }
+
+        .introducao {
+            background: var(--branco);
+            padding: 32px;
+            border-radius: 12px;
+            border-left: 5px solid var(--dourado);
+            box-shadow: 0 5px 18px rgba(16, 43, 73, .06);
+            margin-bottom: 35px;
+        }
+
+        .introducao h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--azul-escuro);
+            font-size: 1.35rem;
+            margin-bottom: 14px;
+        }
+
+        .secao {
+            background: var(--branco);
+            padding: 32px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+            box-shadow: 0 5px 18px rgba(16, 43, 73, .05);
+        }
+
+        .secao h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--azul-escuro);
+            font-size: 1.35rem;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--dourado-claro);
+        }
+
+        .secao h4 {
+            color: var(--azul-medio);
+            font-size: 1.05rem;
+            margin: 22px 0 8px;
+        }
+
+        .secao p {
+            margin-bottom: 14px;
+        }
+
+        .secao ul,
+        .secao ol {
+            padding-left: 24px;
+            margin: 12px 0 18px;
+        }
+
+        .secao li {
+            margin-bottom: 9px;
+        }
+
+        .destaque {
+            background: #F5F0E4;
+            border-left: 4px solid var(--dourado);
+            padding: 20px 22px;
+            border-radius: 7px;
+            margin: 20px 0;
+        }
+
+        .destaque strong {
+            color: var(--azul-escuro);
+        }
+
+        .aviso {
+            background: #FFF3E8;
+            border-left: 4px solid var(--alerta);
+            padding: 20px 22px;
+            border-radius: 7px;
+            margin: 20px 0;
+        }
+
+        .aviso strong {
+            color: #713F20;
+        }
+
+        .cartoes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin: 22px 0;
+        }
+
+        .cartao {
+            background: var(--creme);
+            border: 1px solid var(--borda);
+            border-top: 4px solid var(--dourado);
+            padding: 22px;
+            border-radius: 9px;
+        }
+
+        .cartao h4 {
+            margin: 0 0 10px;
+            color: var(--azul-escuro);
+        }
+
+        .cartao p {
+            margin: 0;
+            font-size: .93rem;
+        }
+
+        .passos {
+            counter-reset: etapa;
+            list-style: none;
+            padding: 0 !important;
+        }
+
+        .passos li {
+            counter-increment: etapa;
+            position: relative;
+            padding: 15px 18px 15px 58px;
+            margin-bottom: 12px;
+            background: var(--creme);
+            border-radius: 8px;
+        }
+
+        .passos li::before {
+            content: counter(etapa);
+            position: absolute;
+            left: 15px;
+            top: 13px;
+            width: 29px;
+            height: 29px;
+            border-radius: 50%;
+            background: var(--azul-escuro);
+            color: var(--dourado-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        .versiculo {
+            background: var(--azul-escuro);
+            color: var(--branco);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .versiculo p {
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            color: var(--dourado-claro);
+            margin-bottom: 10px;
+        }
+
+        .versiculo span {
+            font-size: .9rem;
+        }
+
+        .atividade {
+            background: #EDF3F0;
+            border-left: 5px solid var(--verde);
+            padding: 25px;
+            border-radius: 9px;
+            margin-top: 25px;
+        }
+
+        .atividade h4 {
+            color: var(--verde);
+            margin: 0 0 12px;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0 !important;
+        }
+
+        .checklist li {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .checklist li::before {
+            content: "✓";
+            color: var(--verde);
+            font-weight: 800;
+            margin-right: 10px;
+        }
+
+        .navegacao-modulos {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 45px 0;
+        }
+
+        .botao {
+            display: inline-block;
+            padding: 13px 23px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: .9rem;
+            transition: .3s;
+        }
+
+        .botao-voltar {
+            background: var(--azul-medio);
+            color: var(--branco);
+        }
+
+        .botao-proximo {
+            background: var(--dourado);
+            color: var(--azul-escuro);
+        }
+
+        .botao:hover {
+            transform: translateY(-3px);
+            opacity: .9;
+        }
+
+        .rodape {
+            background: var(--azul-escuro);
+            color: #DCE4EC;
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 4px solid var(--dourado);
+            font-size: .88rem;
+        }
+
+        .rodape strong {
+            color: var(--dourado-claro);
+        }
+
+        .imprimir {
+            display: block;
+            margin: 0 auto 35px;
+            border: none;
+            cursor: pointer;
+            background: var(--azul-escuro);
+            color: var(--branco);
+        }
+
+        @media (max-width: 700px) {
+            .cabecalho-conteudo {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .menu-conteudo {
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 55px 20px;
+            }
+
+            .secao,
+            .introducao {
+                padding: 23px;
+            }
+
+            .navegacao-modulos {
+                flex-direction: column;
+            }
+
+            .botao {
+                text-align: center;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+                font-size: 11pt;
+            }
+
+            .cabecalho,
+            .menu,
+            .hero,
+            .rodape,
+            .navegacao-modulos,
+            .imprimir {
+                display: none !important;
+            }
+
+            .conteudo {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            .secao,
+            .introducao {
+                box-shadow: none;
+                border: 1px solid #CCC;
+                break-inside: avoid;
+                margin-bottom: 15px;
+            }
+
+            .secao h3 {
+                color: black;
+            }
+
+            .versiculo {
+                background: white;
+                color: black;
+                border: 1px solid #777;
+            }
+
+            .versiculo p {
+                color: black;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <div class="cabecalho-conteudo">
+
+            <img src="../../imagens/identidade-er/insignia-er.png"
+                alt="Insígnia dos Embaixadores do Rei"
+                class="logo">
+
+            <div class="identidade">
+                <h1>EMBAIXADORES DO REI</h1>
+                <p>ESCOLA VIRTUAL DE ARTE DE ACAMPAR</p>
+            </div>
+
+        </div>
+    </header>
+
+    <nav class="menu">
+        <div class="menu-conteudo">
+            <a href="../../index.html">Início</a>
+            <a href="../modulo-04/acamp_04.html">Módulo anterior</a>
+            <a href="../modulo-06/acamp_06.html">Próximo módulo</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-conteudo">
+
+            <span class="numero-modulo">MÓDULO 05</span>
+
+            <h2>Construção e Montagem de Barracas</h2>
+
+            <p>
+                Aprendendo a planejar, preparar e montar estruturas simples
+                de proteção para as atividades de acampamento, utilizando
+                materiais adequados, técnicas de sustentação e conhecimentos
+                práticos de campo.
+            </p>
+
+        </div>
+    </section>
+
+    <main class="conteudo">
+
+        <section class="introducao">
+
+            <h3>Apresentação do módulo</h3>
+
+            <p>
+                A barraca é um dos elementos mais importantes da experiência
+                de acampamento. Ela oferece proteção, organização e um espaço
+                de descanso, permitindo que o acampador permaneça em contato
+                com a natureza com maior segurança e conforto.
+            </p>
+
+            <p>
+                Entretanto, aprender a acampar não significa apenas saber
+                montar uma barraca industrializada. Também é importante
+                conhecer os princípios de construção de estruturas simples,
+                utilizando lonas, bastões, cordas e estacas.
+            </p>
+
+            <p>
+                Neste módulo, estudaremos os elementos de uma barraca,
+                diferentes configurações de montagem, os pontos de sustentação
+                e os cuidados necessários para preparar uma estrutura adequada
+                à atividade.
+            </p>
+
+            <div class="destaque">
+                <strong>Objetivo de aprendizagem:</strong>
+                compreender os princípios básicos de construção e montagem
+                de barracas simples, identificar os materiais necessários
+                e reconhecer os cuidados que tornam a atividade mais segura.
+            </div>
+
+        </section>
+
+        <section class="secao">
+
+            <h3>1. A barraca e sua finalidade</h3>
+
+            <p>
+                A barraca é uma estrutura organizada para oferecer proteção
+                durante o acampamento. Sua função principal é criar uma área
+                coberta e protegida, adequada ao descanso e à permanência
+                temporária das pessoas.
+            </p>
+
+            <p>
+                Existem barracas industrializadas, projetadas com estruturas
+                próprias, e modelos simples que podem ser montados com lonas,
+                bastões e cordas.
+            </p>
+
+            <h4>O que uma boa barraca deve oferecer?</h4>
+
+            <ul>
+                <li>Proteção contra chuva e exposição excessiva ao sol.</li>
+                <li>Proteção adequada contra vento, conforme o modelo e os materiais.</li>
+                <li>Espaço suficiente para as pessoas e seus equipamentos.</li>
+                <li>Ventilação apropriada.</li>
+                <li>Estabilidade e fixação compatíveis com as condições do local.</li>
+            </ul>
+
+            <div class="destaque">
+                <strong>Uma observação importante:</strong>
+                uma estrutura simples pode ser útil para uma demonstração
+                educativa ou para determinadas atividades de campo, mas
+                nem todo abrigo improvisado oferece proteção suficiente
+                para passar a noite ou enfrentar chuva e vento.
+            </div>
+
+        </section>
+
+        <section class="secao">
+
+            <h3>2. Materiais necessários</h3>
+
+            <p>
+                Antes de iniciar a montagem, é necessário conhecer os
+                materiais que poderão compor a estrutura. A escolha depende
+                do modelo de barraca, do número de participantes, da finalidade
+                e das condições ambientais.
+            </p>
+
+            <div class="cartoes">
+
+                <article class="cartao">
+                    <h4>Lona ou manta</h4>
+                    <p>
+                        Material utilizado na cobertura. Para uso real em
+                        acampamento, deve ser apropriado, resistente e oferecer
+                        proteção contra água.
+                    </p>
+                </article>
+
+                <article class="cartao">
+                    <h4>Bastões</h4>
+                    <p>
+                        Elementos de sustentação que ajudam a manter a
+                        cobertura na posição desejada. Devem ser resistentes,
+                        estáveis e adequados à estrutura.
+                    </p>
+                </article>
+
+                <article class="cartao">
+                    <h4>Cordas</h4>
+                    <p>
+                        Utilizadas para fixar, estabilizar e tensionar
+                        determinados pontos da cobertura.
+                    </p>
+                </article>
+
+                <article class="cartao">
+                    <h4>Estacas</h4>
+                    <p>
+                        Utilizadas para fixação no solo, quando o terreno
+                        permite e o modelo de montagem exige esse recurso.
+                    </p>
+                </article>
+
+                <article class="cartao">
+                    <h4>Proteção para os apoios</h4>
+                    <p>
+                        Um pedaço de tecido ou material protetor pode ser
+                        colocado entre a extremidade do bastão e a lona,
+                        reduzindo o atrito e o risco de perfuração.
+                    </p>
+                </article>
+
+                <article class="cartao">
+                    <h4>Equipamentos auxiliares</h4>
+                    <p>
+                        Luvas, martelo apropriado, cordões e outros materiais
+                        podem auxiliar a montagem, sempre sob orientação
+                        e supervisão.
+                    </p>
+                </article>
+
+            </div>
+
+            <div class="aviso">
+                <strong>Atenção ao material:</strong>
+                um lençol comum pode ser utilizado em atividades didáticas
+                para demonstrar formas, inclinações e princípios de montagem.
+                Entretanto, não deve ser confundido com uma lona impermeável
+                adequada para proteção durante um acampamento.
+            </div>
+
+        </section>
+
+        <section class="secao">
+
+            <h3>3. Conhecendo os elementos da montagem</h3>
+
+            <p>
+                Toda estrutura simples precisa de elementos que trabalhem
+                em conjunto. A cobertura, os apoios e as fixações devem
+                ser organizados de maneira equilibrada.
+            </p>
+
+            <h4>Elementos fundamentais</h4>
+
+            <ul>
+                <li>
+                    <strong>Cobertura:</strong> superfície de lona ou manta
+                    que protege a área interna.
+                </li>
+
+                <li>
+                    <strong>Pontos de apoio:</strong> locais onde a cobertura
+                    recebe sustentação.
+                </li>
+
+                <li>
+                    <strong>Pontos de fixação:</strong> locais onde cordas,
+                    estacas ou outros elementos mantêm a estrutura posicionada.
+                </li>
+
+                <li>
+                    <strong>Esticadores:</strong> cordas ou sistemas utilizados
+                    para ajustar a tensão da cobertura.
+                </li>
+
+                <li>
+                    <strong>Inclinação:</strong> configuração da cobertura
+                    que permite o escoamento da água da chuva.
+                </li>
+            </ul>
+
+            <div class="destaque">
+                <strong>Princípio essencial:</strong>
+                uma cobertura bem posicionada precisa evitar o acúmulo
+                de água. Bolsões de água aumentam o peso sobre a lona
+                e podem comprometer a estrutura.
+            </div>
+
+        </section>
+
+        <section class="secao">
+
+            <h3>4. Barraca simples de duas águas</h3>
+
+            <p>
+                A barraca de duas águas é uma configuração tradicional
+                na qual a cobertura apresenta duas superfícies inclinadas,
+                formando uma espécie de telhado.
+            </p>
+
+            <p>
+                Seu formato permite que a água da chuva escoe pelas duas
+                laterais, desde que a cobertura esteja corretamente
+                posicionada e tensionada.
+            </p>
+
+            <h4>Características da estrutura</h4>
+
+            <ul>
+                <li>Possui uma linha superior de sustentação.</li>
+                <li>Apresenta duas superfícies inclinadas de cobertura.</li>
+                <li>Utiliza pontos de fixação nas extremidades e laterais.</li>
+                <li>Precisa de tensão equilibrada para manter sua forma.</li>
+            </ul>
+
+            <h4>Princípio geral de montagem</h4>
+
+            <ol class="passos">
+                <li>
+                    Escolher e preparar um local apropriado para a atividade.
+                </li>
+
+                <li>
+                    Separar a lona, os apoios, as cordas e os elementos
+                    de fixação necessários.
+                </li>
+
+                <li>
+                    Organizar a linha de sustentação superior conforme
+                    o modelo planejado.
+                </li>
+
+                <li>
+                    Posicionar a cobertura sobre a sustentação, mantendo
+                    as duas laterais inclinadas.
+                </li>
+
+                <li>
+                    Fixar e ajustar os pontos laterais, procurando distribuir
+                    a tensão de maneira equilibrada.
+                </li>
+
+                <li>
+                    Verificar a estabilidade, a inclinação e o escoamento
+                    da água.
+                </li>
+            </ol>
+
+            <div class="destaque">
+                <strong>Para aprender na prática:</strong>
+                a sequência ilustrada dessa montagem será acrescentada
+                na etapa final do projeto. A posição dos apoios e das
+                fixações deverá ser apresentada de acordo com o modelo
+                específico escolhido.
+            </div>
+
+        </section>
+
+        <section class="secao">
+
+            <h3>5. Barraca com bastão central</h3>
+
+            <p>
+                Outra configuração utiliza um bastão como apoio principal
+                da cobertura. O bastão pode funcionar como ponto central
+                de sustentação, enquanto as extremidades da lona são
+                posicionadas e fixadas ao redor da estrutura.
+            </p>
+
+            <p>
+                Esse princípio permite construir diferentes formatos,
+                dependendo das dimensões da cobertura, da quantidade
+                de pontos de fixação e da disposição dos apoios.
+            </p>
+
+            <h4>O que observar?</h4>
+
+            <ul>
+                <li>O bastão deve ter resistência e altura adequadas.</li>
+                <li>A extremidade em contato com a lona precisa de proteção.</li>
+                <li>A base do apoio deve permanecer estável.</li>
+                <li>A cobertura deve apresentar inclinação suficiente.</li>
+                <li>Os pontos de fixação devem distribuir os esforços.</li>
+            </ul>
+
+            <div class="aviso">
+                <strong>Segurança:</strong>
+                não utilize bastões rachados, frágeis ou instáveis.
+                A estrutura não deve depender de apoios improvisados
+                que possam tombar ou perfurar a cobertura.
+            </div>
+
+        </section>
+
+        <section class="secao">
+
+            <h3>6. Barraca com dois pontos de sustentação</h3>
+
+            <p>
+                Algumas configurações utilizam dois apoios principais
+                para elevar a cobertura. Esses pontos podem ser formados
+                por bastões apropriados ou por estruturas previamente
+                preparadas para a atividade.
+            </p>
+
+            <p>
+                A cobertura é posicionada sobre os apoios e suas laterais
+                são organizadas e fixadas, formando uma área protegida.
+            </p>
+
+            <h4>Características</h4>
+
+            <ul>
+                <li>Dois pontos principais de sustentação.</li>
+                <li>Cobertura distribuída entre os apoios.</li>
+                <li>Fixações laterais para manter a posição.</li>
+                <li>Possibilidade de diferentes formatos, conforme a lona.</li>
+            </ul>
+
+            <p>
+                A distância entre os apoios, a altura e a inclinação da
+                cobertura influenciam diretamente o espaço interno e
+                a proteção oferecida pela estrutura.
+            </p>
+
+            <div class="destaque">
+                <strong>Aprendizagem importante:</strong>
+                os participantes devem compreender que a disposição
+                dos apoios modifica a geometria da barraca. A montagem
+                não é apenas estender uma lona: é organizar uma estrutura
+                que precisa permanecer estável.
+            </div>
+
+        </section>
+
+        <section class="secao">
+
+            <h3>7. Outras configurações de cobertura</h3>
+
+            <p>
+                A lona pode ser organizada de diferentes maneiras,
+                conforme o material disponível, a finalidade da atividade
+                e as condições do ambiente.
+            </p>
+
+            <div class="cartoes">
+
+                <article class="cartao">
+                    <h4>Cobertura inclinada</h4>
+                    <p>
+                        Uma das extremidades fica mais elevada, formando
+                        uma superfície inclinada. É uma configuração simples
+                        para demonstrar o escoamento da água.
+                    </p>
+                </article>
+
+                <article class="cartao">
+                    <h4>Cobertura em duas águas</h4>
+                    <p>
+                        A lona forma duas superfícies inclinadas,
+                        organizadas a partir de uma linha superior
+                        de sustentação.
+                    </p>
+                </article>
+
+                <article class="cartao">
+                    <h4>Cobertura com apoio central</h4>
+                    <p>
+                        Um ponto de sustentação principal ajuda a elevar
+                        a cobertura, que é distribuída e fixada ao redor.
+                    </p>
+                </article>
+
+                <article class="cartao">
+                    <h4>Cobertura com dois apoios</h4>
+                    <p>
+                        Dois pontos de sustentação ajudam a manter a
+                        cobertura elevada, conforme o formato planejado.
+                    </p>
+                </article>
+
+            </div>
+
+            <p>
+                Essas configurações permitem desenvolver a percepção
+                espacial, a criatividade e a capacidade de planejamento.
+                Entretanto, cada formato possui limitações próprias
+                e precisa ser avaliado antes de ser utilizado em campo.
+            </p>
+
+        </section>
+
+        <section class="secao">
+
+            <h3>8. Preparação do terreno</h3>
+
+            <p>
+                A escolha do local é uma das etapas mais importantes
+                da montagem. Uma barraca bem construída pode oferecer
+                pouca proteção quando instalada em um terreno inadequado.
+            </p>
+
+            <h4>Antes de iniciar a montagem, observe:</h4>
+
+            <ul>
+                <li>
+                    Se o terreno é firme, relativamente plano e permite
+                    a fixação segura dos elementos.
+                </li>
+
+                <li>
+                    Se há sinais de alagamento ou possibilidade de enxurradas.
+                </li>
+
+                <li>
+                    Se existem galhos secos, árvores instáveis ou outros
+                    riscos acima da área.
+                </li>
+
+                <li>
+                    Se o local está distante de fogueiras e outras fontes
+                    de calor.
+                </li>
+
+                <li>
+                    Se há espaço suficiente para circulação ao redor
+                    da estrutura.
+                </li>
+
+                <li>
+                    Se o local permite uma montagem sem prejudicar
+                    a vegetação e o ambiente.
+                </li>
+            </ul>
+
+            <div class="aviso">
+                <strong>Importante:</strong>
+                nunca monte uma barraca em leitos de rios, áreas sujeitas
+                a enxurradas ou locais com risco de queda de galhos.
+                Em caso de tempestade, raios ou ventos fortes, procure
+                uma instalação segura e siga a orientação dos responsáveis.
+            </div>
+
+        </section>
+
+        <section class="secao">
+
+            <h3>9. Montagem, tensionamento e fixação</h3>
+
+            <p>
+                A montagem exige organização. Antes de começar, todos
+                os participantes devem conhecer a finalidade de cada
+                material e compreender como os elementos da estrutura
+                trabalham em conjunto.
+            </p>
+
+            <h4>Sequência geral de trabalho</h4>
+
+            <ol class="passos">
+
+                <li>
+                    <strong>Planejamento:</strong>
+                    definir o modelo de barraca, os materiais e a área
+                    que será utilizada.
+                </li>
+
+                <li>
+                    <strong>Preparação:</strong>
+                    separar os materiais e verificar se estão em boas
+                    condições.
+                </li>
+
+                <li>
+                    <strong>Organização dos apoios:</strong>
+                    posicionar os elementos de sustentação de acordo
+                    com o modelo escolhido.
+                </li>
+
+                <li>
+                    <strong>Posicionamento da cobertura:</strong>
+                    distribuir a lona sobre os pontos de sustentação,
+                    evitando dobras que possam acumular água.
+                </li>
+
+                <li>
+                    <strong>Fixação:</strong>
+                    organizar as cordas e os pontos de ancoragem
+                    necessários.
+                </li>
+
+                <li>
+                    <strong>Ajuste:</strong>
+                    corrigir a inclinação e a tensão da cobertura,
+                    sem forçar excessivamente os materiais.
+                </li>
+
+                <li>
+                    <strong>Verificação:</strong>
+                    observar a estabilidade geral e corrigir qualquer
+                    ponto inseguro antes da utilização.
+                </li>
+
+            </ol>
+
+            <div class="destaque">
+                <strong>Trabalho em equipe:</strong>
+                uma pessoa pode organizar os materiais, outra pode
+                acompanhar os apoios e outras podem auxiliar na
+                distribuição da cobertura. A comunicação evita
+                movimentos desordenados e reduz o risco de acidentes.
+            </div>
+
+        </section>
+
+        <section class="secao">
+
+            <h3>10. Cuidados, conservação e segurança</h3>
+
+            <p>
+                A montagem não termina quando a barraca fica em pé.
+                É necessário verificar continuamente as condições
+                da estrutura e cuidar dos materiais utilizados.
+            </p>
+
+            <h4>Durante a atividade</h4>
+
+            <ul>
+                <li>Não permaneça sob estruturas instáveis.</li>
+                <li>Não utilize bastões danificados.</li>
+                <li>Não deixe pontas de estacas expostas em áreas de circulação.</li>
+                <li>Não deixe cordas esticadas atravessando caminhos.</li>
+                <li>Não utilize fogo ou chama dentro da barraca.</li>
+                <li>Não monte estruturas próximas a fogueiras.</li>
+                <li>Não utilize árvores ou galhos instáveis como sustentação.</li>
+                <li>Não altere a estrutura durante ventos fortes ou tempestades.</li>
+            </ul>
+
+            <h4>Depois da atividade</h4>
+
+            <ul>
+                <li>Retirar os materiais com cuidado.</li>
+                <li>Limpar a lona ou manta conforme a orientação do fabricante.</li>
+                <li>Secar completamente os materiais antes de guardá-los.</li>
+                <li>Verificar rasgos, furos e desgastes.</li>
+                <li>Organizar cordas, bastões e estacas.</li>
+                <li>Deixar o local limpo e preservar o ambiente.</li>
+            </ul>
+
+            <div class="aviso">
+                <strong>Responsabilidade do conselheiro:</strong>
+                toda atividade prática deve ser realizada sob supervisão
+                de um adulto responsável. A estrutura precisa ser adequada
+                à idade dos participantes, ao terreno e às condições
+                climáticas.
+            </div>
+
+        </section>
+
+        <section class="secao">
+
+            <h3>11. Atividade prática orientada</h3>
+
+            <div class="atividade">
+
+                <h4>Desafio: construindo uma barraca simples</h4>
+
+                <p>
+                    Sob orientação do conselheiro, os participantes
+                    deverão planejar e montar uma estrutura simples
+                    de cobertura utilizando materiais apropriados.
+                </p>
+
+                <p><strong>Objetivos da atividade:</strong></p>
+
+                <ul>
+                    <li>Identificar os materiais necessários.</li>
+                    <li>Reconhecer os pontos de sustentação.</li>
+                    <li>Compreender a função das cordas e fixações.</li>
+                    <li>Observar a inclinação da cobertura.</li>
+                    <li>Trabalhar em equipe durante a montagem.</li>
+                    <li>Verificar a estabilidade e a segurança da estrutura.</li>
+                </ul>
+
+                <p>
+                    A primeira experiência pode ser realizada em ambiente
+                    controlado, utilizando um lençol para observar a forma
+                    da cobertura e a posição dos apoios. Posteriormente,
+                    a atividade poderá ser repetida com lona apropriada,
+                    sempre sob supervisão.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="secao">
+
+            <h3>12. Verificação da aprendizagem</h3>
+
+            <p>
+                Antes de considerar a atividade concluída, o participante
+                deverá demonstrar que compreendeu os princípios estudados.
+            </p>
+
+            <ul class="checklist">
+                <li>Sei identificar os principais materiais de uma barraca simples.</li>
+                <li>Compreendo a função dos pontos de sustentação.</li>
+                <li>Sei explicar a importância das cordas e fixações.</li>
+                <li>Compreendo por que a cobertura precisa ser inclinada.</li>
+                <li>Sei reconhecer um terreno inadequado para a montagem.</li>
+                <li>Conheço os principais cuidados de segurança.</li>
+                <li>Compreendo a importância do trabalho em equipe.</li>
+                <li>Sei explicar como conservar os materiais após a atividade.</li>
+            </ul>
+
+            <div class="destaque">
+                <strong>Critério de aprendizagem:</strong>
+                o participante não deve apenas memorizar os nomes
+                dos materiais. Deve compreender a função de cada elemento
+                e explicar por que a montagem precisa ser planejada.
+            </div>
+
+        </section>
+
+        <div class="versiculo">
+
+            <p>
+                "Tudo quanto te vier à mão para fazer, faze-o conforme
+                as tuas forças."
+            </p>
+
+            <span>Eclesiastes 9:10</span>
+
+        </div>
+
+        <section class="secao">
+
+            <h3>Conclusão do módulo</h3>
+
+            <p>
+                Construir uma barraca simples é uma oportunidade de
+                desenvolver conhecimentos práticos, criatividade,
+                organização e trabalho em equipe.
+            </p>
+
+            <p>
+                O Embaixador do Rei deve aprender a utilizar os recursos
+                disponíveis com inteligência, responsabilidade e respeito
+                à natureza. Saber preparar uma estrutura de proteção
+                é uma habilidade útil em atividades de acampamento
+                e em diversas situações da vida.
+            </p>
+
+            <p>
+                Mais do que montar uma cobertura, estamos aprendendo
+                a planejar, cooperar e agir com responsabilidade.
+            </p>
+
+        </section>
+
+        <button class="botao imprimir" onclick="window.print()">
+            IMPRIMIR / SALVAR COMO PDF
+        </button>
+
+        <nav class="navegacao-modulos">
+
+            <a href="../modulo-04/acamp_04.html"
+                class="botao botao-voltar">
+                ← MÓDULO 04 — AMARRAS E PIONEIRIAS
+            </a>
+
+            <a href="../modulo-06/acamp_06.html"
+                class="botao botao-proximo">
+                MÓDULO 06 — ABRIGOS →
+            </a>
+
+        </nav>
+
+    </main>
+
+    <footer class="rodape">
+
+        <p>
+            <strong>EMBAIXADORES DO REI</strong>
+        </p>
+
+        <p>Escola Virtual de Arte de Acampar</p>
+
+        <p>Conhecimento, habilidade, serviço e responsabilidade.</p>
+
+    </footer>
+
+</body>
+</html>
