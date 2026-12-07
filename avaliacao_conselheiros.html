@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Avaliação de Habilitação de Conselheiros dos Embaixadores do Rei.">
+
+    <meta name="author" content="Embaixadores do Rei">
+
+    <title>Avaliação de Conselheiros | Embaixadores do Rei</title>
+
+    <!-- FONTE -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Open+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/avaliacao_conselheiros.css">
+
+    <!-- JAVASCRIPT -->
+    <script src="js/avaliacao_conselheiros.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+
+        <div class="identidade">
+
+            <img
+                src="imagens/insignia/insignia_er.jpg"
+                alt="Insígnia dos Embaixadores do Rei"
+                class="insignia">
+
+            <div class="identidade-texto">
+
+                <span class="organizacao">
+                    EMBAIXADORES DO REI
+                </span>
+
+                <span class="subtitulo-organizacao">
+                    ORGANIZAÇÃO MISSIONÁRIA BATISTA
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="linha-dourada"></div>
+
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container">
+
+
+        <!-- TELA INICIAL -->
+        <section id="tela-inicial" class="tela tela-inicial">
+
+            <div class="selo">
+                FORMAÇÃO DE CONSELHEIROS
+            </div>
+
+            <h1>
+                AVALIAÇÃO DE
+                <span>HABILITAÇÃO</span>
+            </h1>
+
+            <div class="separador"></div>
+
+            <p class="descricao">
+
+                Uma avaliação dos conhecimentos adquiridos durante
+                a Formação de Conselheiros dos Embaixadores do Rei.
+
+            </p>
+
+            <div class="informacoes-avaliacao">
+
+                <div class="info-card">
+                    <span class="info-numero">30</span>
+                    <span class="info-legenda">QUESTÕES</span>
+                </div>
+
+                <div class="info-card">
+                    <span class="info-numero">06</span>
+                    <span class="info-legenda">MÓDULOS</span>
+                </div>
+
+                <div class="info-card">
+                    <span class="info-numero">70%</span>
+                    <span class="info-legenda">APROVAÇÃO</span>
+                </div>
+
+            </div>
+
+
+            <div class="formulario-identificacao">
+
+                <label for="nome-conselheiro">
+                    NOME COMPLETO DO CONSELHEIRO
+                </label>
+
+                <input
+                    type="text"
+                    id="nome-conselheiro"
+                    placeholder="Digite seu nome completo"
+                    autocomplete="name"
+                    required>
+
+                <button
+                    type="button"
+                    id="btn-iniciar"
+                    class="btn-principal">
+
+                    INICIAR A AVALIAÇÃO
+
+                </button>
+
+            </div>
+
+
+            <div class="orientacoes">
+
+                <h3>ORIENTAÇÕES</h3>
+
+                <p>
+                    Leia atentamente cada questão antes de selecionar
+                    sua resposta.
+                </p>
+
+                <p>
+                    A avaliação contém 30 questões de múltipla escolha.
+                    Cada questão possui apenas uma alternativa correta.
+                </p>
+
+                <p>
+                    Para obter aprovação, será necessário alcançar
+                    pelo menos 70% de aproveitamento.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- TELA DAS QUESTÕES -->
+        <section id="tela-avaliacao" class="tela tela-avaliacao" hidden>
+
+            <div class="cabecalho-questoes">
+
+                <div class="identificacao-aluno">
+
+                    <span>CONSELHEIRO AVALIADO</span>
+
+                    <strong id="nome-exibicao"></strong>
+
+                </div>
+
+                <div class="contador-questoes">
+
+                    QUESTÃO
+
+                    <strong id="numero-questao">01</strong>
+
+                    DE 30
+
+                </div>
+
+            </div>
+
+
+            <!-- BARRA DE PROGRESSO -->
+            <div class="progresso-container">
+
+                <div class="progresso-info">
+
+                    <span>PROGRESSO DA AVALIAÇÃO</span>
+
+                    <span id="porcentagem-progresso">0%</span>
+
+                </div>
+
+                <div class="barra-progresso">
+
+                    <div
+                        id="barra-preenchimento"
+                        class="barra-preenchimento">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- IDENTIFICAÇÃO DO MÓDULO -->
+            <div class="modulo-identificacao">
+
+                <span>MÓDULO</span>
+
+                <strong id="nome-modulo">
+                    CONHECIMENTOS GERAIS
+                </strong>
+
+            </div>
+
+
+            <!-- ENUNCIADO -->
+            <div class="questao-container">
+
+                <h2 id="enunciado-questao">
+                    Carregando questão...
+                </h2>
+
+                <!-- ALTERNATIVAS -->
+                <div id="alternativas" class="alternativas">
+
+                    <!-- O JAVASCRIPT INSERIRÁ AS ALTERNATIVAS -->
+
+                </div>
+
+            </div>
+
+
+            <!-- NAVEGAÇÃO -->
+            <div class="navegacao-questoes">
+
+                <button
+                    type="button"
+                    id="btn-anterior"
+                    class="btn-secundario">
+
+                    VOLTAR
+
+                </button>
+
+                <button
+                    type="button"
+                    id="btn-proxima"
+                    class="btn-principal">
+
+                    PRÓXIMA QUESTÃO
+
+                </button>
+
+                <button
+                    type="button"
+                    id="btn-finalizar"
+                    class="btn-finalizar"
+                    hidden>
+
+                    FINALIZAR AVALIAÇÃO
+
+                </button>
+
+            </div>
+
+
+            <div class="aviso-avaliacao">
+
+                Selecione uma alternativa antes de avançar.
+                Você poderá retornar às questões anteriores.
+
+            </div>
+
+        </section>
+
+
+
+        <!-- TELA DE RESULTADO -->
+        <section id="tela-resultado" class="tela tela-resultado" hidden>
+
+            <div class="resultado-topo">
+
+                <span class="selo">
+                    RESULTADO DA AVALIAÇÃO
+                </span>
+
+                <h1 id="titulo-resultado">
+                    RESULTADO FINAL
+                </h1>
+
+                <p id="mensagem-resultado"></p>
+
+            </div>
+
+
+            <!-- NOTA -->
+            <div class="pontuacao-principal">
+
+                <span>SEU APROVEITAMENTO</span>
+
+                <strong id="percentual-final">
+                    0%
+                </strong>
+
+                <span>DE APROVEITAMENTO</span>
+
+            </div>
+
+
+            <!-- ESTATÍSTICAS -->
+            <div class="estatisticas">
+
+                <div class="estatistica-card acertos">
+
+                    <strong id="total-acertos">0</strong>
+
+                    <span>ACERTOS</span>
+
+                </div>
+
+                <div class="estatistica-card erros">
+
+                    <strong id="total-erros">0</strong>
+
+                    <span>ERROS</span>
+
+                </div>
+
+                <div class="estatistica-card total">
+
+                    <strong>30</strong>
+
+                    <span>QUESTÕES</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- SITUAÇÃO -->
+            <div id="situacao-final" class="situacao-final">
+
+                <!-- RESULTADO INSERIDO PELO JAVASCRIPT -->
+
+            </div>
+
+
+            <!-- IDENTIFICAÇÃO -->
+            <div class="dados-resultado">
+
+                <p>
+                    <strong>Conselheiro:</strong>
+
+                    <span id="resultado-nome"></span>
+                </p>
+
+                <p>
+                    <strong>Critério de aprovação:</strong>
+
+                    70% (21 acertos)
+                </p>
+
+            </div>
+
+
+            <!-- AÇÕES -->
+            <div class="acoes-resultado">
+
+                <button
+                    type="button"
+                    id="btn-imprimir"
+                    class="btn-principal">
+
+                    IMPRIMIR RELATÓRIO COMPLETO
+
+                </button>
+
+                <button
+                    type="button"
+                    id="btn-reiniciar"
+                    class="btn-secundario">
+
+                    NOVA AVALIAÇÃO
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ÁREA DO RELATÓRIO DE IMPRESSÃO -->
+        <section id="relatorio-impressao" class="relatorio-impressao">
+
+            <!--
+                O JAVASCRIPT GERARÁ AQUI:
+
+                1. Identificação do conselheiro.
+                2. As 30 questões aplicadas.
+                3. Todas as alternativas.
+                4. Resposta marcada pelo conselheiro.
+                5. Resposta correta.
+                6. Indicação de acerto ou erro.
+                7. Total de acertos e erros.
+                8. Percentual final.
+                9. Situação: APROVADO OU NÃO APROVADO.
+
+            -->
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+
+        <div class="linha-dourada"></div>
+
+        <p>
+            EMBAIXADORES DO REI
+        </p>
+
+        <span>
+            UMA ORGANIZAÇÃO, UMA IDENTIDADE, UMA MISSÃO!
+        </span>
+
+        <small>
+            Formação de Conselheiros
+        </small>
+
+    </footer>
+
+
+</body>
+
+</html>
