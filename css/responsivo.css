@@ -1,201 +1,589 @@
-/* =========================================
+
+/* =====================================================
+   CENTRAL DA EMBAIXADA
    RESPONSIVIDADE
-   Escola Virtual ER — Arte de Acampar
-========================================= */
+   COMPUTADOR | TABLET | CELULAR
+   ===================================================== */
 
 
-/* TABLETS E NOTEBOOKS MENORES
-========================================= */
+/* =====================================================
+   1. TABLETS E TELAS MÉDIAS
+   ATÉ 1100px
+   ===================================================== */
 
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
+
+    .menu-lateral {
+
+        width: 230px;
+
+        min-width: 230px;
+
+    }
+
+    .conteudo-principal {
+
+        margin-left: 230px;
+
+        width: calc(100% - 230px);
+
+    }
+
+    .painel {
+
+        padding: 25px 20px;
+
+    }
 
     .cabecalho {
-        padding: 15px 4%;
+
+        padding: 20px;
+
     }
 
-    .grade-modulos {
-        grid-template-columns: repeat(2, 1fr);
+    .indicadores {
+
+        gap: 12px;
+
     }
 
-    .etapas-metodologia {
-        grid-template-columns: repeat(3, 1fr);
+    .cartao-indicador {
+
+        padding: 15px;
+
+        gap: 10px;
+
+    }
+
+    .indicador-icone {
+
+        width: 45px;
+
+        height: 45px;
+
+        font-size: 18px;
+
+    }
+
+    .cartao-indicador span {
+
+        font-size: 9px;
+
+    }
+
+    .cartao-indicador strong {
+
+        font-size: 21px;
+
+    }
+
+    .dia-calendario {
+
+        min-height: 110px;
+
+        padding: 7px;
+
+    }
+
+    .evento-calendario {
+
+        font-size: 8px;
+
     }
 
 }
 
 
-/* CELULARES E TABLETS PEQUENOS
-========================================= */
+/* =====================================================
+   2. TABLETS
+   ATÉ 850px
+   ===================================================== */
 
-@media (max-width: 768px) {
+@media (max-width: 850px) {
 
-    /* CABEÇALHO */
+    .menu-lateral {
+
+        transform: translateX(-100%);
+
+        width: 265px;
+
+        min-width: 265px;
+
+        box-shadow: var(--sombra-forte);
+
+    }
+
+    .menu-lateral.aberto {
+
+        transform: translateX(0);
+
+    }
+
+    .conteudo-principal {
+
+        margin-left: 0;
+
+        width: 100%;
+
+    }
+
+    .botao-menu {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        width: 38px;
+
+        height: 38px;
+
+        flex-shrink: 0;
+
+        background: var(--azul-escuro);
+
+        color: var(--dourado-claro);
+
+        border-radius: 7px;
+
+        font-size: 16px;
+
+    }
 
     .cabecalho {
-        position: relative;
-        padding: 12px 5%;
+
+        justify-content: flex-start;
+
+        gap: 15px;
+
     }
 
-    .identidade {
-        gap: 10px;
+    .cabecalho-titulo {
+
+        flex: 1;
+
     }
 
-    .insignia img {
-        max-width: 65px;
+    .cabecalho-titulo h2 {
+
+        font-size: 19px;
+
     }
 
-    .identidade-texto h1 {
-        font-size: 17px;
+    .cabecalho-direita {
+
+        gap: 12px;
+
     }
 
-    .identidade-texto span {
-        font-size: 10px;
-    }
+    .data-atual {
 
-    .identidade-texto p {
-        font-size: 12px;
-    }
-
-
-    /* BOTÃO DO MENU */
-
-    .menu-toggle {
-        display: block;
-        cursor: pointer;
-        font-size: 25px;
-        background: none;
-        border: none;
-        color: var(--branco);
-    }
-
-
-    /* NAVEGAÇÃO */
-
-    .navegacao {
         display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
+
+    }
+
+    .indicadores {
+
+        grid-template-columns: repeat(3, 1fr);
+
+    }
+
+    .cartao-indicador {
+
         flex-direction: column;
-        gap: 0;
-        background: var(--azul-marinho);
-        padding: 10px 5%;
-        z-index: 1000;
-        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.18);
+
+        align-items: flex-start;
+
     }
 
-    .navegacao.menu-aberto {
-        display: flex;
+    .calendario-grade {
+
+        min-width: 650px;
+
     }
 
-    .navegacao a {
-        padding: 14px 10px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    .calendario-container {
+
+        overflow-x: auto;
+
     }
 
+}
 
-    /* BANNER */
 
-    .banner {
-        min-height: 400px;
-        padding: 55px 7%;
-        background-position: center;
+/* =====================================================
+   3. CELULARES
+   ATÉ 600px
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    .cabecalho {
+
+        min-height: 80px;
+
+        padding: 12px 15px;
+
+        gap: 10px;
+
     }
 
-    .banner-conteudo {
-        max-width: 100%;
+    .cabecalho-titulo h2 {
+
+        font-size: 15px;
+
     }
 
-    .banner-conteudo h2 {
-        font-size: 34px;
+    .cabecalho-titulo p {
+
+        font-size: 9px;
+
     }
 
+    .cabecalho-titulo .subtitulo {
 
-    /* APRESENTAÇÃO */
+        font-size: 8px;
 
-    .apresentacao,
-    .metodologia,
-    .modulos {
-        padding: 55px 6%;
     }
 
-    .secao-titulo h2 {
-        font-size: 27px;
+    .perfil-conselheiro {
+
+        padding-left: 10px;
+
+        border: none;
+
     }
 
+    .perfil-icone {
 
-    /* MÓDULOS */
+        width: 35px;
 
-    .grade-modulos {
+        height: 35px;
+
+        font-size: 14px;
+
+    }
+
+    .perfil-informacoes {
+
+        display: none;
+
+    }
+
+    .painel {
+
+        padding: 18px 12px;
+
+    }
+
+    .boas-vindas {
+
+        padding: 22px 18px;
+
+        min-height: 140px;
+
+    }
+
+    .boas-vindas h2 {
+
+        font-size: 18px;
+
+    }
+
+    .boas-vindas p {
+
+        font-size: 10px;
+
+        max-width: 260px;
+
+    }
+
+    .boas-vindas-icone {
+
+        width: 50px;
+
+        height: 50px;
+
+        font-size: 22px;
+
+        margin-right: 0;
+
+        flex-shrink: 0;
+
+    }
+
+    .indicadores {
+
         grid-template-columns: 1fr;
+
+        gap: 10px;
+
+        margin: 18px 0;
+
     }
 
-    .cartao-modulo {
-        max-width: 500px;
+    .cartao-indicador {
+
+        flex-direction: row;
+
+        align-items: center;
+
+        padding: 14px;
+
+    }
+
+    .cartao-indicador strong {
+
+        font-size: 20px;
+
+    }
+
+    .area-calendario {
+
+        padding: 15px 10px;
+
+    }
+
+    .calendario-cabecalho {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+
+    }
+
+    .calendario-cabecalho h2 {
+
+        font-size: 16px;
+
+    }
+
+    .calendario-cabecalho p {
+
+        font-size: 10px;
+
+    }
+
+    .botao-adicionar {
+
         width: 100%;
-        margin: 0 auto;
+
+        padding: 12px;
+
     }
 
+    .controles-calendario {
 
-    /* METODOLOGIA */
+        flex-direction: column;
 
-    .etapas-metodologia {
-        grid-template-columns: repeat(2, 1fr);
+        align-items: stretch;
+
+        padding: 10px;
+
     }
 
+    .navegacao-meses {
 
-    /* SEGURANÇA */
+        justify-content: space-between;
 
-    .seguranca {
-        padding: 55px 7%;
     }
 
-    .seguranca-conteudo h2 {
-        font-size: 27px;
+    .navegacao-meses h3 {
+
+        font-size: 14px;
+
+        min-width: auto;
+
     }
 
+    .acoes-calendario {
 
-    /* RODAPÉ */
+        justify-content: space-between;
+
+    }
+
+    .acoes-calendario button,
+    .acoes-calendario select {
+
+        flex: 1;
+
+    }
+
+    .calendario-grade {
+
+        min-width: 630px;
+
+    }
+
+    .dia-semana {
+
+        min-height: 38px;
+
+        font-size: 9px;
+
+    }
+
+    .dia-calendario {
+
+        min-height: 95px;
+
+        padding: 5px;
+
+    }
+
+    .numero-dia {
+
+        width: 24px;
+
+        height: 24px;
+
+        font-size: 10px;
+
+    }
+
+    .evento-calendario {
+
+        font-size: 8px;
+
+        padding: 4px;
+
+    }
+
+    .legenda-calendario {
+
+        gap: 12px;
+
+    }
+
+    .legenda-calendario div {
+
+        font-size: 9px;
+
+    }
 
     .rodape {
-        padding: 45px 6%;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 12px;
+
+    }
+
+    .modal-conteudo {
+
+        padding: 20px 15px;
+
     }
 
 }
 
 
-/* CELULARES PEQUENOS
-========================================= */
+/* =====================================================
+   4. CELULARES PEQUENOS
+   ATÉ 380px
+   ===================================================== */
 
-@media (max-width: 480px) {
+@media (max-width: 380px) {
 
-    .identidade-texto h1 {
-        font-size: 14px;
+    .cabecalho-titulo h2 {
+
+        font-size: 13px;
+
     }
 
-    .insignia img {
-        max-width: 55px;
+    .botao-menu {
+
+        width: 34px;
+
+        height: 34px;
+
     }
 
-    .banner {
-        min-height: 360px;
+    .boas-vindas h2 {
+
+        font-size: 16px;
+
     }
 
-    .banner-conteudo h2 {
-        font-size: 29px;
+    .boas-vindas-icone {
+
+        display: none;
+
     }
 
-    .banner-conteudo p {
-        font-size: 15px;
+    .navegacao-meses {
+
+        gap: 8px;
+
     }
 
-    .secao-titulo h2 {
-        font-size: 23px;
+    .navegacao-meses h3 {
+
+        font-size: 12px;
+
     }
 
-    .etapas-metodologia {
-        grid-template-columns: 1fr;
+    .linha-formulario {
+
+        flex-direction: column;
+
+        gap: 0;
+
+    }
+
+    .botoes-formulario {
+
+        flex-direction: column;
+
+    }
+
+    .botao-cancelar,
+    .botao-salvar {
+
+        width: 100%;
+
+        justify-content: center;
+
     }
 
 }
+
+
+/* =====================================================
+   5. SOBREPOSIÇÃO DO MENU EM DISPOSITIVOS MÓVEIS
+   ===================================================== */
+
+@media (max-width: 850px) {
+
+    .menu-lateral.aberto::after {
+
+        content: "";
+
+        position: fixed;
+
+        top: 0;
+
+        left: 265px;
+
+        width: calc(100vw - 265px);
+
+        height: 100vh;
+
+        background: rgba(0, 0, 0, 0.35);
+
+        z-index: -1;
+
+    }
+
+}
+
+
+/* =====================================================
+   FIM DA RESPONSIVIDADE
+   CENTRAL DA EMBAIXADA
+   ===================================================== */

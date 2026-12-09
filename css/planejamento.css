@@ -1,0 +1,695 @@
+/* =====================================================
+   CENTRAL DA EMBAIXADA
+   PLANEJAMENTO ESTRATÉGICO
+   ===================================================== */
+
+
+/* =========================
+   ESTRUTURA DA PÁGINA
+   ========================= */
+
+.estrutura-pagina {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.cabecalho-pagina {
+    background: var(--azul-escuro);
+    color: var(--branco);
+    padding: 25px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    box-shadow: var(--sombra);
+}
+
+.identidade-pagina {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.insignia-pagina {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.identidade-superior {
+    color: var(--dourado-claro);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.identidade-pagina h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.65rem;
+    margin: 5px 0;
+}
+
+.identidade-pagina p {
+    color: var(--creme);
+    font-size: 0.9rem;
+}
+
+.botao-voltar {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 1px solid var(--dourado);
+    border-radius: var(--raio);
+    color: var(--branco);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.botao-voltar:hover {
+    background: var(--dourado);
+    color: var(--azul-escuro);
+}
+
+
+/* =========================
+   CONTEÚDO PRINCIPAL
+   ========================= */
+
+.conteudo-planejamento {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 5%;
+    flex: 1;
+}
+
+.apresentacao-planejamento {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.etiqueta-secao {
+    display: inline-block;
+    color: var(--dourado);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin-bottom: 8px;
+}
+
+.apresentacao-planejamento h2 {
+    color: var(--azul-escuro);
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.apresentacao-planejamento p {
+    color: var(--texto-secundario);
+    line-height: 1.7;
+    max-width: 750px;
+}
+
+
+/* =========================
+   BOTÕES
+   ========================= */
+
+.botao-principal,
+.botao-secundario {
+    border: none;
+    border-radius: var(--raio);
+    padding: 13px 22px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-principal {
+    background: var(--azul-escuro);
+    color: var(--branco);
+    box-shadow: var(--sombra);
+}
+
+.botao-principal:hover {
+    background: var(--azul-medio);
+    transform: translateY(-2px);
+}
+
+.botao-secundario {
+    background: #e8e8e8;
+    color: var(--texto-principal);
+}
+
+.botao-secundario:hover {
+    background: #d7d7d7;
+}
+
+.botao-fechar {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #f0f0f0;
+    color: var(--azul-escuro);
+    font-size: 1.7rem;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.botao-fechar:hover {
+    background: var(--dourado-claro);
+}
+
+
+/* =========================
+   INDICADORES
+   ========================= */
+
+.indicadores-planejamento {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 45px;
+}
+
+.indicador-planejamento {
+    background: var(--branco);
+    border-radius: var(--raio);
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: var(--sombra);
+    border-left: 4px solid var(--dourado);
+    min-width: 0;
+}
+
+.indicador-icone {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--creme);
+    border-radius: 12px;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.indicador-planejamento span {
+    display: block;
+    color: var(--texto-secundario);
+    font-size: 0.76rem;
+    margin-bottom: 6px;
+}
+
+.indicador-planejamento strong {
+    color: var(--azul-escuro);
+    font-size: 1.35rem;
+}
+
+
+/* =========================
+   DIRETRIZES ESTRATÉGICAS
+   ========================= */
+
+.secao-diretrizes {
+    margin-bottom: 45px;
+}
+
+.titulo-secao {
+    margin-bottom: 22px;
+}
+
+.titulo-secao h2 {
+    color: var(--azul-escuro);
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+}
+
+.titulo-secao p {
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.grade-diretrizes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.cartao-diretriz {
+    background: var(--branco);
+    padding: 25px 22px;
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    border-top: 4px solid var(--dourado);
+    transition: 0.3s;
+}
+
+.cartao-diretriz:hover {
+    transform: translateY(-4px);
+}
+
+.icone-diretriz {
+    display: block;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.cartao-diretriz h3 {
+    color: var(--azul-escuro);
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.cartao-diretriz p {
+    color: var(--texto-secundario);
+    font-size: 0.83rem;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   FILTROS
+   ========================= */
+
+.secao-filtros-planejamento {
+    background: var(--branco);
+    padding: 28px;
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    margin-bottom: 25px;
+}
+
+.filtros-planejamento {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.campo-filtro {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo-filtro label {
+    color: var(--azul-escuro);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.campo-filtro select {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #d5d9dd;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--texto-principal);
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.88rem;
+    outline: none;
+    transition: 0.2s;
+}
+
+.campo-filtro select:focus {
+    border-color: var(--azul-medio);
+    box-shadow: 0 0 0 3px rgba(24, 61, 97, 0.12);
+}
+
+
+/* =========================
+   LISTAGEM
+   ========================= */
+
+.secao-listagem-planejamento {
+    background: var(--branco);
+    padding: 28px;
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.lista-planejamentos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+
+/* =========================
+   CARTÕES DE PLANEJAMENTO
+   ========================= */
+
+.cartao-planejamento {
+    background: var(--creme);
+    border: 1px solid #e4dfd4;
+    border-radius: var(--raio);
+    padding: 23px;
+    transition: 0.3s;
+}
+
+.cartao-planejamento:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra);
+}
+
+.cartao-planejamento h3 {
+    color: var(--azul-escuro);
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+}
+
+.cartao-planejamento p {
+    color: var(--texto-secundario);
+    font-size: 0.86rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.categoria-planejamento,
+.status-planejamento,
+.prioridade-planejamento {
+    display: inline-block;
+    padding: 6px 11px;
+    margin: 10px 5px 0 0;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.categoria-planejamento {
+    background: var(--azul-escuro);
+    color: var(--branco);
+}
+
+.status-planejamento {
+    background: #e5e5e5;
+    color: var(--texto-principal);
+}
+
+.prioridade-planejamento {
+    background: var(--dourado-claro);
+    color: var(--azul-escuro);
+}
+
+.acoes-planejamento {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.acoes-planejamento button {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 13px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.acoes-planejamento button:hover {
+    opacity: 0.8;
+}
+
+
+/* =========================
+   LISTA VAZIA
+   ========================= */
+
+.mensagem-vazia {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 55px 20px;
+    background: var(--creme);
+    border: 1px dashed var(--dourado);
+    border-radius: var(--raio);
+}
+
+.mensagem-vazia-icone {
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.mensagem-vazia h3 {
+    color: var(--azul-escuro);
+    margin-bottom: 10px;
+}
+
+.mensagem-vazia p {
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   MODAL
+   ========================= */
+
+.modal-fundo {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(10, 25, 40, 0.72);
+    overflow-y: auto;
+}
+
+.modal-fundo.aberto {
+    display: flex;
+}
+
+.modal-conteudo {
+    width: 100%;
+    max-width: 760px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--branco);
+    border-radius: var(--raio);
+    padding: 30px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+}
+
+.modal-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.modal-cabecalho h2 {
+    color: var(--azul-escuro);
+    font-family: 'Cinzel', serif;
+    font-size: 1.35rem;
+    margin-bottom: 7px;
+}
+
+.modal-cabecalho p {
+    color: var(--texto-secundario);
+    font-size: 0.85rem;
+}
+
+
+/* =========================
+   FORMULÁRIO
+   ========================= */
+
+.grupo-campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.campo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.campo-formulario label {
+    color: var(--azul-escuro);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.campo-formulario input,
+.campo-formulario select,
+.campo-formulario textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #d5d9dd;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--texto-principal);
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: 0.2s;
+}
+
+.campo-formulario textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.campo-formulario input:focus,
+.campo-formulario select:focus,
+.campo-formulario textarea:focus {
+    border-color: var(--azul-medio);
+    box-shadow: 0 0 0 3px rgba(24, 61, 97, 0.12);
+}
+
+
+/* =========================
+   AVISO E AÇÕES
+   ========================= */
+
+.aviso-planejamento {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 8px;
+    background: #f3f5f7;
+    color: var(--texto-secundario);
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+.acoes-formulario {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+
+/* =========================
+   RODAPÉ
+   ========================= */
+
+.rodape-pagina {
+    padding: 22px 5%;
+    text-align: center;
+    background: var(--azul-escuro);
+    color: var(--creme);
+    font-size: 0.85rem;
+}
+
+.rodape-pagina strong {
+    color: var(--dourado-claro);
+}
+
+
+/* =========================
+   RESPONSIVIDADE
+   ========================= */
+
+@media (max-width: 1100px) {
+
+    .indicadores-planejamento {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grade-diretrizes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .apresentacao-planejamento {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .filtros-planejamento {
+        grid-template-columns: 1fr;
+    }
+
+    .lista-planejamentos {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .cabecalho-pagina {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .identidade-pagina h1 {
+        font-size: 1.25rem;
+    }
+
+    .insignia-pagina {
+        width: 60px;
+        height: 60px;
+    }
+
+    .conteudo-planejamento {
+        padding: 25px 18px;
+    }
+
+    .indicadores-planejamento {
+        grid-template-columns: 1fr;
+    }
+
+    .grade-diretrizes {
+        grid-template-columns: 1fr;
+    }
+
+    .secao-filtros-planejamento,
+    .secao-listagem-planejamento {
+        padding: 20px 15px;
+    }
+
+    .grupo-campos {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-completo {
+        grid-column: auto;
+    }
+
+    .modal-conteudo {
+        padding: 22px 17px;
+    }
+
+    .acoes-formulario {
+        flex-direction: column-reverse;
+    }
+
+    .acoes-formulario button {
+        width: 100%;
+    }
+
+}

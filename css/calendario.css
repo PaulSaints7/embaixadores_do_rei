@@ -1,0 +1,659 @@
+
+/* =====================================================
+   CENTRAL DA EMBAIXADA
+   CALENDÁRIO DE ATIVIDADES
+   ===================================================== */
+
+
+/* =====================================================
+   1. CONTROLES DO CALENDÁRIO
+   ===================================================== */
+
+.controles-calendario {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+
+    padding: 15px;
+
+    background: var(--creme);
+
+    border-radius: 9px;
+
+}
+
+
+/* NAVEGAÇÃO DOS MESES */
+
+.navegacao-meses {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+}
+
+
+.navegacao-meses h3 {
+
+    font-family: var(--fonte-institucional);
+
+    font-size: 17px;
+
+    color: var(--azul-escuro);
+
+    min-width: 165px;
+
+    text-align: center;
+
+}
+
+
+.navegacao-meses button {
+
+    width: 34px;
+
+    height: 34px;
+
+    border-radius: 7px;
+
+    background: var(--branco);
+
+    color: var(--azul-escuro);
+
+    border: 1px solid #E1E5EB;
+
+    transition: all 0.2s ease;
+
+}
+
+
+.navegacao-meses button:hover {
+
+    background: var(--azul-escuro);
+
+    color: var(--dourado-claro);
+
+    border-color: var(--azul-escuro);
+
+}
+
+
+/* AÇÕES */
+
+.acoes-calendario {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+
+.acoes-calendario button,
+.acoes-calendario select {
+
+    height: 35px;
+
+    padding: 0 13px;
+
+    border-radius: 6px;
+
+    background: var(--branco);
+
+    border: 1px solid #DCE2E9;
+
+    color: var(--azul-escuro);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+
+.acoes-calendario button:hover {
+
+    background: var(--azul-escuro);
+
+    color: var(--branco);
+
+}
+
+
+.acoes-calendario select {
+
+    cursor: pointer;
+
+    outline: none;
+
+}
+
+
+/* =====================================================
+   2. ESTRUTURA DO CALENDÁRIO
+   ===================================================== */
+
+.calendario-container {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+
+.calendario-grade {
+
+    display: grid;
+
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    width: 100%;
+
+    border-top: 1px solid #E6EAF0;
+
+    border-left: 1px solid #E6EAF0;
+
+}
+
+
+/* =====================================================
+   3. CABEÇALHO DOS DIAS DA SEMANA
+   ===================================================== */
+
+.dia-semana {
+
+    min-height: 43px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: var(--azul-escuro);
+
+    color: var(--dourado-claro);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+
+    text-transform: uppercase;
+
+    border-right: 1px solid rgba(255,255,255,0.10);
+
+}
+
+
+/* =====================================================
+   4. QUADRADOS DOS DIAS
+   ===================================================== */
+
+.dia-calendario {
+
+    min-height: 125px;
+
+    padding: 9px;
+
+    background: var(--branco);
+
+    border-right: 1px solid #E6EAF0;
+
+    border-bottom: 1px solid #E6EAF0;
+
+    position: relative;
+
+    transition: background 0.2s ease;
+
+    cursor: pointer;
+
+}
+
+
+.dia-calendario:hover {
+
+    background: #F8FAFC;
+
+}
+
+
+.dia-calendario:hover .numero-dia {
+
+    color: var(--dourado);
+
+}
+
+
+/* =====================================================
+   5. NÚMERO DOS DIAS
+   ===================================================== */
+
+.numero-dia {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 28px;
+
+    height: 28px;
+
+    border-radius: 50%;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    color: var(--azul-escuro);
+
+    transition: all 0.2s ease;
+
+}
+
+
+.numero-dia:hover {
+
+    background: var(--creme);
+
+}
+
+
+/* =====================================================
+   6. DATA ATUAL
+   ===================================================== */
+
+.dia-calendario.hoje {
+
+    background: #FDFBF5;
+
+}
+
+
+.dia-calendario.hoje .numero-dia {
+
+    background: var(--dourado);
+
+    color: var(--azul-escuro);
+
+    font-weight: 800;
+
+    box-shadow: 0 2px 6px rgba(197,161,91,0.25);
+
+}
+
+
+/* =====================================================
+   7. DIAS DE OUTROS MESES
+   ===================================================== */
+
+.dia-calendario.outro-mes {
+
+    background: #F5F6F8;
+
+    cursor: default;
+
+}
+
+
+.dia-calendario.outro-mes .numero-dia {
+
+    color: #B9C2CC;
+
+}
+
+
+.dia-calendario.outro-mes:hover {
+
+    background: #F5F6F8;
+
+}
+
+
+/* =====================================================
+   8. FINAL DE SEMANA
+   ===================================================== */
+
+.dia-calendario.fim-de-semana {
+
+    background-color: #FCFCFD;
+
+}
+
+
+.dia-calendario.fim-de-semana.hoje {
+
+    background-color: #FDFBF5;
+
+}
+
+
+/* =====================================================
+   9. ATIVIDADES NO CALENDÁRIO
+   ===================================================== */
+
+.lista-eventos {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    margin-top: 7px;
+
+}
+
+
+.evento-calendario {
+
+    width: 100%;
+
+    padding: 5px 6px;
+
+    border-radius: 4px;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    text-align: left;
+
+    transition: opacity 0.2s ease;
+
+}
+
+
+.evento-calendario:hover {
+
+    opacity: 0.75;
+
+}
+
+
+/* REUNIÕES */
+
+.evento-calendario.reuniao {
+
+    background: #E7EEF7;
+
+    color: #183D61;
+
+    border-left: 3px solid #294F70;
+
+}
+
+
+/* ESTUDOS BÍBLICOS */
+
+.evento-calendario.estudo {
+
+    background: #F8F0DD;
+
+    color: #85641E;
+
+    border-left: 3px solid #C5A15B;
+
+}
+
+
+/* ATIVIDADES EXTERNAS */
+
+.evento-calendario.externa {
+
+    background: #E6F2EC;
+
+    color: #287451;
+
+    border-left: 3px solid #39866A;
+
+}
+
+
+/* EVENTOS ESPECIAIS */
+
+.evento-calendario.especial {
+
+    background: #F8E9E8;
+
+    color: #A23F3D;
+
+    border-left: 3px solid #B94A48;
+
+}
+
+
+/* =====================================================
+   10. HORÁRIO DOS EVENTOS
+   ===================================================== */
+
+.horario-evento {
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    margin-right: 4px;
+
+}
+
+
+/* =====================================================
+   11. MAIS EVENTOS
+   ===================================================== */
+
+.mais-eventos {
+
+    background: transparent;
+
+    color: var(--azul-medio);
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    padding: 4px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+}
+
+
+.mais-eventos:hover {
+
+    color: var(--dourado);
+
+    text-decoration: underline;
+
+}
+
+
+/* =====================================================
+   12. LEGENDA DO CALENDÁRIO
+   ===================================================== */
+
+.legenda-calendario {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 20px;
+
+    margin-top: 20px;
+
+    padding-top: 15px;
+
+    border-top: 1px solid #E8EBF0;
+
+}
+
+
+.legenda-calendario div {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    color: var(--texto-secundario);
+
+}
+
+
+.marcador {
+
+    display: inline-block;
+
+    width: 9px;
+
+    height: 9px;
+
+    border-radius: 3px;
+
+}
+
+
+.azul-marcador {
+
+    background: #294F70;
+
+}
+
+
+.dourado-marcador {
+
+    background: #C5A15B;
+
+}
+
+
+.verde-marcador {
+
+    background: #39866A;
+
+}
+
+
+.vermelho-marcador {
+
+    background: #B94A48;
+
+}
+
+
+/* =====================================================
+   13. DESTAQUE DO DIA SELECIONADO
+   ===================================================== */
+
+.dia-calendario.selecionado {
+
+    background: #F1F5FA;
+
+    box-shadow: inset 0 0 0 2px var(--dourado);
+
+}
+
+
+.dia-calendario.selecionado .numero-dia {
+
+    background: var(--azul-escuro);
+
+    color: var(--branco);
+
+}
+
+
+/* =====================================================
+   14. INDICAÇÃO DE DIA COM ATIVIDADE
+   ===================================================== */
+
+.dia-calendario.com-evento::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: 5px;
+
+    right: 7px;
+
+    width: 5px;
+
+    height: 5px;
+
+    background: var(--dourado);
+
+    border-radius: 50%;
+
+}
+
+
+/* =====================================================
+   15. ANIMAÇÕES
+   ===================================================== */
+
+.calendario-grade {
+
+    animation: mostrarCalendario 0.25s ease;
+
+}
+
+
+@keyframes mostrarCalendario {
+
+    from {
+
+        opacity: 0.5;
+
+        transform: translateY(5px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   FIM DO CSS DO CALENDÁRIO
+   ===================================================== */
