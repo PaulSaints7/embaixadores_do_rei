@@ -1,46 +1,281 @@
-/* =========================================
+/* =========================================================
+   CENTRAL DA EMBAIXADA
    APLICAÇÃO PRINCIPAL
-   Escola Virtual ER — Arte de Acampar
-========================================= */
+   Arquivo: js/app.js
+   ========================================================= */
 
-document.addEventListener("DOMContentLoaded", () => {
+const CentralER = (() => {
 
-    // Identificação da aplicação
-    const aplicacao = {
-        nome: "Escola Virtual ER",
-        projeto: "Arte de Acampar",
-        versao: "1.0.0"
-    };
+    "use strict";
 
 
-    // Verifica a estrutura principal
-    const estrutura = document.querySelector("main");
-    const cabecalho = document.querySelector(".cabecalho");
-    const rodape = document.querySelector(".rodape");
+    /* =====================================================
+       ELEMENTOS DO PAINEL
+       ===================================================== */
+
+    let elementoTotalEmbaixadores;
+    let elementoTotalAtividades;
+    let elementoAnoPlanejamento;
+    let elementoDataAtual;
 
 
-    // Verifica se os elementos essenciais existem
-    if (!estrutura || !cabecalho || !rodape) {
+    /* =====================================================
+       INICIALIZAÇÃO GERAL
+       ===================================================== */
 
-        console.error(
-            "Não foi possível carregar a estrutura principal da aplicação."
-        );
+    function inicializar() {
 
-        return;
+        elementoTotalEmbaixadores =
+            document.getElementById("totalEmbaixadores");
+
+        elementoTotalAtividades =
+            document.getElementById("totalAtividades");
+
+        elementoAnoPlanejamento =
+            document.getElementById("anoPlanejamento");
+
+        elementoDataAtual =
+            document.getElementById("dataAtual");
+
+
+        configurarMenu();
+
+        atualizarDataAtual();
+
+        atualizarIndicadores();
+
+        configurarEventos();
+
+        console.log("Central da Embaixada iniciada com sucesso!");
+
     }
 
 
-    // Registra informações da aplicação
-    console.info(
-        `${aplicacao.nome} — ${aplicacao.projeto}`
-    );
+    /* =====================================================
+       CONFIGURAÇÃO DO MENU LATERAL
+       ===================================================== */
 
-    console.info(
-        `Versão: ${aplicacao.versao}`
-    );
+    function configurarMenu() {
 
-    console.info(
-        "Aplicação carregada com sucesso."
-    );
+        const botaoMenu = document.getElementById("botaoMenu");
 
-});
+        const menu = document.querySelector(".menu-lateral");
+
+        if (!botaoMenu || !menu) return;
+
+        botaoMenu.addEventListener("click", function () {
+
+            menu.classList.toggle("aberto");
+
+        });
+
+
+        // Fecha o menu ao clicar fora dele.
+
+        document.addEventListener("click", function (evento) {
+
+            const menuAberto = menu.classList.contains("aberto");
+
+            const clicouNoMenu = menu.contains(evento.target);
+
+            const clicouNoBotao = botaoMenu.contains(evento.target);
+
+            if (
+                menuAberto &&
+                !clicouNoMenu &&
+                !clicouNoBotao
+            ) {
+
+                menu.classList.remove("aberto");
+
+            }
+
+        });
+
+
+        // Fecha o menu ao selecionar uma opção.
+
+        menu.querySelectorAll("a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                menu.classList.remove("aberto");
+
+            });
+
+        });
+
+    }
+
+
+    /* =====================================================
+       DATA ATUAL
+       ===================================================== */
+
+    function atualizarDataAtual() {
+
+        if (!elementoDataAtual) return;
+
+        const agora = new Date();
+
+        const opcoes = {
+
+            weekday: "long",
+
+            day: "2-digit",
+
+            month: "long",
+
+            year: "numeric"
+
+        };
+
+        const dataFormatada = agora.toLocaleDateString(
+            "pt-BR",
+            opcoes
+        );
+
+        elementoDataAtual.textContent =
+            dataFormatada.charAt(0).toUpperCase() +
+            dataFormatada.slice(1);
+
+        if (elementoAnoPlanejamento) {
+
+            elementoAnoPlanejamento.textContent =
+                agora.getFullYear();
+
+        }
+
+    }
+
+
+    /* =====================================================
+       ATUALIZAR INDICADORES
+       ===================================================== */
+
+    function atualizarIndicadores() {
+
+        atualizarTotalEmbaixadores();
+
+        atualizarTotalAtividades();
+
+    }
+
+
+    /* =====================================================
+       TOTAL DE EMBAIXADORES
+       ===================================================== */
+
+    function atualizarTotalEmbaixadores() {
+
+        if (!elementoTotalEmbaixadores) return;
+
+        const total = ArmazenamentoER.contarEmbaixadores();
+
+        elementoTotalEmbaixadores.textContent = total;
+
+    }
+
+
+    /* =====================================================
+       TOTAL DE ATIVIDADES
+       ===================================================== */
+
+    function atualizarTotalAtividades() {
+
+        if (!elementoTotalAtividades) return;
+
+        const total = ArmazenamentoER.contarAtividades();
+
+        elementoTotalAtividades.textContent = total;
+
+    }
+
+
+    /* =====================================================
+       EVENTOS DO SISTEMA
+       ===================================================== */
+
+    function configurarEventos() {
+
+        document.addEventListener(
+            "atividadesAtualizadas",
+            atualizarTotalAtividades
+        );
+
+        document.addEventListener(
+            "embaixadoresAtualizados",
+            atualizarTotalEmbaixadores
+        );
+
+    }
+
+
+    /* =====================================================
+       ATUALIZAÇÃO COMPLETA
+       ===================================================== */
+
+    function atualizarPainel() {
+
+        atualizarDataAtual();
+
+        atualizarIndicadores();
+
+        if (window.renderizarCalendarioER) {
+
+            window.renderizarCalendarioER();
+
+        }
+
+    }
+
+
+    /* =====================================================
+       API PÚBLICA
+       ===================================================== */
+
+    return {
+
+        inicializar,
+
+        atualizarDataAtual,
+
+        atualizarIndicadores,
+
+        atualizarPainel
+
+    };
+
+})();
+
+
+/* =========================================================
+   DISPONIBILIZAR FUNÇÕES GLOBALMENTE
+   ========================================================= */
+
+window.CentralER = CentralER;
+
+window.atualizarIndicadoresER = function () {
+
+    CentralER.atualizarIndicadores();
+
+};
+
+
+/* =========================================================
+   INICIALIZAÇÃO DA APLICAÇÃO
+   ========================================================= */
+
+if (document.readyState === "loading") {
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        CentralER.inicializar();
+
+    });
+
+} else {
+
+    CentralER.inicializar();
+
+}
