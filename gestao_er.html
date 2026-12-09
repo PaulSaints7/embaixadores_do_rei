@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Central da Embaixada - Sistema de gestão, planejamento e acompanhamento dos Embaixadores do Rei.">
+
+    <meta name="theme-color" content="#102B49">
+
+    <title>Central da Embaixada | Gestão ER</title>
+
+    <!-- FONTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Open+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- ÍCONES -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/calendario.css">
+    <link rel="stylesheet" href="css/responsivo.css">
+
+</head>
+
+<body>
+
+    <div class="aplicacao">
+
+        <!-- =================================
+             MENU LATERAL
+        ================================== -->
+
+        <aside class="menu-lateral" id="menuLateral">
+
+            <div class="identidade">
+
+                <div class="identidade-logo">
+
+                    <img src="imagens/insignia_er.jpg"
+                        alt="Insígnia dos Embaixadores do Rei">
+
+                </div>
+
+                <h1>EMBAIXADORES<br>DO REI</h1>
+
+                <span>CENTRAL DA EMBAIXADA</span>
+
+            </div>
+
+
+            <nav class="navegacao">
+
+                <p class="titulo-menu">GESTÃO</p>
+
+                <a href="gestao_er.html" class="item-menu ativo">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Calendário</span>
+                </a>
+
+                <a href="paginas/embaixadores.html" class="item-menu">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Embaixadores</span>
+                </a>
+
+                <a href="paginas/atividades.html" class="item-menu">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>Atividades</span>
+                </a>
+
+
+                <p class="titulo-menu">ORGANIZAÇÃO</p>
+
+                <a href="paginas/planejamento.html" class="item-menu">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Planejamento</span>
+                </a>
+
+                <a href="paginas/relatorios.html" class="item-menu">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Relatórios</span>
+                </a>
+
+
+                <p class="titulo-menu">SISTEMA</p>
+
+                <a href="paginas/configuracoes.html" class="item-menu">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Configurações</span>
+                </a>
+
+            </nav>
+
+
+            <div class="menu-rodape">
+
+                <div class="identidade-rodape">
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <div>
+                        <strong>UMA ORGANIZAÇÃO</strong>
+                        <span>UMA IDENTIDADE, UMA MISSÃO!</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =================================
+             ÁREA PRINCIPAL
+        ================================== -->
+
+        <main class="conteudo-principal">
+
+
+            <!-- CABEÇALHO -->
+
+            <header class="cabecalho">
+
+                <button class="botao-menu" id="botaoMenu"
+                    aria-label="Abrir menu">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+
+                <div class="cabecalho-titulo">
+
+                    <span class="subtitulo">PAINEL DE CONTROLE</span>
+
+                    <h2>Central da Embaixada</h2>
+
+                    <p>Gestão, organização e planejamento das atividades.</p>
+
+                </div>
+
+
+                <div class="cabecalho-direita">
+
+                    <div class="data-atual">
+
+                        <i class="fa-regular fa-calendar"></i>
+
+                        <span id="dataAtual">Carregando...</span>
+
+                    </div>
+
+                    <div class="perfil-conselheiro">
+
+                        <div class="perfil-icone">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+
+                        <div class="perfil-informacoes">
+                            <strong>Conselheiro</strong>
+                            <span>Gestão da Embaixada</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- CORPO DO PAINEL -->
+
+            <section class="painel">
+
+
+                <!-- BOAS-VINDAS -->
+
+                <div class="boas-vindas">
+
+                    <div>
+
+                        <span class="etiqueta">PLANEJAMENTO ANUAL</span>
+
+                        <h2>Organizando nossa missão!</h2>
+
+                        <p>
+                            Planeje, acompanhe e organize as atividades
+                            dos Embaixadores do Rei durante todo o ano.
+                        </p>
+
+                    </div>
+
+                    <div class="boas-vindas-icone">
+
+                        <i class="fa-solid fa-flag"></i>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INDICADORES -->
+
+                <section class="indicadores">
+
+
+                    <article class="cartao-indicador">
+
+                        <div class="indicador-icone azul">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <div>
+                            <span>Embaixadores cadastrados</span>
+                            <strong id="totalEmbaixadores">0</strong>
+                            <small>Meninos registrados</small>
+                        </div>
+
+                    </article>
+
+
+                    <article class="cartao-indicador">
+
+                        <div class="indicador-icone dourado">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+
+                        <div>
+                            <span>Atividades programadas</span>
+                            <strong id="totalAtividades">0</strong>
+                            <small>Compromissos cadastrados</small>
+                        </div>
+
+                    </article>
+
+
+                    <article class="cartao-indicador">
+
+                        <div class="indicador-icone verde">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+
+                        <div>
+                            <span>Planejamento</span>
+                            <strong id="anoPlanejamento">2026</strong>
+                            <small>Ano de organização</small>
+                        </div>
+
+                    </article>
+
+
+                </section>
+
+
+                <!-- CALENDÁRIO -->
+
+                <section class="area-calendario">
+
+
+                    <div class="calendario-cabecalho">
+
+                        <div>
+
+                            <span class="etiqueta">AGENDA DA EMBAIXADA</span>
+
+                            <h2>Calendário de Atividades</h2>
+
+                            <p>
+                                Acompanhe os compromissos e organize
+                                nossa programação.
+                            </p>
+
+                        </div>
+
+
+                        <button class="botao-adicionar" id="botaoNovaAtividade">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                            Nova atividade
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- CONTROLES -->
+
+                    <div class="controles-calendario">
+
+                        <div class="navegacao-meses">
+
+                            <button id="mesAnterior"
+                                aria-label="Mês anterior">
+
+                                <i class="fa-solid fa-chevron-left"></i>
+
+                            </button>
+
+                            <h3 id="mesAno">Dezembro 2026</h3>
+
+                            <button id="proximoMes"
+                                aria-label="Próximo mês">
+
+                                <i class="fa-solid fa-chevron-right"></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="acoes-calendario">
+
+                            <button id="botaoHoje">
+                                Hoje
+                            </button>
+
+                            <select id="seletorAno"
+                                aria-label="Selecionar ano">
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- GRADE DO CALENDÁRIO -->
+
+                    <div class="calendario-container">
+
+                        <div class="calendario-grade"
+                            id="calendarioGrade">
+
+                            <!-- DIAS E ATIVIDADES GERADOS PELO JAVASCRIPT -->
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LEGENDA -->
+
+                    <div class="legenda-calendario">
+
+                        <div>
+                            <span class="marcador azul-marcador"></span>
+                            Reuniões
+                        </div>
+
+                        <div>
+                            <span class="marcador dourado-marcador"></span>
+                            Estudos bíblicos
+                        </div>
+
+                        <div>
+                            <span class="marcador verde-marcador"></span>
+                            Atividades externas
+                        </div>
+
+                        <div>
+                            <span class="marcador vermelho-marcador"></span>
+                            Eventos especiais
+                        </div>
+
+                    </div>
+
+
+                </section>
+
+
+                <!-- RODAPÉ INSTITUCIONAL -->
+
+                <footer class="rodape">
+
+                    <div>
+
+                        <strong>EMBAIXADORES DO REI</strong>
+
+                        <span>
+                            Uma organização, uma identidade, uma missão!
+                        </span>
+
+                    </div>
+
+                    <span class="versiculo">
+                        2 Coríntios 5:20
+                    </span>
+
+                </footer>
+
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- =================================
+         MODAL DE ATIVIDADES
+    ================================== -->
+
+    <div class="modal-fundo" id="modalAtividade">
+
+        <div class="modal-conteudo">
+
+            <div class="modal-cabecalho">
+
+                <div>
+                    <span class="etiqueta">AGENDA DA EMBAIXADA</span>
+                    <h2>Nova atividade</h2>
+                </div>
+
+                <button id="fecharModal"
+                    aria-label="Fechar janela">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+
+            <form id="formAtividade">
+
+                <div class="campo-formulario">
+
+                    <label for="tituloAtividade">
+                        Nome da atividade
+                    </label>
+
+                    <input type="text"
+                        id="tituloAtividade"
+                        placeholder="Ex.: Reunião da Embaixada"
+                        required>
+
+                </div>
+
+
+                <div class="linha-formulario">
+
+                    <div class="campo-formulario">
+
+                        <label for="dataAtividade">
+                            Data
+                        </label>
+
+                        <input type="date"
+                            id="dataAtividade"
+                            required>
+
+                    </div>
+
+
+                    <div class="campo-formulario">
+
+                        <label for="horarioAtividade">
+                            Horário
+                        </label>
+
+                        <input type="time"
+                            id="horarioAtividade">
+
+                    </div>
+
+                </div>
+
+
+                <div class="campo-formulario">
+
+                    <label for="categoriaAtividade">
+                        Categoria
+                    </label>
+
+                    <select id="categoriaAtividade" required>
+
+                        <option value="">Selecione uma categoria</option>
+
+                        <option value="reuniao">Reuniões</option>
+
+                        <option value="estudo">Estudos bíblicos</option>
+
+                        <option value="externa">Atividades externas</option>
+
+                        <option value="especial">Eventos especiais</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="campo-formulario">
+
+                    <label for="descricaoAtividade">
+                        Descrição / Observações
+                    </label>
+
+                    <textarea id="descricaoAtividade"
+                        rows="4"
+                        placeholder="Detalhes da atividade..."></textarea>
+
+                </div>
+
+
+                <div class="botoes-formulario">
+
+                    <button type="button"
+                        class="botao-cancelar"
+                        id="cancelarAtividade">
+
+                        Cancelar
+
+                    </button>
+
+                    <button type="submit"
+                        class="botao-salvar">
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+
+                        Salvar atividade
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================== -->
+
+    <script src="js/armazenamento.js"></script>
+
+    <script src="js/atividades.js"></script>
+
+    <script src="js/calendario.js"></script>
+
+    <script src="js/app.js"></script>
+
+
+</body>
+
+</html>
