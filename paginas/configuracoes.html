@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Configurações administrativas da Central da Embaixada dos Embaixadores do Rei.">
+
+    <title>Configurações | Central da Embaixada</title>
+
+    <!-- FONTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/estilo.css">
+    <link rel="stylesheet" href="../css/responsivo.css">
+    <link rel="stylesheet" href="../css/configuracoes.css">
+
+</head>
+
+<body>
+
+    <div class="estrutura-pagina">
+
+        <!-- CABEÇALHO PADRONIZADO -->
+        <header class="cabecalho-pagina">
+
+            <div class="identidade-pagina">
+
+                <img
+                    src="../imagens/insignia_er.jpg"
+                    alt="Insígnia dos Embaixadores do Rei"
+                    class="insignia-pagina"
+                >
+
+                <div>
+
+                    <span class="identidade-superior">
+                        EMBAIXADORES DO REI
+                    </span>
+
+                    <h1>Configurações</h1>
+
+                    <p>
+                        Personalização e administração da Central da Embaixada.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <a href="../gestao_er.html" class="botao-voltar">
+                ← Voltar ao Painel
+            </a>
+
+        </header>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="conteudo-configuracoes">
+
+
+            <!-- APRESENTAÇÃO -->
+            <section class="apresentacao-configuracoes">
+
+                <span class="etiqueta-secao">
+                    ADMINISTRAÇÃO DO SISTEMA
+                </span>
+
+                <h2>Personalize sua Embaixada</h2>
+
+                <p>
+                    Configure as informações institucionais, organize
+                    suas preferências e administre os dados utilizados
+                    pela Central da Embaixada.
+                </p>
+
+            </section>
+
+
+            <!-- IDENTIFICAÇÃO DA EMBAIXADA -->
+            <section class="bloco-configuracao">
+
+                <div class="cabecalho-bloco-configuracao">
+
+                    <div class="icone-configuracao">🏛️</div>
+
+                    <div>
+
+                        <h2>Identificação da Embaixada</h2>
+
+                        <p>
+                            Informações institucionais e identificação
+                            da organização local.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form id="formIdentidadeEmbaixada">
+
+                    <div class="grade-campos-configuracao">
+
+                        <div class="campo-configuracao">
+
+                            <label for="nomeEmbaixada">
+                                Nome da Embaixada
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nomeEmbaixada"
+                                name="nomeEmbaixada"
+                                placeholder="Ex.: Embaixada Príncipe da Paz"
+                            >
+
+                        </div>
+
+
+                        <div class="campo-configuracao">
+
+                            <label for="igrejaEmbaixada">
+                                Igreja
+                            </label>
+
+                            <input
+                                type="text"
+                                id="igrejaEmbaixada"
+                                name="igrejaEmbaixada"
+                                placeholder="Nome da igreja"
+                            >
+
+                        </div>
+
+
+                        <div class="campo-configuracao">
+
+                            <label for="cidadeEmbaixada">
+                                Cidade
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cidadeEmbaixada"
+                                name="cidadeEmbaixada"
+                                placeholder="Cidade"
+                            >
+
+                        </div>
+
+
+                        <div class="campo-configuracao">
+
+                            <label for="estadoEmbaixada">
+                                Estado
+                            </label>
+
+                            <input
+                                type="text"
+                                id="estadoEmbaixada"
+                                name="estadoEmbaixada"
+                                placeholder="Ex.: PI"
+                            >
+
+                        </div>
+
+
+                        <div class="campo-configuracao">
+
+                            <label for="nomeConselheiro">
+                                Conselheiro responsável
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nomeConselheiro"
+                                name="nomeConselheiro"
+                                placeholder="Nome do conselheiro"
+                            >
+
+                        </div>
+
+
+                        <div class="campo-configuracao">
+
+                            <label for="contatoEmbaixada">
+                                Telefone de contato
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="contatoEmbaixada"
+                                name="contatoEmbaixada"
+                                placeholder="(00) 00000-0000"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="acoes-configuracao">
+
+                        <button
+                            type="submit"
+                            class="botao-salvar-configuracao"
+                        >
+                            Salvar identificação
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- CONFIGURAÇÕES GERAIS -->
+            <section class="bloco-configuracao">
+
+                <div class="cabecalho-bloco-configuracao">
+
+                    <div class="icone-configuracao">⚙️</div>
+
+                    <div>
+
+                        <h2>Configurações gerais</h2>
+
+                        <p>
+                            Defina o ano de referência e as preferências
+                            de funcionamento.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form id="formConfiguracoesGerais">
+
+                    <div class="grade-campos-configuracao">
+
+                        <div class="campo-configuracao">
+
+                            <label for="anoReferencia">
+                                Ano de referência
+                            </label>
+
+                            <input
+                                type="number"
+                                id="anoReferencia"
+                                name="anoReferencia"
+                                min="2020"
+                                max="2100"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="campo-configuracao">
+
+                            <label for="primeiroDiaSemana">
+                                Primeiro dia da semana
+                            </label>
+
+                            <select
+                                id="primeiroDiaSemana"
+                                name="primeiroDiaSemana"
+                            >
+
+                                <option value="0">Domingo</option>
+                                <option value="1">Segunda-feira</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="campo-configuracao">
+
+                            <label for="formatoData">
+                                Formato de data
+                            </label>
+
+                            <select id="formatoData" name="formatoData">
+
+                                <option value="dd/mm/aaaa">DD/MM/AAAA</option>
+                                <option value="aaaa-mm-dd">AAAA-MM-DD</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="acoes-configuracao">
+
+                        <button
+                            type="submit"
+                            class="botao-salvar-configuracao"
+                        >
+                            Salvar preferências
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- PREFERÊNCIAS DE NOTIFICAÇÃO -->
+            <section class="bloco-configuracao">
+
+                <div class="cabecalho-bloco-configuracao">
+
+                    <div class="icone-configuracao">🔔</div>
+
+                    <div>
+
+                        <h2>Preferências de notificações</h2>
+
+                        <p>
+                            Escolha quais avisos deseja visualizar
+                            durante a utilização do sistema.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form id="formNotificacoes">
+
+                    <div class="lista-preferencias">
+
+                        <label class="opcao-preferencia">
+
+                            <div>
+
+                                <strong>Lembretes de atividades</strong>
+
+                                <span>
+                                    Avisos sobre atividades cadastradas
+                                    no calendário.
+                                </span>
+
+                            </div>
+
+                            <input
+                                type="checkbox"
+                                id="notificarAtividades"
+                                name="notificarAtividades"
+                            >
+
+                        </label>
+
+
+                        <label class="opcao-preferencia">
+
+                            <div>
+
+                                <strong>Lembretes de planejamento</strong>
+
+                                <span>
+                                    Avisos sobre metas e compromissos
+                                    planejados.
+                                </span>
+
+                            </div>
+
+                            <input
+                                type="checkbox"
+                                id="notificarPlanejamento"
+                                name="notificarPlanejamento"
+                            >
+
+                        </label>
+
+
+                        <label class="opcao-preferencia">
+
+                            <div>
+
+                                <strong>Avisos administrativos</strong>
+
+                                <span>
+                                    Informações importantes sobre
+                                    a organização da Embaixada.
+                                </span>
+
+                            </div>
+
+                            <input
+                                type="checkbox"
+                                id="notificarAdministrativo"
+                                name="notificarAdministrativo"
+                            >
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="acoes-configuracao">
+
+                        <button
+                            type="submit"
+                            class="botao-salvar-configuracao"
+                        >
+                            Salvar notificações
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- BACKUP E RESTAURAÇÃO -->
+            <section class="bloco-configuracao">
+
+                <div class="cabecalho-bloco-configuracao">
+
+                    <div class="icone-configuracao">💾</div>
+
+                    <div>
+
+                        <h2>Backup e restauração</h2>
+
+                        <p>
+                            Proteja as informações cadastradas e mantenha
+                            uma cópia de segurança dos dados.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="grade-acoes-dados">
+
+                    <article class="cartao-acao-dados">
+
+                        <div class="icone-acao-dados">📥</div>
+
+                        <h3>Exportar backup</h3>
+
+                        <p>
+                            Gere um arquivo de segurança contendo
+                            os dados armazenados pela Central.
+                        </p>
+
+                        <button
+                            type="button"
+                            id="botaoExportarBackup"
+                            class="botao-acao-dados"
+                        >
+                            Exportar dados
+                        </button>
+
+                    </article>
+
+
+                    <article class="cartao-acao-dados">
+
+                        <div class="icone-acao-dados">📤</div>
+
+                        <h3>Restaurar backup</h3>
+
+                        <p>
+                            Importe um arquivo de backup anteriormente
+                            exportado pela Central.
+                        </p>
+
+                        <label
+                            for="arquivoBackup"
+                            class="botao-acao-dados botao-arquivo"
+                        >
+                            Selecionar arquivo
+                        </label>
+
+                        <input
+                            type="file"
+                            id="arquivoBackup"
+                            accept=".json,application/json"
+                            hidden
+                        >
+
+                        <span
+                            id="nomeArquivoBackup"
+                            class="nome-arquivo-backup"
+                        >
+                            Nenhum arquivo selecionado.
+                        </span>
+
+                        <button
+                            type="button"
+                            id="botaoRestaurarBackup"
+                            class="botao-acao-dados"
+                        >
+                            Restaurar dados
+                        </button>
+
+                    </article>
+
+                </div>
+
+                <div class="aviso-configuracao">
+
+                    <strong>⚠️ Atenção:</strong>
+
+                    Antes de restaurar um backup, verifique se o arquivo
+                    corresponde à versão desejada. A restauração pode
+                    substituir informações atualmente armazenadas.
+
+                </div>
+
+            </section>
+
+
+            <!-- MANUTENÇÃO -->
+            <section class="bloco-configuracao bloco-perigo">
+
+                <div class="cabecalho-bloco-configuracao">
+
+                    <div class="icone-configuracao">⚠️</div>
+
+                    <div>
+
+                        <h2>Manutenção e dados</h2>
+
+                        <p>
+                            Operações administrativas que exigem
+                            atenção especial.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="cartao-limpeza-dados">
+
+                    <div>
+
+                        <h3>Limpar dados armazenados</h3>
+
+                        <p>
+                            Esta operação pode apagar informações
+                            cadastradas na Central da Embaixada.
+                            Faça um backup antes de prosseguir.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        id="botaoLimparDados"
+                        class="botao-perigo"
+                    >
+                        Limpar dados
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- INFORMAÇÕES DO SISTEMA -->
+            <section class="informacoes-sistema">
+
+                <div class="icone-sistema">🛡️</div>
+
+                <div>
+
+                    <h2>Sobre a Central da Embaixada</h2>
+
+                    <p>
+                        Ferramenta de apoio à organização, administração
+                        e acompanhamento das atividades dos Embaixadores
+                        do Rei.
+                    </p>
+
+                    <span>
+                        CENTRAL DA EMBAIXADA • EMBAIXADORES DO REI
+                    </span>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+
+        <!-- RODAPÉ -->
+        <footer class="rodape-pagina">
+
+            <p>
+                CENTRAL DA EMBAIXADA
+                <span>•</span>
+                EMBAIXADORES DO REI
+            </p>
+
+            <small>
+                Uma organização, uma identidade, uma missão!
+            </small>
+
+        </footer>
+
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../js/armazenamento.js"></script>
+    <script src="../js/planejamento.js"></script>
+    <script src="../js/configuracoes.js"></script>
+
+</body>
+
+</html>

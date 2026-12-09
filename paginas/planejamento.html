@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Planejamento | Central da Embaixada</title>
+
+    <link rel="stylesheet" href="../css/estilo.css">
+    <link rel="stylesheet" href="../css/responsivo.css">
+    <link rel="stylesheet" href="../css/planejamento.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="estrutura-pagina">
+
+        <!-- CABEÇALHO -->
+
+        <header class="cabecalho-pagina">
+
+            <div class="identidade-pagina">
+
+                <img
+                    src="../imagens/insignia_er.jpg"
+                    alt="Insígnia dos Embaixadores do Rei"
+                    class="insignia-pagina"
+                >
+
+                <div>
+                    <span class="identidade-superior">
+                        CENTRAL DA EMBAIXADA
+                    </span>
+
+                    <h1>Planejamento Estratégico</h1>
+
+                    <p>Objetivos, metas e desenvolvimento da Embaixada</p>
+                </div>
+
+            </div>
+
+            <a href="../gestao_er.html" class="botao-voltar">
+                ← Voltar ao painel
+            </a>
+
+        </header>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+
+        <main class="conteudo-planejamento">
+
+            <!-- APRESENTAÇÃO -->
+
+            <section class="apresentacao-planejamento">
+
+                <div>
+                    <span class="etiqueta-secao">
+                        ORGANIZAÇÃO ESTRATÉGICA
+                    </span>
+
+                    <h2>Planejar para cumprir a missão</h2>
+
+                    <p>
+                        Organize o desenvolvimento da Embaixada, estabeleça
+                        objetivos, acompanhe metas e transforme propósitos
+                        em ações concretas ao longo do ano.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="botaoNovoPlanejamento"
+                    class="botao-principal"
+                >
+                    + Novo Planejamento
+                </button>
+
+            </section>
+
+
+            <!-- INDICADORES -->
+
+            <section class="indicadores-planejamento">
+
+                <article class="indicador-planejamento">
+
+                    <div class="indicador-icone">📋</div>
+
+                    <div>
+                        <span>Total de planejamentos</span>
+                        <strong id="totalPlanejamentos">0</strong>
+                    </div>
+
+                </article>
+
+                <article class="indicador-planejamento">
+
+                    <div class="indicador-icone">⏳</div>
+
+                    <div>
+                        <span>Em andamento</span>
+                        <strong id="planejamentosAndamento">0</strong>
+                    </div>
+
+                </article>
+
+                <article class="indicador-planejamento">
+
+                    <div class="indicador-icone">✅</div>
+
+                    <div>
+                        <span>Concluídos</span>
+                        <strong id="planejamentosConcluidos">0</strong>
+                    </div>
+
+                </article>
+
+                <article class="indicador-planejamento">
+
+                    <div class="indicador-icone">🎯</div>
+
+                    <div>
+                        <span>Pendentes</span>
+                        <strong id="planejamentosPendentes">0</strong>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- DIRETRIZES -->
+
+            <section class="secao-diretrizes">
+
+                <div class="titulo-secao">
+                    <h2>Áreas estratégicas</h2>
+
+                    <p>
+                        Dimensões fundamentais para o desenvolvimento
+                        da Embaixada.
+                    </p>
+                </div>
+
+
+                <div class="grade-diretrizes">
+
+                    <article class="cartao-diretriz">
+                        <span class="icone-diretriz">📖</span>
+                        <h3>Formação bíblica</h3>
+                        <p>
+                            Conhecimento das Escrituras, vida devocional
+                            e crescimento espiritual.
+                        </p>
+                    </article>
+
+                    <article class="cartao-diretriz">
+                        <span class="icone-diretriz">🌎</span>
+                        <h3>Formação missionária</h3>
+                        <p>
+                            Amor por Missões, evangelização e compromisso
+                            com a Grande Comissão.
+                        </p>
+                    </article>
+
+                    <article class="cartao-diretriz">
+                        <span class="icone-diretriz">🎖️</span>
+                        <h3>Progressão nos postos</h3>
+                        <p>
+                            Desenvolvimento de conhecimentos e habilidades
+                            em cada etapa da organização.
+                        </p>
+                    </article>
+
+                    <article class="cartao-diretriz">
+                        <span class="icone-diretriz">🏕️</span>
+                        <h3>Preparação prática</h3>
+                        <p>
+                            Acampamento, orientação, técnicas de campo
+                            e habilidades úteis para a vida.
+                        </p>
+                    </article>
+
+                    <article class="cartao-diretriz">
+                        <span class="icone-diretriz">🤝</span>
+                        <h3>Serviço cristão</h3>
+                        <p>
+                            Serviço ao próximo, participação na igreja
+                            e responsabilidade cristã.
+                        </p>
+                    </article>
+
+                    <article class="cartao-diretriz">
+                        <span class="icone-diretriz">🏛️</span>
+                        <h3>Organização</h3>
+                        <p>
+                            Gestão, liderança, disciplina e fortalecimento
+                            da vida da Embaixada.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- FILTROS -->
+
+            <section class="secao-filtros-planejamento">
+
+                <div class="titulo-secao">
+                    <h2>Acompanhamento dos planejamentos</h2>
+
+                    <p>
+                        Consulte os objetivos registrados e acompanhe
+                        seu desenvolvimento.
+                    </p>
+                </div>
+
+
+                <div class="filtros-planejamento">
+
+                    <div class="campo-filtro">
+
+                        <label for="filtroAno">
+                            Ano
+                        </label>
+
+                        <select id="filtroAno">
+                            <option value="">Todos os anos</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="campo-filtro">
+
+                        <label for="filtroStatus">
+                            Situação
+                        </label>
+
+                        <select id="filtroStatus">
+
+                            <option value="">
+                                Todas as situações
+                            </option>
+
+                            <option value="planejado">
+                                Planejado
+                            </option>
+
+                            <option value="andamento">
+                                Em andamento
+                            </option>
+
+                            <option value="concluido">
+                                Concluído
+                            </option>
+
+                            <option value="cancelado">
+                                Cancelado
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="campo-filtro">
+
+                        <label for="filtroCategoria">
+                            Área estratégica
+                        </label>
+
+                        <select id="filtroCategoria">
+
+                            <option value="">
+                                Todas as áreas
+                            </option>
+
+                            <option value="espiritual">
+                                Formação espiritual
+                            </option>
+
+                            <option value="biblico">
+                                Formação bíblica
+                            </option>
+
+                            <option value="missionario">
+                                Formação missionária
+                            </option>
+
+                            <option value="postos">
+                                Progressão nos postos
+                            </option>
+
+                            <option value="acampamento">
+                                Acampamento e preparação
+                            </option>
+
+                            <option value="servico">
+                                Serviço cristão
+                            </option>
+
+                            <option value="organizacao">
+                                Organização
+                            </option>
+
+                            <option value="especial">
+                                Especial
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- LISTAGEM -->
+
+            <section class="secao-listagem-planejamento">
+
+                <div
+                    id="listaPlanejamentos"
+                    class="lista-planejamentos"
+                >
+
+                    <!-- O JavaScript preencherá esta área futuramente -->
+
+                    <div class="mensagem-vazia">
+
+                        <span class="mensagem-vazia-icone">🎯</span>
+
+                        <h3>Nenhum planejamento cadastrado</h3>
+
+                        <p>
+                            Comece estabelecendo os objetivos e as metas
+                            da sua Embaixada.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- RODAPÉ -->
+
+        <footer class="rodape-pagina">
+
+            <p>
+                <strong>EMBAIXADORES DO REI</strong>
+                — Uma organização, uma identidade, uma missão!
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- =================================================
+         MODAL DE NOVO PLANEJAMENTO
+         ================================================= -->
+
+    <div
+        id="modalPlanejamento"
+        class="modal-fundo"
+        aria-hidden="true"
+    >
+
+        <div class="modal-conteudo modal-planejamento">
+
+            <div class="modal-cabecalho">
+
+                <div>
+
+                    <span class="etiqueta-secao">
+                        PLANEJAMENTO ESTRATÉGICO
+                    </span>
+
+                    <h2>Novo Planejamento</h2>
+
+                    <p>
+                        Registre um objetivo ou uma meta da Embaixada.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="fecharModalPlanejamento"
+                    class="botao-fechar"
+                    aria-label="Fechar formulário"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="formPlanejamento">
+
+                <div class="grupo-campos">
+
+
+                    <!-- TÍTULO -->
+
+                    <div class="campo-formulario campo-completo">
+
+                        <label for="tituloPlanejamento">
+                            Título do planejamento *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="tituloPlanejamento"
+                            name="titulo"
+                            placeholder="Ex.: Formação missionária dos Embaixadores"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- CATEGORIA -->
+
+                    <div class="campo-formulario campo-completo">
+
+                        <label for="categoriaPlanejamento">
+                            Área estratégica *
+                        </label>
+
+                        <select
+                            id="categoriaPlanejamento"
+                            name="categoria"
+                            required
+                        >
+
+                            <option value="">
+                                Selecione uma área
+                            </option>
+
+                            <option value="espiritual">
+                                Formação espiritual
+                            </option>
+
+                            <option value="biblico">
+                                Formação bíblica
+                            </option>
+
+                            <option value="missionario">
+                                Formação missionária
+                            </option>
+
+                            <option value="postos">
+                                Progressão nos postos
+                            </option>
+
+                            <option value="acampamento">
+                                Acampamento e preparação
+                            </option>
+
+                            <option value="servico">
+                                Serviço cristão
+                            </option>
+
+                            <option value="organizacao">
+                                Organização
+                            </option>
+
+                            <option value="especial">
+                                Especial
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- DATA INICIAL -->
+
+                    <div class="campo-formulario">
+
+                        <label for="dataInicioPlanejamento">
+                            Data inicial *
+                        </label>
+
+                        <input
+                            type="date"
+                            id="dataInicioPlanejamento"
+                            name="dataInicio"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- DATA FINAL -->
+
+                    <div class="campo-formulario">
+
+                        <label for="dataFimPlanejamento">
+                            Data final
+                        </label>
+
+                        <input
+                            type="date"
+                            id="dataFimPlanejamento"
+                            name="dataFim"
+                        >
+
+                    </div>
+
+
+                    <!-- PRIORIDADE -->
+
+                    <div class="campo-formulario">
+
+                        <label for="prioridadePlanejamento">
+                            Prioridade *
+                        </label>
+
+                        <select
+                            id="prioridadePlanejamento"
+                            name="prioridade"
+                            required
+                        >
+
+                            <option value="baixa">
+                                Baixa
+                            </option>
+
+                            <option value="media" selected>
+                                Média
+                            </option>
+
+                            <option value="alta">
+                                Alta
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- STATUS -->
+
+                    <div class="campo-formulario">
+
+                        <label for="statusPlanejamento">
+                            Situação *
+                        </label>
+
+                        <select
+                            id="statusPlanejamento"
+                            name="status"
+                            required
+                        >
+
+                            <option value="planejado">
+                                Planejado
+                            </option>
+
+                            <option value="andamento">
+                                Em andamento
+                            </option>
+
+                            <option value="concluido">
+                                Concluído
+                            </option>
+
+                            <option value="cancelado">
+                                Cancelado
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- DESCRIÇÃO -->
+
+                    <div class="campo-formulario campo-completo">
+
+                        <label for="descricaoPlanejamento">
+                            Descrição e objetivos *
+                        </label>
+
+                        <textarea
+                            id="descricaoPlanejamento"
+                            name="descricao"
+                            rows="5"
+                            placeholder="Descreva os objetivos, as metas e os resultados esperados..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- OBSERVAÇÕES -->
+
+                    <div class="campo-formulario campo-completo">
+
+                        <label for="observacoesPlanejamento">
+                            Observações
+                        </label>
+
+                        <textarea
+                            id="observacoesPlanejamento"
+                            name="observacoes"
+                            rows="3"
+                            placeholder="Informações adicionais..."
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AVISO -->
+
+                <div class="aviso-planejamento">
+
+                    <span>ℹ️</span>
+
+                    <p>
+                        Um bom planejamento transforma objetivos em ações
+                        organizadas, acompanháveis e realizáveis.
+                    </p>
+
+                </div>
+
+
+                <!-- AÇÕES -->
+
+                <div class="acoes-formulario">
+
+                    <button
+                        type="button"
+                        id="cancelarPlanejamento"
+                        class="botao-secundario"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="botao-principal"
+                    >
+                        Salvar Planejamento
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../js/planejamento.js"></script>
+
+</body>
+
+</html>

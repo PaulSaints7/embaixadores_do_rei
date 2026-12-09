@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Embaixadores | Central da Embaixada</title>
+
+    <link rel="stylesheet" href="../../css/estilo.css">
+    <link rel="stylesheet" href="../../css/responsivo.css">
+    <link rel="stylesheet" href="../../css/embaixadores.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="estrutura-pagina">
+
+        <!-- CABEÇALHO -->
+
+        <header class="cabecalho-pagina">
+
+            <div class="identidade-pagina">
+
+                <img
+                    src="../imagens/insignia_er.jpg"
+                    alt="Insígnia dos Embaixadores do Rei"
+                    class="insignia-pagina"
+                >
+
+                <div>
+                    <span class="identidade-superior">
+                        CENTRAL DA EMBAIXADA
+                    </span>
+
+                    <h1>Embaixadores</h1>
+
+                    <p>Cadastro e acompanhamento dos integrantes</p>
+                </div>
+
+            </div>
+
+            <a href="../gestao_er.html" class="botao-voltar">
+                ← Voltar ao painel
+            </a>
+
+        </header>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+
+        <main class="conteudo-embaixadores">
+
+            <section class="apresentacao-embaixadores">
+
+                <div>
+                    <span class="etiqueta-secao">
+                        GESTÃO DE MEMBROS
+                    </span>
+
+                    <h2>Nossos Embaixadores</h2>
+
+                    <p>
+                        Mantenha organizado o cadastro dos meninos que fazem
+                        parte da Embaixada, acompanhando seu desenvolvimento
+                        e sua caminhada pelos postos.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="botaoNovoEmbaixador"
+                    class="botao-principal"
+                >
+                    + Novo Embaixador
+                </button>
+
+            </section>
+
+
+            <!-- INDICADORES -->
+
+            <section class="indicadores-embaixadores">
+
+                <article class="indicador-embaixador">
+
+                    <div class="indicador-icone">
+                        👑
+                    </div>
+
+                    <div>
+                        <span>Total de Embaixadores</span>
+                        <strong id="totalCadastrados">0</strong>
+                    </div>
+
+                </article>
+
+                <article class="indicador-embaixador">
+
+                    <div class="indicador-icone">
+                        📖
+                    </div>
+
+                    <div>
+                        <span>Organização</span>
+                        <strong>4 Postos</strong>
+                    </div>
+
+                </article>
+
+                <article class="indicador-embaixador">
+
+                    <div class="indicador-icone">
+                        🎖️
+                    </div>
+
+                    <div>
+                        <span>Formação</span>
+                        <strong>Contínua</strong>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- LISTAGEM -->
+
+            <section class="secao-listagem">
+
+                <div class="titulo-listagem">
+
+                    <div>
+                        <h2>Integrantes cadastrados</h2>
+
+                        <p>
+                            Relação dos meninos que integram a Embaixada.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="listaEmbaixadores"
+                    class="lista-embaixadores"
+                >
+
+                    <!-- O JavaScript preencherá esta área -->
+
+                    <div class="mensagem-vazia">
+                        <span class="mensagem-vazia-icone">👑</span>
+
+                        <h3>Nenhum Embaixador cadastrado</h3>
+
+                        <p>
+                            Comece cadastrando os integrantes da sua Embaixada.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- RODAPÉ -->
+
+        <footer class="rodape-pagina">
+
+            <p>
+                <strong>EMBAIXADORES DO REI</strong>
+                — Uma organização, uma identidade, uma missão!
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- MODAL DE CADASTRO -->
+
+    <div
+        id="modalEmbaixador"
+        class="modal-fundo"
+        aria-hidden="true"
+    >
+
+        <div class="modal-conteudo modal-embaixador">
+
+            <div class="modal-cabecalho">
+
+                <div>
+                    <span class="etiqueta-secao">
+                        CADASTRO DE MEMBROS
+                    </span>
+
+                    <h2 id="tituloModalEmbaixador">
+                        Novo Embaixador
+                    </h2>
+
+                    <p>
+                        Preencha as informações do integrante.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="fecharModalEmbaixador"
+                    class="botao-fechar"
+                    aria-label="Fechar formulário"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="formEmbaixador">
+
+                <div class="grupo-campos">
+
+                    <div class="campo-formulario campo-completo">
+
+                        <label for="nomeEmbaixador">
+                            Nome completo *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nomeEmbaixador"
+                            name="nome"
+                            placeholder="Nome completo do Embaixador"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="campo-formulario">
+
+                        <label for="nascimentoEmbaixador">
+                            Data de nascimento *
+                        </label>
+
+                        <input
+                            type="date"
+                            id="nascimentoEmbaixador"
+                            name="nascimento"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="campo-formulario">
+
+                        <label for="postoEmbaixador">
+                            Posto atual *
+                        </label>
+
+                        <select
+                            id="postoEmbaixador"
+                            name="posto"
+                            required
+                        >
+
+                            <option value="">
+                                Selecione o posto
+                            </option>
+
+                            <option value="escudeiro">
+                                Escudeiro
+                            </option>
+
+                            <option value="arauto">
+                                Arauto
+                            </option>
+
+                            <option value="senior">
+                                Sênior
+                            </option>
+
+                            <option value="emerito">
+                                Emérito
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="campo-formulario campo-completo">
+
+                        <label for="enderecoEmbaixador">
+                            Endereço
+                        </label>
+
+                        <input
+                            type="text"
+                            id="enderecoEmbaixador"
+                            name="endereco"
+                            placeholder="Rua, número, bairro e complemento"
+                        >
+
+                    </div>
+
+
+                    <div class="campo-formulario">
+
+                        <label for="telefoneEmbaixador">
+                            Telefone de contato
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="telefoneEmbaixador"
+                            name="telefone"
+                            placeholder="(00) 00000-0000"
+                        >
+
+                    </div>
+
+
+                    <div class="campo-formulario">
+
+                        <label for="responsavelEmbaixador">
+                            Nome do responsável
+                        </label>
+
+                        <input
+                            type="text"
+                            id="responsavelEmbaixador"
+                            name="responsavel"
+                            placeholder="Pai, mãe ou responsável"
+                        >
+
+                    </div>
+
+
+                    <div class="campo-formulario campo-completo">
+
+                        <label for="ingressoEmbaixador">
+                            Data de ingresso na Embaixada
+                        </label>
+
+                        <input
+                            type="date"
+                            id="ingressoEmbaixador"
+                            name="dataIngresso"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="aviso-cadastro">
+
+                    <span>ℹ️</span>
+
+                    <p>
+                        Os dados devem ser mantidos atualizados e utilizados
+                        exclusivamente para a administração da Embaixada.
+                    </p>
+
+                </div>
+
+
+                <div class="acoes-formulario">
+
+                    <button
+                        type="button"
+                        id="cancelarEmbaixador"
+                        class="botao-secundario"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="botao-principal"
+                    >
+                        Salvar Embaixador
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ARQUIVOS JAVASCRIPT -->
+
+    <script src="../js/armazenamento.js"></script>
+    <script src="../js/embaixadores.js"></script>
+
+</body>
+
+</html>

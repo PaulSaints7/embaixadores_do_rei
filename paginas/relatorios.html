@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Relatórios administrativos da Central da Embaixada dos Embaixadores do Rei.">
+
+    <title>Relatórios | Central da Embaixada</title>
+
+    <!-- FONTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/estilo.css">
+    <link rel="stylesheet" href="../css/responsivo.css">
+    <link rel="stylesheet" href="../css/relatorios.css">
+
+</head>
+<body>
+<!-- CABEÇALHO PADRONIZADO -->
+<header class="cabecalho-pagina">
+
+    <div class="identidade-pagina">
+
+        <img
+            src="../imagens/insignia_er.jpg"
+            alt="Insígnia dos Embaixadores do Rei"
+            class="insignia-pagina"
+        >
+
+        <div>
+            <span class="identidade-superior">
+                EMBAIXADORES DO REI
+            </span>
+
+            <h1>Relatórios e Indicadores</h1>
+
+            <p>
+                Acompanhamento e avaliação das atividades
+                da Embaixada.
+            </p>
+        </div>
+
+    </div>
+
+    <a href="../gestao_er.html" class="botao-voltar">
+        ← Voltar ao Painel
+    </a>
+
+</header>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="conteudo-relatorios">
+
+
+            <!-- APRESENTAÇÃO -->
+            <section class="apresentacao-relatorios">
+
+                <div>
+                    <span class="etiqueta-secao">
+                        GESTÃO E ACOMPANHAMENTO
+                    </span>
+
+                    <h2>Visão geral da Embaixada</h2>
+
+                    <p>
+                        Utilize esta área para acompanhar as atividades,
+                        o crescimento do grupo, o desenvolvimento dos postos
+                        e a execução do planejamento anual.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- INDICADORES GERAIS -->
+            <section class="indicadores-relatorios">
+
+                <article class="indicador-relatorio">
+
+                    <div class="icone-indicador">👑</div>
+
+                    <div>
+                        <span>Embaixadores cadastrados</span>
+                        <strong id="relatorioTotalEmbaixadores">0</strong>
+                    </div>
+
+                </article>
+
+
+                <article class="indicador-relatorio">
+
+                    <div class="icone-indicador">📅</div>
+
+                    <div>
+                        <span>Atividades registradas</span>
+                        <strong id="relatorioTotalAtividades">0</strong>
+                    </div>
+
+                </article>
+
+
+                <article class="indicador-relatorio">
+
+                    <div class="icone-indicador">🎯</div>
+
+                    <div>
+                        <span>Planejamentos cadastrados</span>
+                        <strong id="relatorioTotalPlanejamentos">0</strong>
+                    </div>
+
+                </article>
+
+
+                <article class="indicador-relatorio">
+
+                    <div class="icone-indicador">🏆</div>
+
+                    <div>
+                        <span>Planejamentos concluídos</span>
+                        <strong id="relatorioPlanejamentosConcluidos">0</strong>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- FILTROS -->
+            <section class="filtros-relatorios">
+
+                <div class="titulo-filtros">
+
+                    <h2>Filtros dos relatórios</h2>
+
+                    <p>
+                        Selecione o período que deseja consultar.
+                    </p>
+
+                </div>
+
+
+                <div class="campos-filtros">
+
+                    <div class="campo-relatorio">
+
+                        <label for="filtroTipoRelatorio">
+                            Tipo de relatório
+                        </label>
+
+                        <select id="filtroTipoRelatorio">
+
+                            <option value="geral">Relatório geral</option>
+                            <option value="atividades">Atividades</option>
+                            <option value="embaixadores">Embaixadores</option>
+                            <option value="postos">Postos</option>
+                            <option value="planejamento">Planejamento</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="campo-relatorio">
+
+                        <label for="filtroAnoRelatorio">
+                            Ano
+                        </label>
+
+                        <select id="filtroAnoRelatorio">
+
+                            <option value="">Todos os anos</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="campo-relatorio">
+
+                        <label for="filtroMesRelatorio">
+                            Mês
+                        </label>
+
+                        <select id="filtroMesRelatorio">
+
+                            <option value="">Todos os meses</option>
+                            <option value="1">Janeiro</option>
+                            <option value="2">Fevereiro</option>
+                            <option value="3">Março</option>
+                            <option value="4">Abril</option>
+                            <option value="5">Maio</option>
+                            <option value="6">Junho</option>
+                            <option value="7">Julho</option>
+                            <option value="8">Agosto</option>
+                            <option value="9">Setembro</option>
+                            <option value="10">Outubro</option>
+                            <option value="11">Novembro</option>
+                            <option value="12">Dezembro</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        id="botaoGerarRelatorio"
+                        class="botao-gerar-relatorio"
+                    >
+                        Gerar relatório
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- MODELOS DE RELATÓRIOS -->
+            <section class="secao-modelos-relatorios">
+
+                <div class="cabecalho-secao-relatorios">
+
+                    <div>
+                        <span class="etiqueta-secao">
+                            DOCUMENTAÇÃO
+                        </span>
+
+                        <h2>Relatórios disponíveis</h2>
+
+                        <p>
+                            Escolha a categoria de informação que deseja
+                            acompanhar.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="grade-relatorios">
+
+
+                    <!-- RELATÓRIO GERAL -->
+                    <article class="cartao-relatorio">
+
+                        <div class="icone-cartao-relatorio">
+                            📊
+                        </div>
+
+                        <div class="conteudo-cartao-relatorio">
+
+                            <h3>Relatório Geral</h3>
+
+                            <p>
+                                Visão consolidada da Embaixada, reunindo
+                                informações administrativas e indicadores.
+                            </p>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="botao-acessar-relatorio"
+                            data-relatorio="geral"
+                        >
+                            Consultar relatório →
+                        </button>
+
+                    </article>
+
+
+                    <!-- ATIVIDADES -->
+                    <article class="cartao-relatorio">
+
+                        <div class="icone-cartao-relatorio">
+                            📅
+                        </div>
+
+                        <div class="conteudo-cartao-relatorio">
+
+                            <h3>Relatório de Atividades</h3>
+
+                            <p>
+                                Histórico de reuniões, estudos bíblicos,
+                                atividades externas e programações especiais.
+                            </p>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="botao-acessar-relatorio"
+                            data-relatorio="atividades"
+                        >
+                            Consultar relatório →
+                        </button>
+
+                    </article>
+
+
+                    <!-- EMBAIXADORES -->
+                    <article class="cartao-relatorio">
+
+                        <div class="icone-cartao-relatorio">
+                            👑
+                        </div>
+
+                        <div class="conteudo-cartao-relatorio">
+
+                            <h3>Relatório de Embaixadores</h3>
+
+                            <p>
+                                Relação dos meninos cadastrados e informações
+                                sobre sua participação na Embaixada.
+                            </p>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="botao-acessar-relatorio"
+                            data-relatorio="embaixadores"
+                        >
+                            Consultar relatório →
+                        </button>
+
+                    </article>
+
+
+                    <!-- POSTOS -->
+                    <article class="cartao-relatorio">
+
+                        <div class="icone-cartao-relatorio">
+                            🏅
+                        </div>
+
+                        <div class="conteudo-cartao-relatorio">
+
+                            <h3>Relatório por Postos</h3>
+
+                            <p>
+                                Distribuição dos Embaixadores entre os postos
+                                Escudeiro, Arauto, Sênior e Emérito.
+                            </p>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="botao-acessar-relatorio"
+                            data-relatorio="postos"
+                        >
+                            Consultar relatório →
+                        </button>
+
+                    </article>
+
+
+                    <!-- PLANEJAMENTO -->
+                    <article class="cartao-relatorio">
+
+                        <div class="icone-cartao-relatorio">
+                            🎯
+                        </div>
+
+                        <div class="conteudo-cartao-relatorio">
+
+                            <h3>Relatório de Planejamento</h3>
+
+                            <p>
+                                Acompanhamento das metas, prioridades,
+                                atividades planejadas e objetivos concluídos.
+                            </p>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="botao-acessar-relatorio"
+                            data-relatorio="planejamento"
+                        >
+                            Consultar relatório →
+                        </button>
+
+                    </article>
+
+
+                    <!-- RELATÓRIO ANUAL -->
+                    <article class="cartao-relatorio">
+
+                        <div class="icone-cartao-relatorio">
+                            📖
+                        </div>
+
+                        <div class="conteudo-cartao-relatorio">
+
+                            <h3>Relatório Anual</h3>
+
+                            <p>
+                                Síntese das ações desenvolvidas durante
+                                o ano e dos resultados alcançados.
+                            </p>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="botao-acessar-relatorio"
+                            data-relatorio="anual"
+                        >
+                            Consultar relatório →
+                        </button>
+
+                    </article>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- ÁREA DE RESULTADOS -->
+            <section class="area-resultado-relatorio" id="areaResultadoRelatorio">
+
+                <div class="cabecalho-resultado">
+
+                    <div>
+
+                        <span class="etiqueta-secao">
+                            RESULTADO DA CONSULTA
+                        </span>
+
+                        <h2 id="tituloResultadoRelatorio">
+                            Relatório selecionado
+                        </h2>
+
+                    </div>
+
+
+                    <div class="acoes-relatorio">
+
+                        <button
+                            type="button"
+                            id="botaoImprimirRelatorio"
+                            class="botao-imprimir-relatorio"
+                        >
+                            🖨 Imprimir
+                        </button>
+
+                        <button
+                            type="button"
+                            id="botaoExportarRelatorio"
+                            class="botao-exportar-relatorio"
+                        >
+                            ↓ Exportar dados
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div id="conteudoResultadoRelatorio" class="conteudo-resultado">
+
+                    <div class="mensagem-relatorio-vazio">
+
+                        <div class="icone-relatorio-vazio">
+                            📋
+                        </div>
+
+                        <h3>Nenhum relatório selecionado</h3>
+
+                        <p>
+                            Escolha uma das categorias acima e gere
+                            seu primeiro relatório.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ORIENTAÇÃO -->
+            <section class="orientacao-relatorios">
+
+                <div class="icone-orientacao">
+                    💡
+                </div>
+
+                <div>
+
+                    <h3>Organização e responsabilidade</h3>
+
+                    <p>
+                        Os relatórios são instrumentos de acompanhamento
+                        e avaliação. Utilize essas informações para
+                        identificar avanços, reconhecer necessidades
+                        e aperfeiçoar o trabalho missionário da Embaixada.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+
+        <!-- RODAPÉ -->
+        <footer class="rodape-pagina">
+
+            <p>
+                CENTRAL DA EMBAIXADA
+                <span>•</span>
+                EMBAIXADORES DO REI
+            </p>
+
+            <small>
+                Uma organização, uma identidade, uma missão!
+            </small>
+
+        </footer>
+
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../js/armazenamento.js"></script>
+    <script src="../js/planejamento.js"></script>
+    <script src="../js/relatorios.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Atividades | Central da Embaixada</title>
+
+    <link rel="stylesheet" href="../css/estilo.css">
+    <link rel="stylesheet" href="../css/responsivo.css">
+    <link rel="stylesheet" href="../css/atividades.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="estrutura-pagina">
+
+        <!-- CABEÇALHO -->
+
+        <header class="cabecalho-pagina">
+
+            <div class="identidade-pagina">
+
+                <img
+                    src="../imagens/insignia_er.jpg"
+                    alt="Insígnia dos Embaixadores do Rei"
+                    class="insignia-pagina"
+                >
+
+                <div>
+                    <span class="identidade-superior">
+                        CENTRAL DA EMBAIXADA
+                    </span>
+
+                    <h1>Gestão de Atividades</h1>
+
+                    <p>Organização e acompanhamento das atividades</p>
+                </div>
+
+            </div>
+
+            <a href="../gestao_er.html" class="botao-voltar">
+                ← Voltar ao painel
+            </a>
+
+        </header>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+
+        <main class="conteudo-atividades">
+
+            <!-- APRESENTAÇÃO -->
+
+            <section class="apresentacao-atividades">
+
+                <div>
+                    <span class="etiqueta-secao">
+                        PLANEJAMENTO DA EMBAIXADA
+                    </span>
+
+                    <h2>Nossas Atividades</h2>
+
+                    <p>
+                        Organize os compromissos da Embaixada, registre
+                        encontros, estudos, ações missionárias e experiências
+                        que contribuem para a formação dos Embaixadores do Rei.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="botaoNovaAtividade"
+                    class="botao-principal"
+                >
+                    + Nova Atividade
+                </button>
+
+            </section>
+
+
+            <!-- INDICADORES -->
+
+            <section class="indicadores-atividades">
+
+                <article class="indicador-atividade">
+
+                    <div class="indicador-icone">
+                        📅
+                    </div>
+
+                    <div>
+                        <span>Atividades cadastradas</span>
+                        <strong id="totalAtividadesPagina">0</strong>
+                    </div>
+
+                </article>
+
+                <article class="indicador-atividade">
+
+                    <div class="indicador-icone">
+                        📖
+                    </div>
+
+                    <div>
+                        <span>Estudos e reuniões</span>
+                        <strong>Formação</strong>
+                    </div>
+
+                </article>
+
+                <article class="indicador-atividade">
+
+                    <div class="indicador-icone">
+                        🌎
+                    </div>
+
+                    <div>
+                        <span>Missões e serviço</span>
+                        <strong>Propósito</strong>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- CATEGORIAS -->
+
+            <section class="secao-categorias">
+
+                <div class="titulo-secao">
+                    <h2>Categorias de atividades</h2>
+
+                    <p>
+                        Diferentes experiências para a formação dos Embaixadores.
+                    </p>
+                </div>
+
+                <div class="grade-categorias">
+
+                    <article class="cartao-categoria categoria-reuniao">
+                        <span class="icone-categoria">🤝</span>
+                        <h3>Reuniões</h3>
+                        <p>Encontros regulares e reuniões da Embaixada.</p>
+                    </article>
+
+                    <article class="cartao-categoria categoria-estudo">
+                        <span class="icone-categoria">📖</span>
+                        <h3>Estudos</h3>
+                        <p>Estudos bíblicos e formação dos Embaixadores.</p>
+                    </article>
+
+                    <article class="cartao-categoria categoria-externa">
+                        <span class="icone-categoria">🌳</span>
+                        <h3>Atividades externas</h3>
+                        <p>Caminhadas, acampamentos e experiências práticas.</p>
+                    </article>
+
+                    <article class="cartao-categoria categoria-especial">
+                        <span class="icone-categoria">🏅</span>
+                        <h3>Eventos especiais</h3>
+                        <p>Solenidades, celebrações e programações especiais.</p>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- LISTAGEM DE ATIVIDADES -->
+
+            <section class="secao-listagem-atividades">
+
+                <div class="cabecalho-listagem">
+
+                    <div>
+                        <h2>Atividades cadastradas</h2>
+
+                        <p>
+                            Consulte os compromissos registrados pela Embaixada.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="listaAtividades"
+                    class="lista-atividades"
+                >
+
+                    <!--
+                        A listagem dinâmica será integrada ao módulo
+                        de atividades na próxima etapa.
+                    -->
+
+                    <div class="mensagem-vazia">
+                        <span class="mensagem-vazia-icone">📅</span>
+
+                        <h3>Área de atividades</h3>
+
+                        <p>
+                            Utilize o botão "Nova Atividade" para começar
+                            a registrar os compromissos da Embaixada.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- RODAPÉ -->
+
+        <footer class="rodape-pagina">
+
+            <p>
+                <strong>EMBAIXADORES DO REI</strong>
+                — Uma organização, uma identidade, uma missão!
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- =================================================
+         MODAL DE CADASTRO DE ATIVIDADES
+         ================================================= -->
+
+    <div
+        id="modalAtividade"
+        class="modal-fundo"
+        aria-hidden="true"
+    >
+
+        <div class="modal-conteudo modal-atividade">
+
+            <div class="modal-cabecalho">
+
+                <div>
+                    <span class="etiqueta-secao">
+                        ORGANIZAÇÃO DA EMBAIXADA
+                    </span>
+
+                    <h2>Nova Atividade</h2>
+
+                    <p>
+                        Registre os detalhes do compromisso.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="fecharModal"
+                    class="botao-fechar"
+                    aria-label="Fechar formulário"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="formAtividade">
+
+                <div class="grupo-campos">
+
+                    <!-- TÍTULO -->
+
+                    <div class="campo-formulario campo-completo">
+
+                        <label for="tituloAtividade">
+                            Nome da atividade *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="tituloAtividade"
+                            name="titulo"
+                            placeholder="Ex.: Reunião semanal da Embaixada"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- DATA -->
+
+                    <div class="campo-formulario">
+
+                        <label for="dataAtividade">
+                            Data *
+                        </label>
+
+                        <input
+                            type="date"
+                            id="dataAtividade"
+                            name="data"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- HORÁRIO -->
+
+                    <div class="campo-formulario">
+
+                        <label for="horarioAtividade">
+                            Horário
+                        </label>
+
+                        <input
+                            type="time"
+                            id="horarioAtividade"
+                            name="horario"
+                        >
+
+                    </div>
+
+
+                    <!-- CATEGORIA -->
+
+                    <div class="campo-formulario campo-completo">
+
+                        <label for="categoriaAtividade">
+                            Categoria *
+                        </label>
+
+                        <select
+                            id="categoriaAtividade"
+                            name="categoria"
+                            required
+                        >
+
+                            <option value="">
+                                Selecione uma categoria
+                            </option>
+
+                            <option value="reuniao">
+                                Reunião
+                            </option>
+
+                            <option value="estudo">
+                                Estudo bíblico
+                            </option>
+
+                            <option value="externa">
+                                Atividade externa
+                            </option>
+
+                            <option value="especial">
+                                Evento especial
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- DESCRIÇÃO -->
+
+                    <div class="campo-formulario campo-completo">
+
+                        <label for="descricaoAtividade">
+                            Descrição e observações
+                        </label>
+
+                        <textarea
+                            id="descricaoAtividade"
+                            name="descricao"
+                            rows="5"
+                            placeholder="Descreva os objetivos, orientações e informações importantes da atividade..."
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AVISO -->
+
+                <div class="aviso-atividade">
+
+                    <span>ℹ️</span>
+
+                    <p>
+                        Registre as informações com clareza para facilitar
+                        a organização e o acompanhamento das atividades.
+                    </p>
+
+                </div>
+
+
+                <!-- AÇÕES -->
+
+                <div class="acoes-formulario">
+
+                    <button
+                        type="button"
+                        id="cancelarAtividade"
+                        class="botao-secundario"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="botao-principal"
+                    >
+                        Salvar Atividade
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../js/armazenamento.js"></script>
+    <script src="../js/atividades.js"></script>
+
+</body>
+
+</html>
