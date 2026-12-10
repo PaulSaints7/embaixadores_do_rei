@@ -1,76 +1,213 @@
-/* =========================================
-   NAVEGAÇÃO PRINCIPAL
-   Escola Virtual ER — Arte de Acampar
-========================================= */
+/* =========================================================
+   BIBLIOTECA DIGITAL DE INSTRUÇÕES E MANUAIS
+   EMBAIXADORES DO REI
+
+   Arquivo: navegacao.js
+   Funções:
+   - Navegação suave entre capítulos
+   - Botão de impressão
+   - Botão voltar ao topo
+   - Recursos de acessibilidade
+   ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const botaoMenu = document.querySelector(".menu-toggle");
-    const menuPrincipal = document.querySelector("#menu-principal");
-    const linksMenu = document.querySelectorAll("#menu-principal a");
-    const iconeMenu = document.querySelector(".icone-menu");
+    /* =====================================================
+       1. NAVEGAÇÃO SUAVE PELOS CAPÍTULOS
+       ===================================================== */
 
-    // Verifica se os elementos existem
-    if (!botaoMenu || !menuPrincipal) {
-        return;
+    const linksInternos = document.querySelectorAll(
+        'a[href^="#"]'
+    );
+
+    linksInternos.forEach(link => {
+
+        link.addEventListener("click", event => {
+
+            const destino = link.getAttribute("href");
+
+            if (!destino || destino === "#") {
+                return;
+            }
+
+            const elemento = document.querySelector(destino);
+
+            if (!elemento) {
+                return;
+            }
+
+            event.preventDefault();
+
+            elemento.scrollIntoView({
+                behavior: window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches ? "auto" : "smooth",
+                block: "start"
+            });
+
+            // Atualiza a identificação do capítulo na URL.
+            history.replaceState(null, "", destino);
+
+        });
+
+    });
+
+
+    /* =====================================================
+       2. BOTÃO DE IMPRESSÃO
+       ===================================================== */
+
+    const conteudoManual = document.querySelector(
+        ".conteudo-manual"
+    );
+
+    if (conteudoManual) {
+
+        let botaoImprimir = document.querySelector(
+            ".botao-imprimir"
+        );
+
+        if (!botaoImprimir) {
+
+            botaoImprimir = document.createElement("button");
+
+            botaoImprimir.type = "button";
+            botaoImprimir.className = "botao-imprimir";
+
+            botaoImprimir.innerHTML = `
+                <span aria-hidden="true">🖨</span>
+                Imprimir / Salvar em PDF
+            `;
+
+            botaoImprimir.setAttribute(
+                "aria-label",
+                "Imprimir ou salvar este manual em PDF"
+            );
+
+            const controles = document.createElement("div");
+
+            controles.className = "controles-manual";
+
+            controles.appendChild(botaoImprimir);
+
+            conteudoManual.insertBefore(
+                controles,
+                conteudoManual.firstChild
+            );
+
+        }
+
+        botaoImprimir.addEventListener("click", () => {
+            window.print();
+        });
+
     }
 
-    // Abre e fecha o menu
-    botaoMenu.addEventListener("click", () => {
 
-        const menuAberto =
-            botaoMenu.getAttribute("aria-expanded") === "true";
+    /* =====================================================
+       3. BOTÃO VOLTAR AO TOPO
+       ===================================================== */
 
-        if (menuAberto) {
-            fecharMenu();
+    let botaoTopo = document.querySelector(
+        ".botao-topo"
+    );
+
+    if (!botaoTopo) {
+
+        botaoTopo = document.createElement("button");
+
+        botaoTopo.type = "button";
+        botaoTopo.className = "botao-topo";
+
+        botaoTopo.innerHTML = `
+            <span aria-hidden="true">↑</span>
+        `;
+
+        botaoTopo.setAttribute(
+            "aria-label",
+            "Voltar ao início da página"
+        );
+
+        botaoTopo.setAttribute(
+            "title",
+            "Voltar ao topo"
+        );
+
+        document.body.appendChild(botaoTopo);
+
+    }
+
+    botaoTopo.addEventListener("click", () => {
+
+        const movimentoReduzido = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        window.scrollTo({
+            top: 0,
+            behavior: movimentoReduzido ? "auto" : "smooth"
+        });
+
+    });
+
+
+    /* =====================================================
+       4. EXIBIÇÃO DO BOTÃO VOLTAR AO TOPO
+       ===================================================== */
+
+    function atualizarBotaoTopo() {
+
+        if (window.scrollY > 400) {
+
+            botaoTopo.classList.add("visivel");
+
         } else {
-            abrirMenu();
-        }
 
-    });
+            botaoTopo.classList.remove("visivel");
 
-    // Abre o menu
-    function abrirMenu() {
-
-        menuPrincipal.classList.add("menu-aberto");
-
-        botaoMenu.setAttribute("aria-expanded", "true");
-        botaoMenu.setAttribute("aria-label", "Fechar menu");
-
-        if (iconeMenu) {
-            iconeMenu.textContent = "✕";
         }
 
     }
 
-    // Fecha o menu
-    function fecharMenu() {
+    window.addEventListener(
+        "scroll",
+        atualizarBotaoTopo,
+        { passive: true }
+    );
 
-        menuPrincipal.classList.remove("menu-aberto");
+    atualizarBotaoTopo();
 
-        botaoMenu.setAttribute("aria-expanded", "false");
-        botaoMenu.setAttribute("aria-label", "Abrir menu");
 
-        if (iconeMenu) {
-            iconeMenu.textContent = "☰";
-        }
+    /* =====================================================
+       5. IDENTIFICAÇÃO DO ANO ATUAL
+       ===================================================== */
 
+    const anoAtual = document.querySelector("#ano-atual");
+
+    if (anoAtual) {
+        anoAtual.textContent = new Date().getFullYear();
     }
 
-    // Fecha o menu após selecionar uma seção
-    linksMenu.forEach(link => {
 
-        link.addEventListener("click", fecharMenu);
+    /* =====================================================
+       6. ACESSIBILIDADE DOS ELEMENTOS
+       ===================================================== */
 
-    });
+    document.querySelectorAll("img").forEach(imagem => {
 
-    // Fecha o menu ao pressionar ESC
-    document.addEventListener("keydown", evento => {
-
-        if (evento.key === "Escape") {
-            fecharMenu();
+        if (!imagem.hasAttribute("loading")) {
+            imagem.setAttribute("loading", "lazy");
         }
 
     });
+
+
+    /* =====================================================
+       7. FINALIZAÇÃO
+       ===================================================== */
+
+    console.log(
+        "Biblioteca ER: navegação carregada com sucesso."
+    );
 
 });
