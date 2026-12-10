@@ -1,0 +1,711 @@
+/* =====================================================
+   BIBLIOTECA DIGITAL DE MANUAIS
+   EMBAIXADORES DO REI
+
+   ARQUIVO: impressao.css
+
+   Finalidade:
+   Adaptar os manuais para impressão em papel A4
+   e geração de documentos PDF.
+   ===================================================== */
+
+
+/* =====================================================
+   CONFIGURAÇÃO DA PÁGINA
+   ===================================================== */
+
+@page {
+    size: A4;
+    margin: 18mm 16mm;
+}
+
+
+/* =====================================================
+   CONFIGURAÇÕES GERAIS DE IMPRESSÃO
+   ===================================================== */
+
+@media print {
+
+    html,
+    body {
+
+        width: 100% !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        background: #ffffff !important;
+
+        color: #222222 !important;
+
+        font-family: "Open Sans", Arial, sans-serif !important;
+
+        font-size: 10.5pt !important;
+
+        line-height: 1.6 !important;
+
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+
+    }
+
+
+    /* =================================================
+       ELEMENTOS QUE NÃO DEVEM SER IMPRESSOS
+       ================================================= */
+
+    .voltar-biblioteca,
+    .navegacao-final,
+    .botao-navegacao,
+    .botao-imprimir,
+    .botao-topo,
+    .controles-manual,
+    .menu-navegacao,
+    .area-interativa,
+    .somente-tela {
+
+        display: none !important;
+
+    }
+
+
+    /* =================================================
+       CABEÇALHO
+       ================================================= */
+
+    .cabecalho-manual {
+
+        width: 100% !important;
+
+        margin: 0 0 18px 0 !important;
+
+        padding: 0 0 12px 0 !important;
+
+        background: #ffffff !important;
+
+        color: #102B49 !important;
+
+        box-shadow: none !important;
+
+        border-bottom: 2px solid #C5A15B !important;
+
+        text-align: center !important;
+
+        break-inside: avoid;
+        page-break-inside: avoid;
+
+    }
+
+
+    .identidade-manual {
+
+        display: flex !important;
+
+        align-items: center !important;
+
+        justify-content: center !important;
+
+        gap: 15px !important;
+
+        text-align: left !important;
+
+    }
+
+
+    .insignia-manual {
+
+        width: 75px !important;
+
+        height: auto !important;
+
+        max-height: 85px !important;
+
+        object-fit: contain !important;
+
+    }
+
+
+    .identificacao {
+
+        margin: 0 0 5px 0 !important;
+
+        color: #183D61 !important;
+
+        font-size: 9pt !important;
+
+        font-weight: 700 !important;
+
+        letter-spacing: 1.5px !important;
+
+    }
+
+
+    .cabecalho-manual h1 {
+
+        margin: 0 !important;
+
+        color: #102B49 !important;
+
+        font-family: "Cinzel", Georgia, serif !important;
+
+        font-size: 19pt !important;
+
+        line-height: 1.3 !important;
+
+    }
+
+
+    .subtitulo-manual {
+
+        margin: 5px 0 0 0 !important;
+
+        color: #555555 !important;
+
+        font-size: 9pt !important;
+
+    }
+
+
+    /* =================================================
+       CONTEÚDO PRINCIPAL
+       ================================================= */
+
+    .conteudo-manual {
+
+        width: 100% !important;
+
+        max-width: none !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        background: #ffffff !important;
+
+        box-shadow: none !important;
+
+        border: none !important;
+
+    }
+
+
+    .apresentacao-manual {
+
+        margin: 0 0 20px 0 !important;
+
+        padding: 0 0 15px 0 !important;
+
+        background: #ffffff !important;
+
+        color: #222222 !important;
+
+        border-bottom: 1px solid #cccccc !important;
+
+        break-inside: avoid;
+
+        page-break-inside: avoid;
+
+    }
+
+
+    .apresentacao-manual h2 {
+
+        color: #102B49 !important;
+
+        font-family: "Cinzel", Georgia, serif !important;
+
+        font-size: 16pt !important;
+
+    }
+
+
+    .numero-manual {
+
+        color: #183D61 !important;
+
+        font-size: 9pt !important;
+
+        font-weight: 700 !important;
+
+    }
+
+
+    /* =================================================
+       ÍNDICE
+       ================================================= */
+
+    .indice-manual {
+
+        margin: 15px 0 25px 0 !important;
+
+        padding: 12px !important;
+
+        background: #ffffff !important;
+
+        border: 1px solid #cccccc !important;
+
+        border-left: 4px solid #C5A15B !important;
+
+        break-inside: auto;
+
+        page-break-inside: auto;
+
+    }
+
+
+    .indice-manual h2 {
+
+        color: #102B49 !important;
+
+        font-family: "Cinzel", Georgia, serif !important;
+
+        font-size: 14pt !important;
+
+    }
+
+
+    .indice-manual a {
+
+        color: #222222 !important;
+
+        text-decoration: none !important;
+
+    }
+
+
+    .indice-manual li {
+
+        margin-bottom: 4px !important;
+
+    }
+
+
+    /* =================================================
+       CAPÍTULOS
+       ================================================= */
+
+    .capitulo {
+
+        margin: 0 0 22px 0 !important;
+
+        padding: 0 !important;
+
+        background: #ffffff !important;
+
+        box-shadow: none !important;
+
+        border: none !important;
+
+        color: #222222 !important;
+
+        break-inside: auto;
+
+        page-break-inside: auto;
+
+    }
+
+
+    .capitulo h2 {
+
+        margin: 20px 0 12px 0 !important;
+
+        padding: 0 0 7px 0 !important;
+
+        color: #102B49 !important;
+
+        font-family: "Cinzel", Georgia, serif !important;
+
+        font-size: 15pt !important;
+
+        border-bottom: 1px solid #C5A15B !important;
+
+        break-after: avoid;
+
+        page-break-after: avoid;
+
+    }
+
+
+    .capitulo h3 {
+
+        margin: 15px 0 8px 0 !important;
+
+        color: #183D61 !important;
+
+        font-size: 11.5pt !important;
+
+        break-after: avoid;
+
+        page-break-after: avoid;
+
+    }
+
+
+    .capitulo h4 {
+
+        color: #102B49 !important;
+
+        break-after: avoid;
+
+        page-break-after: avoid;
+
+    }
+
+
+    .capitulo p {
+
+        margin: 7px 0 !important;
+
+        text-align: justify !important;
+
+        orphans: 3;
+
+        widows: 3;
+
+    }
+
+
+    .capitulo ul,
+    .capitulo ol {
+
+        margin-top: 7px !important;
+
+        margin-bottom: 12px !important;
+
+        padding-left: 25px !important;
+
+    }
+
+
+    .capitulo li {
+
+        margin-bottom: 5px !important;
+
+    }
+
+
+    /* =================================================
+       DESTAQUES E OBSERVAÇÕES
+       ================================================= */
+
+    .destaque,
+    .dica,
+    .observacao,
+    .modelo-fala,
+    .modelo-documento,
+    .quadro-programacao,
+    .etapa-roteiro,
+    .lista-verificacao,
+    .conclusao-manual,
+    .referencias {
+
+        break-inside: avoid;
+
+        page-break-inside: avoid;
+
+    }
+
+
+    .destaque,
+    .dica,
+    .observacao {
+
+        margin: 12px 0 !important;
+
+        padding: 10px 12px !important;
+
+        background: #f5f3ee !important;
+
+        color: #222222 !important;
+
+        border-left: 3px solid #C5A15B !important;
+
+    }
+
+
+    .modelo-fala,
+    .modelo-documento {
+
+        margin: 12px 0 !important;
+
+        padding: 12px !important;
+
+        background: #ffffff !important;
+
+        color: #222222 !important;
+
+        border: 1px solid #cccccc !important;
+
+    }
+
+
+    .quadro-programacao {
+
+        margin: 12px 0 !important;
+
+        padding: 12px !important;
+
+        background: #ffffff !important;
+
+        color: #222222 !important;
+
+        border: 1px solid #cccccc !important;
+
+    }
+
+
+    /* =================================================
+       TABELAS
+       ================================================= */
+
+    .tabela-manual {
+
+        width: 100% !important;
+
+        margin: 12px 0 !important;
+
+        border-collapse: collapse !important;
+
+        font-size: 9pt !important;
+
+    }
+
+
+    .tabela-manual th,
+    .tabela-manual td {
+
+        padding: 7px !important;
+
+        border: 1px solid #999999 !important;
+
+        color: #222222 !important;
+
+        background: #ffffff !important;
+
+        text-align: left !important;
+
+        vertical-align: top !important;
+
+    }
+
+
+    .tabela-manual th {
+
+        color: #102B49 !important;
+
+        font-weight: 700 !important;
+
+    }
+
+
+    .tabela-manual thead {
+
+        display: table-header-group;
+
+    }
+
+
+    .tabela-manual tr {
+
+        break-inside: avoid;
+
+        page-break-inside: avoid;
+
+    }
+
+
+    /* =================================================
+       LISTAS DE VERIFICAÇÃO
+       ================================================= */
+
+    .lista-verificacao {
+
+        padding-left: 22px !important;
+
+        margin: 10px 0 !important;
+
+    }
+
+
+    .lista-verificacao li {
+
+        margin-bottom: 7px !important;
+
+    }
+
+
+    /* =================================================
+       CONCLUSÃO
+       ================================================= */
+
+    .conclusao-manual {
+
+        margin-top: 25px !important;
+
+        padding: 15px !important;
+
+        background: #f5f3ee !important;
+
+        border-top: 3px solid #C5A15B !important;
+
+        color: #222222 !important;
+
+    }
+
+
+    .conclusao-manual h2 {
+
+        color: #102B49 !important;
+
+        font-family: "Cinzel", Georgia, serif !important;
+
+    }
+
+
+    .versiculo-final {
+
+        margin-top: 15px !important;
+
+        padding: 10px !important;
+
+        text-align: center !important;
+
+        font-style: italic !important;
+
+        color: #183D61 !important;
+
+    }
+
+
+    /* =================================================
+       REFERÊNCIAS
+       ================================================= */
+
+    .referencias {
+
+        margin-top: 20px !important;
+
+        padding-top: 12px !important;
+
+        border-top: 1px solid #cccccc !important;
+
+    }
+
+
+    .referencias h2 {
+
+        color: #102B49 !important;
+
+        font-family: "Cinzel", Georgia, serif !important;
+
+        font-size: 14pt !important;
+
+    }
+
+
+    /* =================================================
+       LINKS
+       ================================================= */
+
+    a {
+
+        color: #222222 !important;
+
+        text-decoration: none !important;
+
+    }
+
+
+    a[href]::after {
+
+        content: none !important;
+
+    }
+
+
+    /* =================================================
+       RODAPÉ
+       ================================================= */
+
+    .rodape-manual {
+
+        margin-top: 25px !important;
+
+        padding: 12px 0 0 0 !important;
+
+        background: #ffffff !important;
+
+        color: #555555 !important;
+
+        border-top: 1px solid #cccccc !important;
+
+        text-align: center !important;
+
+        font-size: 8.5pt !important;
+
+        box-shadow: none !important;
+
+        break-inside: avoid;
+
+        page-break-inside: avoid;
+
+    }
+
+
+    .rodape-manual p {
+
+        margin: 3px 0 !important;
+
+    }
+
+
+    /* =================================================
+       CONTROLE DE QUEBRAS DE PÁGINA
+       ================================================= */
+
+    h1,
+    h2,
+    h3,
+    h4 {
+
+        break-after: avoid;
+
+        page-break-after: avoid;
+
+    }
+
+
+    p,
+    li {
+
+        orphans: 3;
+
+        widows: 3;
+
+    }
+
+
+    img {
+
+        max-width: 100% !important;
+
+        break-inside: avoid;
+
+        page-break-inside: avoid;
+
+    }
+
+
+    /* =================================================
+       CORES E SOMBRAS
+       ================================================= */
+
+    * {
+
+        box-shadow: none !important;
+
+        text-shadow: none !important;
+
+    }
+
+}

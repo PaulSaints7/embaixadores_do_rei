@@ -1,0 +1,799 @@
+
+/* =====================================================
+   BIBLIOTECA DIGITAL DE INSTRUÇÕES
+   EMBAIXADORES DO REI
+   ===================================================== */
+
+
+/* =========================
+   VARIÁVEIS INSTITUCIONAIS
+   ========================= */
+
+:root {
+
+    --azul-escuro: #102B49;
+    --azul-medio: #183D61;
+    --azul-claro: #294F70;
+
+    --dourado: #C5A15B;
+    --dourado-claro: #E0C98F;
+
+    --creme: #F5F3EE;
+    --branco: #FFFFFF;
+
+    --texto: #263443;
+    --texto-suave: #66717C;
+
+    --sombra: 0 8px 25px rgba(16, 43, 73, 0.09);
+
+    --fonte-titulo: 'Cinzel', serif;
+    --fonte-texto: 'Open Sans', sans-serif;
+
+}
+
+
+/* =========================
+   CONFIGURAÇÕES GERAIS
+   ========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    font-family: var(--fonte-texto);
+
+    background: var(--creme);
+
+    color: var(--texto);
+
+    line-height: 1.7;
+
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+
+/* =========================
+   CABEÇALHO
+   ========================= */
+
+.cabecalho {
+
+    background: var(--azul-escuro);
+
+    border-bottom: 4px solid var(--dourado);
+
+    padding: 22px 6%;
+
+}
+
+.cabecalho-conteudo {
+
+    max-width: 1250px;
+
+    margin: auto;
+
+}
+
+.identidade {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 22px;
+
+}
+
+.logo {
+
+    width: 85px;
+
+    height: 85px;
+
+    object-fit: contain;
+
+}
+
+.identidade-texto {
+
+    color: var(--branco);
+
+}
+
+.instituicao {
+
+    color: var(--dourado-claro);
+
+    font-size: 0.75rem;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+}
+
+.identidade-texto h1 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 1.65rem;
+
+    margin: 5px 0;
+
+    font-weight: 600;
+
+}
+
+.identidade-texto p {
+
+    color: #D5DCE4;
+
+    font-size: 0.9rem;
+
+}
+
+
+/* =========================
+   APRESENTAÇÃO
+   ========================= */
+
+.apresentacao {
+
+    background: linear-gradient(
+        120deg,
+        var(--azul-escuro),
+        var(--azul-medio)
+    );
+
+    color: var(--branco);
+
+    padding: 90px 8%;
+
+}
+
+.apresentacao-conteudo {
+
+    max-width: 1050px;
+
+    margin: auto;
+
+}
+
+.etiqueta {
+
+    display: inline-block;
+
+    color: var(--dourado-claro);
+
+    border: 1px solid var(--dourado);
+
+    padding: 7px 16px;
+
+    border-radius: 3px;
+
+    font-size: 0.75rem;
+
+    letter-spacing: 2px;
+
+    font-weight: 700;
+
+    margin-bottom: 25px;
+
+}
+
+.apresentacao h2 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: clamp(2rem, 4vw, 3.2rem);
+
+    line-height: 1.35;
+
+    max-width: 850px;
+
+    margin-bottom: 25px;
+
+}
+
+.apresentacao p {
+
+    max-width: 780px;
+
+    color: #E1E7ED;
+
+    margin-bottom: 16px;
+
+    font-size: 1.02rem;
+
+}
+
+.botao-principal {
+
+    display: inline-block;
+
+    background: var(--dourado);
+
+    color: var(--azul-escuro);
+
+    padding: 15px 27px;
+
+    margin-top: 25px;
+
+    border-radius: 4px;
+
+    font-weight: 700;
+
+    font-size: 0.82rem;
+
+    letter-spacing: 1px;
+
+    transition: 0.3s;
+
+}
+
+.botao-principal:hover {
+
+    background: var(--dourado-claro);
+
+    transform: translateY(-3px);
+
+}
+
+
+/* =========================
+   SEÇÕES GERAIS
+   ========================= */
+
+.objetivo,
+.secao-manuais,
+.recursos {
+
+    padding: 75px 7%;
+
+}
+
+.objetivo {
+
+    max-width: 1150px;
+
+    margin: auto;
+
+}
+
+.titulo-secao {
+
+    text-align: center;
+
+    margin-bottom: 45px;
+
+}
+
+.titulo-secao > span {
+
+    display: block;
+
+    color: var(--dourado);
+
+    font-size: 0.75rem;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 10px;
+
+}
+
+.titulo-secao h2 {
+
+    font-family: var(--fonte-titulo);
+
+    color: var(--azul-escuro);
+
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+
+}
+
+.titulo-secao p {
+
+    color: var(--texto-suave);
+
+    margin-top: 12px;
+
+}
+
+.objetivo > p {
+
+    max-width: 950px;
+
+    margin: 0 auto 18px;
+
+    text-align: center;
+
+    color: var(--texto-suave);
+
+}
+
+
+/* =========================
+   GRADE DE MANUAIS
+   ========================= */
+
+.secao-manuais {
+
+    background: #ECEAE4;
+
+}
+
+.grade-manuais {
+
+    max-width: 1250px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+
+}
+
+.card-manual {
+
+    position: relative;
+
+    background: var(--branco);
+
+    padding: 35px 28px;
+
+    border-radius: 7px;
+
+    border-top: 4px solid var(--dourado);
+
+    box-shadow: var(--sombra);
+
+    transition: 0.3s;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+.card-manual:hover {
+
+    transform: translateY(-7px);
+
+    box-shadow: 0 14px 32px rgba(16, 43, 73, 0.14);
+
+}
+
+.numero-manual {
+
+    position: absolute;
+
+    top: 15px;
+
+    right: 20px;
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 1.5rem;
+
+    font-weight: 700;
+
+    color: #E9E5DC;
+
+}
+
+.icone-manual {
+
+    font-size: 2.2rem;
+
+    margin-bottom: 20px;
+
+}
+
+.card-manual h3 {
+
+    font-family: var(--fonte-titulo);
+
+    color: var(--azul-escuro);
+
+    font-size: 1.08rem;
+
+    margin-bottom: 15px;
+
+    line-height: 1.5;
+
+}
+
+.card-manual p {
+
+    color: var(--texto-suave);
+
+    font-size: 0.9rem;
+
+    margin-bottom: 25px;
+
+    flex-grow: 1;
+
+}
+
+.card-manual a {
+
+    display: inline-block;
+
+    color: var(--azul-medio);
+
+    font-size: 0.77rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.7px;
+
+    border-bottom: 2px solid var(--dourado);
+
+    padding-bottom: 5px;
+
+    align-self: flex-start;
+
+    transition: 0.3s;
+
+}
+
+.card-manual a:hover {
+
+    color: var(--dourado);
+
+    padding-left: 5px;
+
+}
+
+
+/* =========================
+   RECURSOS
+   ========================= */
+
+.recursos {
+
+    background: var(--creme);
+
+}
+
+.grade-recursos {
+
+    max-width: 1100px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 30px;
+
+}
+
+.recurso {
+
+    text-align: center;
+
+    background: var(--branco);
+
+    padding: 35px 25px;
+
+    border-radius: 7px;
+
+    box-shadow: var(--sombra);
+
+}
+
+.recurso > span {
+
+    font-size: 2.4rem;
+
+}
+
+.recurso h3 {
+
+    font-family: var(--fonte-titulo);
+
+    color: var(--azul-escuro);
+
+    font-size: 1.05rem;
+
+    margin: 15px 0 10px;
+
+}
+
+.recurso p {
+
+    color: var(--texto-suave);
+
+    font-size: 0.9rem;
+
+}
+
+
+/* =========================
+   PRINCÍPIO INSTITUCIONAL
+   ========================= */
+
+.principio {
+
+    background: var(--azul-escuro);
+
+    color: var(--branco);
+
+    text-align: center;
+
+    padding: 65px 8%;
+
+    border-top: 4px solid var(--dourado);
+
+}
+
+.principio h2 {
+
+    font-family: var(--fonte-titulo);
+
+    color: var(--dourado-claro);
+
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+
+    margin-bottom: 20px;
+
+}
+
+.principio p {
+
+    max-width: 750px;
+
+    margin: auto;
+
+    color: #E0E6EC;
+
+    font-size: 1.05rem;
+
+}
+
+.principio span {
+
+    display: inline-block;
+
+    margin-top: 22px;
+
+    color: var(--dourado-claro);
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* =========================
+   RODAPÉ
+   ========================= */
+
+.rodape {
+
+    background: #0A2037;
+
+    color: var(--branco);
+
+    text-align: center;
+
+    padding: 35px 20px;
+
+}
+
+.rodape p {
+
+    font-family: var(--fonte-titulo);
+
+    color: var(--dourado-claro);
+
+    font-size: 1rem;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+.rodape span {
+
+    display: block;
+
+    margin-top: 8px;
+
+    font-size: 0.88rem;
+
+    color: #D5DCE4;
+
+}
+
+.rodape small {
+
+    display: block;
+
+    margin-top: 15px;
+
+    color: #AAB8C6;
+
+    font-size: 0.75rem;
+
+}
+
+
+/* =========================
+   RESPONSIVIDADE
+   TABLETS
+   ========================= */
+
+@media (max-width: 950px) {
+
+    .grade-manuais {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .grade-recursos {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+}
+
+
+/* =========================
+   RESPONSIVIDADE
+   CELULARES
+   ========================= */
+
+@media (max-width: 600px) {
+
+    .cabecalho {
+
+        padding: 18px 5%;
+
+    }
+
+    .identidade {
+
+        gap: 13px;
+
+    }
+
+    .logo {
+
+        width: 65px;
+
+        height: 65px;
+
+    }
+
+    .instituicao {
+
+        font-size: 0.62rem;
+
+        letter-spacing: 1.5px;
+
+    }
+
+    .identidade-texto h1 {
+
+        font-size: 1.05rem;
+
+    }
+
+    .identidade-texto p {
+
+        font-size: 0.75rem;
+
+    }
+
+    .apresentacao {
+
+        padding: 65px 7%;
+
+    }
+
+    .apresentacao h2 {
+
+        font-size: 1.85rem;
+
+    }
+
+    .apresentacao p {
+
+        font-size: 0.92rem;
+
+    }
+
+    .objetivo,
+    .secao-manuais,
+    .recursos {
+
+        padding: 55px 6%;
+
+    }
+
+    .grade-manuais {
+
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+
+    }
+
+    .grade-recursos {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .card-manual {
+
+        padding: 30px 23px;
+
+    }
+
+    .principio {
+
+        padding: 50px 7%;
+
+    }
+
+}
+
+
+/* =========================
+   ACESSIBILIDADE
+   ========================= */
+
+a:focus-visible {
+
+    outline: 3px solid var(--dourado);
+
+    outline-offset: 4px;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+
+        animation-duration: 0.01ms !important;
+
+    }
+
+}
