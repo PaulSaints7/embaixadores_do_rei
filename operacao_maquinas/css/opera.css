@@ -1,0 +1,1252 @@
+/* =====================================
+   CONFIGURAÇÕES GERAIS
+===================================== */
+
+:root {
+
+    --azul: #101E2D;
+    --azul-claro: #1C3044;
+
+    --amarelo: #E8AC25;
+    --amarelo-claro: #F4C75D;
+
+    --grafite: #20272F;
+    --cinza: #697581;
+
+    --branco: #FFFFFF;
+    --fundo: #F3F5F7;
+
+    --fonte-titulo: 'Barlow Condensed', sans-serif;
+    --fonte-texto: 'Inter', sans-serif;
+
+}
+
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    scroll-behavior: smooth;
+
+}
+
+
+body {
+
+    font-family: var(--fonte-texto);
+
+    color: var(--grafite);
+
+    background: var(--branco);
+
+}
+
+
+a {
+
+    text-decoration: none;
+
+    color: inherit;
+
+}
+
+
+.container {
+
+    width: min(1180px, 90%);
+
+    margin: auto;
+
+}
+
+
+.subtitulo {
+
+    display: inline-block;
+
+    color: var(--amarelo);
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+
+}
+
+
+/* =====================================
+   CABEÇALHO
+===================================== */
+
+.cabecalho {
+
+    width: 100%;
+
+    height: 88px;
+
+    background: var(--azul);
+
+    position: relative;
+
+    z-index: 10;
+
+}
+
+
+.navegacao {
+
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+.logo-icone {
+
+    width: 48px;
+
+    height: 48px;
+
+    background: var(--amarelo);
+
+    color: var(--azul);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    transform: skew(-5deg);
+
+}
+
+
+.logo-texto {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    color: var(--branco);
+
+}
+
+
+.logo-texto strong {
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+
+}
+
+
+.logo-texto span {
+
+    color: var(--amarelo);
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+}
+
+
+.menu {
+
+    display: flex;
+
+    gap: 32px;
+
+}
+
+
+.menu a {
+
+    color: #D5DCE3;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition: .3s;
+
+}
+
+
+.menu a:hover {
+
+    color: var(--amarelo);
+
+}
+
+
+.botao-menu {
+
+    padding: 14px 20px;
+
+    background: var(--amarelo);
+
+    color: var(--azul);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    transition: .3s;
+
+}
+
+
+.botao-menu:hover {
+
+    background: var(--amarelo-claro);
+
+}
+
+
+/* =====================================
+   HERO
+===================================== */
+
+.hero {
+
+    min-height: 620px;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    background:
+
+    linear-gradient(
+        90deg,
+        rgba(10, 24, 38, .97) 0%,
+        rgba(10, 24, 38, .91) 45%,
+        rgba(10, 24, 38, .30) 100%
+    ),
+
+    url('https://images.unsplash.com/photo-1580901368919-7738efb0f87e?auto=format&fit=crop&w=2000&q=85');
+
+    background-size: cover;
+
+    background-position: center;
+
+    color: var(--branco);
+
+}
+
+
+.hero-conteudo {
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+.hero-texto {
+
+    max-width: 720px;
+
+}
+
+
+.etiqueta {
+
+    display: inline-block;
+
+    padding: 9px 13px;
+
+    border-left: 3px solid var(--amarelo);
+
+    background: rgba(255,255,255,.08);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 24px;
+
+}
+
+
+.hero h1 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: clamp(48px, 6vw, 78px);
+
+    font-weight: 800;
+
+    line-height: .98;
+
+    letter-spacing: 1px;
+
+}
+
+
+.hero h1 span {
+
+    display: block;
+
+    color: var(--amarelo);
+
+}
+
+
+.hero-texto > p {
+
+    max-width: 580px;
+
+    margin-top: 25px;
+
+    color: #CFD7DF;
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+}
+
+
+.hero-botoes {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-top: 32px;
+
+}
+
+
+.botao-principal {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    padding: 17px 23px;
+
+    background: var(--amarelo);
+
+    color: var(--azul);
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    transition: .3s;
+
+}
+
+
+.botao-principal:hover {
+
+    background: var(--amarelo-claro);
+
+    transform: translateY(-3px);
+
+}
+
+
+.botao-principal span {
+
+    font-size: 20px;
+
+}
+
+
+.botao-secundario {
+
+    padding: 16px 20px;
+
+    border: 1px solid rgba(255,255,255,.4);
+
+    color: var(--branco);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    transition: .3s;
+
+}
+
+
+.botao-secundario:hover {
+
+    background: var(--branco);
+
+    color: var(--azul);
+
+}
+
+
+.hero-info {
+
+    display: flex;
+
+    gap: 45px;
+
+    margin-top: 55px;
+
+}
+
+
+.hero-info div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+}
+
+
+.hero-info strong {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 27px;
+
+    color: var(--amarelo);
+
+}
+
+
+.hero-info span {
+
+    color: #D4DCE4;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+}
+
+
+.hero-identificacao {
+
+    position: absolute;
+
+    right: 35px;
+
+    bottom: 30px;
+
+    color: rgba(255,255,255,.6);
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* =====================================
+   APRESENTAÇÃO
+===================================== */
+
+.apresentacao {
+
+    padding: 100px 0;
+
+}
+
+
+.apresentacao-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 80px;
+
+    align-items: center;
+
+}
+
+
+.apresentacao h2 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 45px;
+
+    line-height: 1.05;
+
+    color: var(--azul);
+
+}
+
+
+.apresentacao h2 span {
+
+    display: block;
+
+    color: #B68A2D;
+
+}
+
+
+.apresentacao-texto p {
+
+    color: var(--cinza);
+
+    font-size: 14px;
+
+    line-height: 1.9;
+
+    margin-bottom: 15px;
+
+}
+
+
+/* =====================================
+   CURSOS
+===================================== */
+
+.cursos {
+
+    padding: 100px 0;
+
+    background: var(--fundo);
+
+}
+
+
+.secao-cabecalho {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: end;
+
+    margin-bottom: 45px;
+
+}
+
+
+.secao-cabecalho h2 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 48px;
+
+    color: var(--azul);
+
+}
+
+
+.secao-cabecalho h2 span {
+
+    color: #B68A2D;
+
+}
+
+
+.secao-cabecalho p {
+
+    margin-top: 12px;
+
+    color: var(--cinza);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+}
+
+
+.link-cursos {
+
+    color: var(--azul);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    padding-bottom: 8px;
+
+    border-bottom: 2px solid var(--amarelo);
+
+}
+
+
+.cursos-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+
+}
+
+
+.curso-card {
+
+    background: var(--branco);
+
+    border: 1px solid #E5E9ED;
+
+    transition: .3s;
+
+}
+
+
+.curso-card:hover {
+
+    transform: translateY(-7px);
+
+    box-shadow: 0 15px 35px rgba(16,30,45,.10);
+
+}
+
+
+.curso-imagem {
+
+    height: 210px;
+
+    position: relative;
+
+    background-size: cover;
+
+    background-position: center;
+
+}
+
+
+.curso-imagem::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        0deg,
+        rgba(10,20,30,.65),
+        transparent 70%
+    );
+
+}
+
+
+.curso-imagem span {
+
+    position: absolute;
+
+    z-index: 2;
+
+    left: 18px;
+
+    bottom: 18px;
+
+    padding: 7px 11px;
+
+    background: var(--amarelo);
+
+    color: var(--azul);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* IMAGENS DOS EQUIPAMENTOS */
+
+.escavadeira {
+
+    background-image: url('https://images.unsplash.com/photo-1580901368919-7738efb0f87e?auto=format&fit=crop&w=800&q=80');
+
+}
+
+
+.carregadeira {
+
+    background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80');
+
+}
+
+
+.retro {
+
+    background-image: url('https://images.unsplash.com/photo-1580901368919-7738efb0f87e?auto=format&fit=crop&w=800&q=80');
+
+}
+
+
+.trator {
+
+    background-image: url('https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=800&q=80');
+
+}
+
+
+.motoniveladora {
+
+    background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80');
+
+}
+
+
+.rolo {
+
+    background-image: url('https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=800&q=80');
+
+}
+
+
+.curso-conteudo {
+
+    padding: 25px;
+
+}
+
+
+.categoria {
+
+    color: #B68A2D;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+}
+
+
+.curso-conteudo h3 {
+
+    font-family: var(--fonte-titulo);
+
+    color: var(--azul);
+
+    font-size: 26px;
+
+    margin-top: 9px;
+
+}
+
+
+.curso-conteudo p {
+
+    min-height: 65px;
+
+    color: var(--cinza);
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+    margin: 12px 0 20px;
+
+}
+
+
+.curso-link {
+
+    display: inline-block;
+
+    color: var(--azul);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    border-bottom: 2px solid var(--amarelo);
+
+    padding-bottom: 6px;
+
+}
+
+
+/* =====================================
+   METODOLOGIA
+===================================== */
+
+.metodologia {
+
+    padding: 100px 0;
+
+    background: var(--azul);
+
+    color: var(--branco);
+
+}
+
+
+.metodologia-titulo {
+
+    text-align: center;
+
+    margin-bottom: 65px;
+
+}
+
+
+.metodologia-titulo h2 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 48px;
+
+}
+
+
+.metodologia-titulo h2 span {
+
+    color: var(--amarelo);
+
+}
+
+
+.metodologia-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 25px;
+
+}
+
+
+.metodo-item {
+
+    padding: 25px;
+
+    border-top: 2px solid var(--amarelo);
+
+    background: rgba(255,255,255,.04);
+
+}
+
+
+.metodo-numero {
+
+    font-family: var(--fonte-titulo);
+
+    color: var(--amarelo);
+
+    font-size: 42px;
+
+    font-weight: 800;
+
+}
+
+
+.metodo-item h3 {
+
+    margin: 15px 0;
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 25px;
+
+}
+
+
+.metodo-item p {
+
+    color: #C3CDD7;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+
+.metodologia-aviso {
+
+    margin-top: 45px;
+
+    padding: 18px;
+
+    border-left: 3px solid var(--amarelo);
+
+    background: rgba(255,255,255,.06);
+
+    color: #D4DCE4;
+
+    font-size: 11px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =====================================
+   CHAMADA FINAL
+===================================== */
+
+.chamada {
+
+    padding: 85px 0;
+
+    background: #E9EDF0;
+
+}
+
+
+.chamada-conteudo {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+}
+
+
+.chamada h2 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 45px;
+
+    line-height: 1.05;
+
+    color: var(--azul);
+
+}
+
+
+.chamada h2 span {
+
+    display: block;
+
+    color: #B68A2D;
+
+}
+
+
+.chamada p {
+
+    margin-top: 15px;
+
+    color: var(--cinza);
+
+    font-size: 13px;
+
+}
+
+
+/* =====================================
+   RODAPÉ
+===================================== */
+
+.rodape {
+
+    padding: 50px 0 25px;
+
+    background: #0B1723;
+
+    color: var(--branco);
+
+}
+
+
+.rodape-conteudo {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    text-align: center;
+
+    gap: 20px;
+
+}
+
+
+.rodape p {
+
+    color: #AAB6C2;
+
+    font-size: 12px;
+
+}
+
+
+.rodape-final {
+
+    width: 100%;
+
+    border-top: 1px solid rgba(255,255,255,.12);
+
+    padding-top: 25px;
+
+    margin-top: 15px;
+
+    color: #82909D;
+
+    font-size: 10px;
+
+}
+
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 900px) {
+
+    .menu {
+
+        gap: 15px;
+
+    }
+
+    .botao-menu {
+
+        display: none;
+
+    }
+
+    .cursos-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .metodologia-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .cabecalho {
+
+        height: auto;
+
+        padding: 18px 0;
+
+    }
+
+    .navegacao {
+
+        flex-direction: column;
+
+        gap: 20px;
+
+    }
+
+    .menu {
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 15px;
+
+    }
+
+    .menu a {
+
+        font-size: 11px;
+
+    }
+
+    .hero {
+
+        min-height: 650px;
+
+    }
+
+    .hero h1 {
+
+        font-size: 49px;
+
+    }
+
+    .hero-texto > p {
+
+        font-size: 13px;
+
+    }
+
+    .hero-botoes {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+    }
+
+    .hero-info {
+
+        gap: 20px;
+
+        flex-wrap: wrap;
+
+    }
+
+    .hero-info span {
+
+        font-size: 8px;
+
+    }
+
+    .apresentacao {
+
+        padding: 65px 0;
+
+    }
+
+    .apresentacao-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+
+    }
+
+    .apresentacao h2 {
+
+        font-size: 38px;
+
+    }
+
+    .cursos {
+
+        padding: 65px 0;
+
+    }
+
+    .secao-cabecalho {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 20px;
+
+    }
+
+    .secao-cabecalho h2 {
+
+        font-size: 40px;
+
+    }
+
+    .cursos-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .metodologia {
+
+        padding: 65px 0;
+
+    }
+
+    .metodologia-titulo h2 {
+
+        font-size: 37px;
+
+    }
+
+    .metodologia-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .chamada {
+
+        padding: 65px 0;
+
+    }
+
+    .chamada-conteudo {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+    .chamada h2 {
+
+        font-size: 38px;
+
+    }
+
+}

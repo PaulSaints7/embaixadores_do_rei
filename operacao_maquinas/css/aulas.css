@@ -1,0 +1,1065 @@
+/* =====================================================
+   CENTRO DE FORMAÇÃO — MÁQUINAS PESADAS
+   Estilo das páginas de aprendizagem
+   Arquivo: css/aulas.css
+===================================================== */
+
+:root {
+    --azul-escuro: #101E2D;
+    --azul-secundario: #1C3044;
+    --azul-claro: #29465F;
+
+    --amarelo: #E8AC25;
+    --amarelo-claro: #F5C85F;
+
+    --grafite: #20272F;
+    --cinza: #687481;
+    --cinza-claro: #F3F5F7;
+
+    --branco: #FFFFFF;
+    --borda: #E1E5E9;
+
+    --verde: #287A52;
+    --vermelho: #B83B35;
+
+    --fonte-titulo: 'Barlow Condensed', sans-serif;
+    --fonte-texto: 'Inter', sans-serif;
+}
+
+
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fonte-texto);
+    background: #F4F6F8;
+    color: var(--grafite);
+    line-height: 1.8;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button,
+input {
+    font-family: var(--fonte-texto);
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: 0 auto;
+}
+
+
+/* =========================
+   CABEÇALHO PRINCIPAL
+========================= */
+
+.topo-aula {
+    background: var(--azul-escuro);
+    color: var(--branco);
+    border-bottom: 4px solid var(--amarelo);
+}
+
+.topo-aula-conteudo {
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.marca-aula {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.marca-aula-icone {
+    width: 48px;
+    height: 48px;
+    background: var(--amarelo);
+    color: var(--azul-escuro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--fonte-titulo);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.marca-aula-texto {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.4;
+}
+
+.marca-aula-texto strong {
+    font-size: 13px;
+    letter-spacing: 1.2px;
+}
+
+.marca-aula-texto small {
+    color: var(--amarelo);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.voltar-curso {
+    color: #D4DEE7;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.voltar-curso:hover {
+    color: var(--amarelo);
+}
+
+
+/* =========================
+   IDENTIFICAÇÃO DA AULA
+========================= */
+
+.identificacao-aula {
+    background: var(--azul-secundario);
+    color: var(--branco);
+    padding: 50px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.identificacao-superior {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--amarelo);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+}
+
+.identificacao-aula h1 {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(36px, 6vw, 54px);
+    line-height: 1.1;
+    max-width: 900px;
+    color: var(--branco);
+}
+
+.identificacao-aula p {
+    color: #C8D3DD;
+    font-size: 14px;
+    margin-top: 18px;
+    max-width: 780px;
+}
+
+.informacoes-aula {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.informacoes-aula span {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 8px 14px;
+    color: #E2E8ED;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+
+/* =========================
+   INDICADOR DE NÍVEL
+========================= */
+
+.indicador-nivel {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 24px;
+    padding: 10px 17px;
+    background: var(--amarelo);
+    color: var(--azul-escuro);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+/* =========================
+   NAVEGAÇÃO DE CONTEÚDO
+========================= */
+
+.breadcrumb-aula {
+    background: var(--branco);
+    border-bottom: 1px solid var(--borda);
+}
+
+.breadcrumb-aula .container {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    font-size: 11px;
+    color: var(--cinza);
+}
+
+.breadcrumb-aula a:hover {
+    color: #B47C08;
+}
+
+
+/* =========================
+   ESTRUTURA PRINCIPAL
+========================= */
+
+.conteudo-aula {
+    padding: 55px 0 80px;
+}
+
+.layout-aula {
+    display: grid;
+    grid-template-columns: 245px 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.area-conteudo {
+    min-width: 0;
+}
+
+
+/* =========================
+   MENU LATERAL
+========================= */
+
+.menu-aula {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    padding: 25px 20px;
+    position: sticky;
+    top: 20px;
+}
+
+.menu-aula h3 {
+    font-family: var(--fonte-titulo);
+    font-size: 22px;
+    color: var(--azul-escuro);
+    margin-bottom: 18px;
+}
+
+.menu-aula ul {
+    list-style: none;
+}
+
+.menu-aula li {
+    border-top: 1px solid #EDF0F2;
+}
+
+.menu-aula a {
+    display: block;
+    padding: 11px 5px;
+    font-size: 11px;
+    color: var(--cinza);
+    transition: 0.3s;
+}
+
+.menu-aula a:hover,
+.menu-aula a.ativo {
+    color: var(--azul-escuro);
+    font-weight: 700;
+    padding-left: 10px;
+    border-left: 3px solid var(--amarelo);
+}
+
+.menu-aula .menu-destaque {
+    margin-top: 20px;
+    background: var(--azul-escuro);
+    color: var(--amarelo);
+    text-align: center;
+    padding: 12px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   ÁREA DO CONTEÚDO
+========================= */
+
+.bloco-conteudo {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    padding: 35px;
+    margin-bottom: 22px;
+}
+
+.bloco-conteudo h2 {
+    font-family: var(--fonte-titulo);
+    font-size: 31px;
+    color: var(--azul-escuro);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.bloco-conteudo h3 {
+    font-family: var(--fonte-titulo);
+    font-size: 24px;
+    color: var(--azul-secundario);
+    margin: 25px 0 12px;
+}
+
+.bloco-conteudo h4 {
+    font-family: var(--fonte-titulo);
+    font-size: 19px;
+    color: var(--azul-secundario);
+    margin: 20px 0 10px;
+}
+
+.bloco-conteudo p {
+    color: #596570;
+    font-size: 13px;
+    margin-bottom: 15px;
+    line-height: 1.95;
+}
+
+.bloco-conteudo strong {
+    color: var(--azul-escuro);
+}
+
+.bloco-conteudo ul,
+.bloco-conteudo ol {
+    padding-left: 25px;
+    margin: 15px 0 20px;
+}
+
+.bloco-conteudo li {
+    color: #596570;
+    font-size: 13px;
+    margin-bottom: 9px;
+    padding-left: 5px;
+}
+
+
+/* =========================
+   OBJETIVOS DE APRENDIZAGEM
+========================= */
+
+.objetivos-aula {
+    background: #FFF9EB;
+    border-left: 5px solid var(--amarelo);
+    padding: 25px 30px;
+    margin-bottom: 22px;
+}
+
+.objetivos-aula h2 {
+    font-family: var(--fonte-titulo);
+    color: var(--azul-escuro);
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.objetivos-aula ul {
+    padding-left: 20px;
+}
+
+.objetivos-aula li {
+    font-size: 12px;
+    color: #655D4D;
+    margin-bottom: 7px;
+}
+
+
+/* =========================
+   DESTAQUES TÉCNICOS
+========================= */
+
+.caixa-destaque {
+    background: #EDF3F8;
+    border-left: 5px solid var(--azul-claro);
+    padding: 22px 25px;
+    margin: 25px 0;
+}
+
+.caixa-destaque h3 {
+    margin-top: 0;
+    font-size: 23px;
+}
+
+.caixa-destaque p {
+    margin-bottom: 0;
+}
+
+.caixa-atencao {
+    background: #FFF6E3;
+    border-left: 5px solid var(--amarelo);
+    padding: 22px 25px;
+    margin: 25px 0;
+}
+
+.caixa-atencao h3 {
+    margin-top: 0;
+    color: #8B620C;
+}
+
+.caixa-atencao p {
+    color: #655D4D;
+    margin-bottom: 0;
+}
+
+.caixa-seguranca {
+    background: #FCEDEC;
+    border-left: 5px solid var(--vermelho);
+    padding: 22px 25px;
+    margin: 25px 0;
+}
+
+.caixa-seguranca h3 {
+    color: var(--vermelho);
+    margin-top: 0;
+}
+
+.caixa-seguranca p {
+    margin-bottom: 0;
+}
+
+
+/* =========================
+   ILUSTRAÇÕES
+========================= */
+
+.ilustracao-aula {
+    background: #F3F5F7;
+    border: 1px solid var(--borda);
+    padding: 20px;
+    margin: 25px 0;
+}
+
+.ilustracao-aula img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.ilustracao-aula figcaption {
+    text-align: center;
+    color: var(--cinza);
+    font-size: 10px;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   DIAGRAMAS TÉCNICOS
+========================= */
+
+.diagrama-arquitetura {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.diagrama-item {
+    border: 1px solid var(--borda);
+    border-left: 5px solid var(--amarelo);
+    padding: 18px;
+    background: #F7F8FA;
+}
+
+.diagrama-item h4 {
+    margin-top: 0;
+    color: var(--azul-escuro);
+}
+
+.diagrama-item p {
+    margin-bottom: 0;
+}
+
+.fluxo-sistemas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0;
+    padding: 20px;
+    background: #F1F4F7;
+    border: 1px solid var(--borda);
+}
+
+.fluxo-bloco {
+    background: var(--azul-escuro);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    min-width: 135px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.fluxo-seta {
+    color: var(--amarelo);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   TABELAS TÉCNICAS
+========================= */
+
+.tabela-responsiva {
+    width: 100%;
+    overflow-x: auto;
+    margin: 25px 0;
+}
+
+.tabela-tecnica {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+    background: var(--branco);
+}
+
+.tabela-tecnica th {
+    background: var(--azul-escuro);
+    color: var(--branco);
+    text-align: left;
+    padding: 14px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.tabela-tecnica td {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--borda);
+    font-size: 12px;
+    color: #596570;
+    vertical-align: top;
+}
+
+.tabela-tecnica tr:nth-child(even) {
+    background: #F6F8FA;
+}
+
+
+/* =========================
+   VOCABULÁRIO TÉCNICO
+========================= */
+
+.vocabulario {
+    background: var(--azul-escuro);
+    color: var(--branco);
+    padding: 30px;
+    margin: 25px 0;
+}
+
+.vocabulario h2 {
+    color: var(--amarelo);
+    font-family: var(--fonte-titulo);
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.termo {
+    padding: 14px 0;
+    border-top: 1px solid rgba(255,255,255,0.13);
+}
+
+.termo strong {
+    color: var(--amarelo);
+    font-size: 13px;
+}
+
+.termo p {
+    color: #D0D9E1;
+    font-size: 11px;
+    margin: 5px 0 0;
+}
+
+
+/* =========================
+   RESUMO
+========================= */
+
+.resumo-aula {
+    background: #EAF3EE;
+    border-left: 5px solid var(--verde);
+    padding: 25px 30px;
+    margin: 25px 0;
+}
+
+.resumo-aula h2 {
+    font-family: var(--fonte-titulo);
+    font-size: 27px;
+    color: #205C3E;
+    margin-bottom: 12px;
+}
+
+.resumo-aula p,
+.resumo-aula li {
+    color: #426552;
+    font-size: 12px;
+}
+
+
+/* =========================
+   ETAPAS OPERACIONAIS
+========================= */
+
+.etapa-operacional {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px;
+    margin: 20px 0;
+    background: #F7F8FA;
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--amarelo);
+}
+
+.numero-etapa {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--azul-escuro);
+    color: var(--amarelo);
+    font-family: var(--fonte-titulo);
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.etapa-operacional h3 {
+    margin-top: 0;
+}
+
+.etapa-operacional p:last-child {
+    margin-bottom: 0;
+}
+
+.cenario {
+    background: #EDF3F8;
+    border: 1px solid var(--borda);
+    padding: 25px;
+    margin: 25px 0;
+}
+
+.cenario h3 {
+    margin-top: 0;
+    color: var(--azul-escuro);
+}
+
+.quadro-decisao {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.decisao-item {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-top: 4px solid var(--azul-claro);
+    padding: 18px;
+}
+
+.decisao-item h4 {
+    margin-top: 0;
+}
+
+.alerta-operacional {
+    background: #FFF6E3;
+    border-left: 5px solid var(--amarelo);
+    padding: 22px 25px;
+    margin: 25px 0;
+}
+
+.alerta-operacional h3 {
+    margin-top: 0;
+    color: #8B620C;
+}
+
+
+/* =========================
+   EXERCÍCIOS E AVALIAÇÕES
+========================= */
+
+.exercicios-aula {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    padding: 35px;
+    margin-bottom: 25px;
+}
+
+.exercicios-aula h2 {
+    font-family: var(--fonte-titulo);
+    font-size: 30px;
+    color: var(--azul-escuro);
+    margin-bottom: 20px;
+}
+
+.questao {
+    padding: 20px 0;
+    border-top: 1px solid var(--borda);
+    margin: 20px 0;
+}
+
+.questao h4 {
+    color: var(--azul-escuro);
+    font-family: var(--fonte-titulo);
+    font-size: 20px;
+    margin: 0 0 12px;
+}
+
+.questao p {
+    color: var(--azul-escuro);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.questao label,
+.alternativa {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 12px;
+    margin: 5px 0;
+    background: #F5F7F9;
+    border: 1px solid transparent;
+    font-size: 12px;
+    color: #596570;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.questao label:hover,
+.alternativa:hover {
+    border-color: var(--amarelo);
+    background: #FFF9EB;
+}
+
+.questao input,
+.alternativa input {
+    margin-top: 5px;
+    accent-color: var(--azul-escuro);
+    flex-shrink: 0;
+}
+
+.resultado-questao {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.botao-responder,
+.botao-avaliar {
+    display: inline-block;
+    background: var(--azul-escuro);
+    color: var(--branco);
+    border: none;
+    padding: 14px 25px;
+    font-family: var(--fonte-texto);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-responder:hover,
+.botao-avaliar:hover {
+    background: var(--amarelo);
+    color: var(--azul-escuro);
+}
+
+.resultado-exercicio,
+#resultado-final {
+    display: none;
+    padding: 20px;
+    margin-top: 20px;
+    background: #EAF3EE;
+    color: #205C3E;
+    font-size: 13px;
+    font-weight: 600;
+    border-left: 5px solid var(--verde);
+}
+
+#resultado-final h3 {
+    color: #205C3E;
+    margin-top: 0;
+}
+
+
+/* =========================
+   NAVEGAÇÃO ENTRE AULAS
+========================= */
+
+.navegacao-aula {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.navegacao-aula a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--azul-escuro);
+    color: var(--branco);
+    padding: 13px 20px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.navegacao-aula a:hover {
+    background: var(--amarelo);
+    color: var(--azul-escuro);
+}
+
+.navegacao-aula .botao-voltar {
+    background: #E6EAEF;
+    color: var(--azul-escuro);
+}
+
+
+/* =========================
+   RODAPÉ
+========================= */
+
+.rodape-aula {
+    background: #0B1722;
+    color: var(--branco);
+    padding: 35px 0;
+    margin-top: 50px;
+}
+
+.rodape-aula-conteudo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.rodape-aula p {
+    color: #AEBAC5;
+    font-size: 11px;
+}
+
+.rodape-aula strong {
+    color: var(--amarelo);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================
+   IMPRESSÃO
+========================= */
+
+@media print {
+
+    body {
+        background: #FFFFFF;
+        color: #000000;
+    }
+
+    .topo-aula,
+    .menu-aula,
+    .breadcrumb-aula,
+    .navegacao-aula,
+    .rodape-aula,
+    .botao-responder,
+    .botao-avaliar {
+        display: none !important;
+    }
+
+    .conteudo-aula {
+        padding: 0;
+    }
+
+    .layout-aula {
+        display: block;
+    }
+
+    .bloco-conteudo,
+    .exercicios-aula {
+        border: none;
+        padding: 15px 0;
+    }
+
+    .identificacao-aula {
+        background: #FFFFFF;
+        color: #000000;
+        padding: 15px 0;
+        border-bottom: 2px solid #000000;
+    }
+
+    .identificacao-aula h1,
+    .identificacao-aula p {
+        color: #000000;
+    }
+
+    .identificacao-superior {
+        color: #000000;
+    }
+
+    .indicador-nivel {
+        border: 1px solid #000000;
+        background: #FFFFFF;
+        color: #000000;
+    }
+
+    .questao {
+        break-inside: avoid;
+    }
+}
+
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 850px) {
+
+    .layout-aula {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-aula {
+        position: static;
+    }
+
+    .menu-aula ul {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0 15px;
+    }
+
+    .sobre-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .topo-aula-conteudo {
+        padding: 12px 0;
+    }
+
+    .voltar-curso {
+        font-size: 10px;
+    }
+
+    .identificacao-aula {
+        padding: 35px 0;
+    }
+
+    .identificacao-aula h1 {
+        font-size: 36px;
+    }
+
+    .conteudo-aula {
+        padding: 30px 0 50px;
+    }
+
+    .bloco-conteudo,
+    .exercicios-aula {
+        padding: 22px;
+    }
+
+    .bloco-conteudo h2 {
+        font-size: 27px;
+    }
+
+    .menu-aula ul {
+        grid-template-columns: 1fr;
+    }
+
+    .navegacao-aula {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .navegacao-aula a {
+        justify-content: center;
+    }
+
+    .rodape-aula-conteudo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .fluxo-sistemas {
+        flex-direction: column;
+    }
+
+    .fluxo-seta {
+        transform: rotate(90deg);
+    }
+
+    .tabela-tecnica th,
+    .tabela-tecnica td {
+        padding: 8px;
+    }
+
+    .etapa-operacional {
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .diagrama-arquitetura {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   IDENTIFICAÇÃO DA AULA — FUNDO EM LARGURA TOTAL
+========================================= */
+
+.identificacao-aula {
+    width: 100vw;
+    max-width: none;
+    box-sizing: border-box;
+
+    position: relative;
+    left: 50%;
+    margin-left: -50vw;
+
+    padding-left: max(24px, calc((100vw - 1100px) / 2));
+    padding-right: max(24px, calc((100vw - 1100px) / 2));
+}
