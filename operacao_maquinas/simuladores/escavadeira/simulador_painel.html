@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Painel Virtual de Operação | Escavadeira Hidráulica</title>
+
+    <link rel="stylesheet" href="css/simulador_painel.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script src="js/simulador_painel.js" defer></script>
+</head>
+
+<body>
+
+    <!-- =====================================================
+         PAINEL PRINCIPAL
+    ====================================================== -->
+
+    <div class="painel-operacao">
+
+        <!-- CABEÇALHO -->
+
+        <header class="cabecalho-painel">
+
+            <div class="marca-painel">
+
+                <div class="marca-icone">
+                    CF
+                </div>
+
+                <div class="marca-texto">
+                    <span>CENTRO DE FORMAÇÃO</span>
+                    <strong>MÁQUINAS PESADAS</strong>
+                </div>
+
+            </div>
+
+            <div class="titulo-painel">
+
+                <span>AMBIENTE DE APRENDIZAGEM</span>
+
+                <h1>PAINEL VIRTUAL DE OPERAÇÃO</h1>
+
+                <p>Escavadeira Hidráulica</p>
+
+            </div>
+
+            <div class="status-geral">
+
+                <div class="indicador-conexao">
+                    <span class="ponto-status"></span>
+                    <span>SISTEMA ATIVO</span>
+                </div>
+
+                <div class="identificacao-simulador">
+                    SIMULADOR 01
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             ÁREA PRINCIPAL DO PAINEL
+        ================================================== -->
+
+        <main class="conteudo-painel">
+
+
+            <!-- COLUNA ESQUERDA -->
+
+            <aside class="coluna-esquerda">
+
+                <!-- STATUS DA MÁQUINA -->
+
+                <section class="painel-card">
+
+                    <div class="titulo-card">
+                        <span class="icone-card">◈</span>
+                        <h2>STATUS DA MÁQUINA</h2>
+                    </div>
+
+                    <div class="status-maquina">
+
+                        <div class="status-linha">
+                            <span>Estado</span>
+                            <strong id="estadoMaquina">PRONTA</strong>
+                        </div>
+
+                        <div class="status-linha">
+                            <span>Movimento</span>
+                            <strong id="movimentoMaquina">PARADA</strong>
+                        </div>
+
+                        <div class="status-linha">
+                            <span>Comando ativo</span>
+                            <strong id="comandoMaquina">NENHUM</strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- INFORMAÇÕES DO COMPONENTE -->
+
+                <section class="painel-card">
+
+                    <div class="titulo-card">
+                        <span class="icone-card">▣</span>
+                        <h2>COMPONENTE SELECIONADO</h2>
+                    </div>
+
+                    <div class="componente-informacao">
+
+                        <span class="rotulo-informacao">COMPONENTE</span>
+
+                        <h3 id="nomeComponente">
+                            Nenhum componente
+                        </h3>
+
+                        <p id="descricaoComponente">
+                            Utilize os comandos para selecionar e movimentar
+                            os componentes da escavadeira.
+                        </p>
+
+                    </div>
+
+                    <div class="movimento-informacao">
+
+                        <span class="rotulo-informacao">MOVIMENTO ATUAL</span>
+
+                        <strong id="movimentoAtual">
+                            Nenhum movimento
+                        </strong>
+
+                    </div>
+
+                </section>
+
+
+                <!-- INDICADORES -->
+
+                <section class="painel-card">
+
+                    <div class="titulo-card">
+                        <span class="icone-card">◉</span>
+                        <h2>INDICADORES</h2>
+                    </div>
+
+                    <div class="indicador-item">
+
+                        <div class="indicador-cabecalho">
+                            <span>Sistema de lança</span>
+                            <strong id="indicadorLanca">0%</strong>
+                        </div>
+
+                        <div class="barra-indicador">
+                            <div id="barraLanca" class="barra-preenchimento"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="indicador-item">
+
+                        <div class="indicador-cabecalho">
+                            <span>Sistema de braço</span>
+                            <strong id="indicadorBraco">0%</strong>
+                        </div>
+
+                        <div class="barra-indicador">
+                            <div id="barraBraco" class="barra-preenchimento"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="indicador-item">
+
+                        <div class="indicador-cabecalho">
+                            <span>Caçamba</span>
+                            <strong id="indicadorCacamba">0%</strong>
+                        </div>
+
+                        <div class="barra-indicador">
+                            <div id="barraCacamba" class="barra-preenchimento"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="indicador-item">
+
+                        <div class="indicador-cabecalho">
+                            <span>Giro</span>
+                            <strong id="indicadorGiro">0%</strong>
+                        </div>
+
+                        <div class="barra-indicador">
+                            <div id="barraGiro" class="barra-preenchimento"></div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- INFORMAÇÃO EDUCACIONAL -->
+
+                <section class="aviso-educacional">
+
+                    <span class="aviso-icone">ⓘ</span>
+
+                    <div>
+                        <strong>AMBIENTE DIDÁTICO</strong>
+
+                        <p>
+                            Esta simulação representa movimentos básicos
+                            de uma escavadeira hidráulica. Não reproduz
+                            integralmente uma máquina real.
+                        </p>
+                    </div>
+
+                </section>
+
+            </aside>
+
+
+
+            <!-- COLUNA CENTRAL -->
+
+            <section class="coluna-central">
+
+                <!-- ÁREA DE OPERAÇÃO -->
+
+                <div class="area-operacao">
+
+                    <div class="cabecalho-area">
+
+                        <div>
+                            <span class="rotulo-area">CENTRAL DE COMANDO</span>
+                            <h2>MONITOR DE OPERAÇÃO</h2>
+                        </div>
+
+                        <div class="estado-monitor">
+                            <span class="ponto-status"></span>
+                            <span id="estadoMonitor">AGUARDANDO COMANDO</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- INDICADORES SUPERIORES -->
+
+                    <div class="indicadores-superiores">
+
+                        <div class="indicador-superior">
+                            <span>MODELO</span>
+                            <strong>ESCAVADEIRA</strong>
+                        </div>
+
+                        <div class="indicador-superior">
+                            <span>AMBIENTE</span>
+                            <strong>SIMULAÇÃO</strong>
+                        </div>
+
+                        <div class="indicador-superior">
+                            <span>CONTROLE</span>
+                            <strong>TECLADO / PAINEL</strong>
+                        </div>
+
+                    </div>
+
+
+                    <!-- ÁREA DE VISUALIZAÇÃO -->
+
+                    <div class="area-visualizacao">
+
+                        <div class="mensagem-visualizacao" id="mensagemVisualizacao">
+
+                            <span class="icone-visualizacao">◈</span>
+
+                            <strong>VISUALIZAÇÃO DA MÁQUINA</strong>
+
+                            <p>
+                                A escavadeira será exibida na janela
+                                flutuante de operação.
+                            </p>
+
+                            <button type="button" id="botaoAbrirJanela">
+                                ABRIR JANELA DA ESCAVADEIRA
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BARRA INFERIOR -->
+
+                    <div class="rodape-monitor">
+
+                        <span>
+                            CENTRO DE FORMAÇÃO — MÁQUINAS PESADAS
+                        </span>
+
+                        <span>
+                            AMBIENTE VIRTUAL DE APRENDIZAGEM
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TECLADO VIRTUAL -->
+
+                <section class="painel-teclado">
+
+                    <div class="titulo-card">
+
+                        <span class="icone-card">⌨</span>
+
+                        <h2>MAPA DE COMANDOS DO TECLADO</h2>
+
+                    </div>
+
+                    <div class="teclado-comandos">
+
+                        <div class="grupo-comando">
+
+                            <span class="grupo-titulo">LANÇA</span>
+
+                            <div class="teclas">
+                                <div class="tecla">
+                                    <kbd>W</kbd>
+                                    <span>Subir</span>
+                                </div>
+
+                                <div class="tecla">
+                                    <kbd>S</kbd>
+                                    <span>Descer</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="grupo-comando">
+
+                            <span class="grupo-titulo">BRAÇO</span>
+
+                            <div class="teclas">
+                                <div class="tecla">
+                                    <kbd>A</kbd>
+                                    <span>Estender</span>
+                                </div>
+
+                                <div class="tecla">
+                                    <kbd>D</kbd>
+                                    <span>Recolher</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="grupo-comando">
+
+                            <span class="grupo-titulo">CAÇAMBA</span>
+
+                            <div class="teclas">
+                                <div class="tecla">
+                                    <kbd>Q</kbd>
+                                    <span>Fechar</span>
+                                </div>
+
+                                <div class="tecla">
+                                    <kbd>E</kbd>
+                                    <span>Abrir</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="grupo-comando">
+
+                            <span class="grupo-titulo">GIRO</span>
+
+                            <div class="teclas">
+                                <div class="tecla">
+                                    <kbd>←</kbd>
+                                    <span>Esquerda</span>
+                                </div>
+
+                                <div class="tecla">
+                                    <kbd>→</kbd>
+                                    <span>Direita</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="comandos-especiais">
+
+                        <div class="comando-especial">
+                            <kbd>ESPAÇO</kbd>
+                            <span>Pausar / Retomar</span>
+                        </div>
+
+                        <div class="comando-especial">
+                            <kbd>R</kbd>
+                            <span>Centralizar máquina</span>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+
+            <!-- COLUNA DIREITA -->
+
+            <aside class="coluna-direita">
+
+                <!-- CONTROLES DE OPERAÇÃO -->
+
+                <section class="painel-card painel-controles">
+
+                    <div class="titulo-card">
+                        <span class="icone-card">✥</span>
+                        <h2>CONTROLES DE OPERAÇÃO</h2>
+                    </div>
+
+
+                    <!-- LANÇA -->
+
+                    <div class="grupo-controle">
+
+                        <div class="titulo-controle">
+                            <span>01</span>
+                            <strong>LANÇA</strong>
+                        </div>
+
+                        <div class="botoes-controle">
+
+                            <button type="button"
+                                class="botao-comando"
+                                data-componente="lanca"
+                                data-movimento="subir"
+                                aria-label="Elevar lança">
+
+                                ▲
+                                <small>SUBIR</small>
+
+                            </button>
+
+                            <button type="button"
+                                class="botao-comando"
+                                data-componente="lanca"
+                                data-movimento="descer"
+                                aria-label="Abaixar lança">
+
+                                ▼
+                                <small>DESCER</small>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BRAÇO -->
+
+                    <div class="grupo-controle">
+
+                        <div class="titulo-controle">
+                            <span>02</span>
+                            <strong>BRAÇO</strong>
+                        </div>
+
+                        <div class="botoes-controle">
+
+                            <button type="button"
+                                class="botao-comando"
+                                data-componente="braco"
+                                data-movimento="estender">
+
+                                ◀
+                                <small>ESTENDER</small>
+
+                            </button>
+
+                            <button type="button"
+                                class="botao-comando"
+                                data-componente="braco"
+                                data-movimento="recolher">
+
+                                ▶
+                                <small>RECOLHER</small>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CAÇAMBA -->
+
+                    <div class="grupo-controle">
+
+                        <div class="titulo-controle">
+                            <span>03</span>
+                            <strong>CAÇAMBA</strong>
+                        </div>
+
+                        <div class="botoes-controle">
+
+                            <button type="button"
+                                class="botao-comando"
+                                data-componente="cacamba"
+                                data-movimento="fechar">
+
+                                ◀
+                                <small>FECHAR</small>
+
+                            </button>
+
+                            <button type="button"
+                                class="botao-comando"
+                                data-componente="cacamba"
+                                data-movimento="abrir">
+
+                                ▶
+                                <small>ABRIR</small>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- GIRO -->
+
+                    <div class="grupo-controle">
+
+                        <div class="titulo-controle">
+                            <span>04</span>
+                            <strong>GIRO DA ESTRUTURA</strong>
+                        </div>
+
+                        <div class="botoes-controle">
+
+                            <button type="button"
+                                class="botao-comando"
+                                data-componente="giro"
+                                data-movimento="esquerda">
+
+                                ↶
+                                <small>ESQUERDA</small>
+
+                            </button>
+
+                            <button type="button"
+                                class="botao-comando"
+                                data-componente="giro"
+                                data-movimento="direita">
+
+                                ↷
+                                <small>DIREITA</small>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONTROLES GERAIS -->
+
+                    <div class="controles-gerais">
+
+                        <button type="button"
+                            id="botaoPausar"
+                            class="botao-pausar">
+
+                            ❚❚ PAUSAR SIMULAÇÃO
+
+                        </button>
+
+                        <button type="button"
+                            id="botaoCentralizar"
+                            class="botao-centralizar">
+
+                            ↺ CENTRALIZAR MÁQUINA
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ÚLTIMO COMANDO -->
+
+                <section class="painel-card">
+
+                    <div class="titulo-card">
+                        <span class="icone-card">◷</span>
+                        <h2>ÚLTIMO COMANDO</h2>
+                    </div>
+
+                    <div class="ultimo-comando">
+
+                        <strong id="ultimoComando">
+                            Nenhum comando executado
+                        </strong>
+
+                        <span id="horarioComando">
+                            Aguardando operação
+                        </span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CONTROLE DA JANELA -->
+
+                <section class="painel-card painel-janela">
+
+                    <div class="titulo-card">
+                        <span class="icone-card">▢</span>
+                        <h2>JANELA DA MÁQUINA</h2>
+                    </div>
+
+                    <button type="button"
+                        id="botaoMostrarJanela"
+                        class="botao-janela">
+
+                        MOSTRAR ESCAVADEIRA
+
+                    </button>
+
+                    <button type="button"
+                        id="botaoOcultarJanela"
+                        class="botao-janela botao-secundario">
+
+                        OCULTAR ESCAVADEIRA
+
+                    </button>
+
+                </section>
+
+            </aside>
+
+        </main>
+
+
+        <!-- =================================================
+             JANELA FLUTUANTE DA ESCAVADEIRA
+        ================================================== -->
+
+        <section class="janela-escavadeira"
+            id="janelaEscavadeira"
+            aria-label="Janela flutuante da escavadeira">
+
+            <!-- BARRA DE TÍTULO -->
+
+            <div class="barra-janela" id="barraJanela">
+
+                <div class="titulo-janela">
+
+                    <span class="ponto-janela"></span>
+
+                    <strong>VISUALIZAÇÃO DA ESCAVADEIRA</strong>
+
+                </div>
+
+                <div class="acoes-janela">
+
+                    <button type="button"
+                        id="botaoMinimizar"
+                        aria-label="Minimizar janela">
+
+                        −
+
+                    </button>
+
+                    <button type="button"
+                        id="botaoMaximizar"
+                        aria-label="Maximizar janela">
+
+                        □
+
+                    </button>
+
+                    <button type="button"
+                        id="botaoFecharJanela"
+                        aria-label="Fechar janela">
+
+                        ×
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ÁREA GRÁFICA -->
+
+            <div class="conteudo-janela" id="palcoMaquina">
+
+                <svg id="escavadeira"
+                    viewBox="0 0 900 550"
+                    xmlns="http://www.w3.org/2000/svg"
+                    role="img"
+                    aria-label="Representação lateral de uma escavadeira hidráulica">
+
+                    <defs>
+
+                        <linearGradient id="gradienteAmarelo"
+                            x1="0" y1="0" x2="0" y2="1">
+
+                            <stop offset="0%" stop-color="#F9D35D"/>
+                            <stop offset="100%" stop-color="#D9940C"/>
+
+                        </linearGradient>
+
+                        <linearGradient id="gradienteAzul"
+                            x1="0" y1="0" x2="1" y2="1">
+
+                            <stop offset="0%" stop-color="#36566F"/>
+                            <stop offset="100%" stop-color="#101E2D"/>
+
+                        </linearGradient>
+
+                    </defs>
+
+
+                    <!-- SOLO -->
+
+                    <line x1="40" y1="440"
+                        x2="860" y2="440"
+                        stroke="#87939D"
+                        stroke-width="4"/>
+
+
+                    <!-- ESTEIRAS -->
+
+                    <g id="esteira">
+
+                        <rect x="245" y="380"
+                            width="390" height="75"
+                            rx="35"
+                            fill="#252B30"
+                            stroke="#111820"
+                            stroke-width="8"/>
+
+                        <rect x="265" y="392"
+                            width="350" height="50"
+                            rx="24"
+                            fill="#59636C"
+                            stroke="#111820"
+                            stroke-width="5"/>
+
+                        <g fill="#252B30">
+
+                            <circle cx="305" cy="417" r="17"/>
+                            <circle cx="375" cy="417" r="17"/>
+                            <circle cx="445" cy="417" r="17"/>
+                            <circle cx="515" cy="417" r="17"/>
+                            <circle cx="585" cy="417" r="17"/>
+
+                        </g>
+
+                    </g>
+
+
+                    <!-- CHASSI -->
+
+                    <g id="chassi">
+
+                        <path d="M285 365
+                            L590 365
+                            L625 390
+                            L260 390 Z"
+                            fill="#D9940C"
+                            stroke="#20272F"
+                            stroke-width="5"/>
+
+                    </g>
+
+
+                    <!-- ESTRUTURA SUPERIOR -->
+
+                    <g id="estruturaSuperior">
+
+                        <!-- BASE SUPERIOR -->
+
+                        <path d="M300 350
+                            L330 300
+                            L535 300
+                            L585 350
+                            L565 375
+                            L310 375 Z"
+                            fill="url(#gradienteAmarelo)"
+                            stroke="#20272F"
+                            stroke-width="6"/>
+
+
+                        <!-- CONTRAPESO -->
+
+                        <path d="M300 310
+                            L355 290
+                            L370 345
+                            L315 355
+                            Z"
+                            fill="#D9940C"
+                            stroke="#20272F"
+                            stroke-width="5"/>
+
+
+                        <!-- CABINE -->
+
+                        <g id="cabine">
+
+                            <path d="M405 300
+                                L415 225
+                                L510 225
+                                L535 300 Z"
+                                fill="url(#gradienteAzul)"
+                                stroke="#20272F"
+                                stroke-width="6"/>
+
+                            <path d="M425 240
+                                L495 240
+                                L510 285
+                                L420 285 Z"
+                                fill="#8FC4D9"
+                                stroke="#101E2D"
+                                stroke-width="4"/>
+
+                            <line x1="460" y1="240"
+                                x2="460" y2="285"
+                                stroke="#101E2D"
+                                stroke-width="4"/>
+
+                        </g>
+
+
+                        <!-- CONJUNTO DE ESCAVAÇÃO -->
+
+                        <g id="conjuntoEscavacao">
+
+                            <!-- LANÇA -->
+
+                            <g id="lanca">
+
+                                <path d="M0 0
+                                    L-18 -12
+                                    L-75 -145
+                                    L-45 -160
+                                    L18 -20 Z"
+                                    fill="url(#gradienteAmarelo)"
+                                    stroke="#20272F"
+                                    stroke-width="6"/>
+
+                                <path d="M-48 -35
+                                    L-63 -75
+                                    L-40 -85
+                                    L-25 -45 Z"
+                                    fill="#E8AC25"
+                                    stroke="#20272F"
+                                    stroke-width="4"/>
+
+
+                                <!-- BRAÇO -->
+
+                                <g id="braco"
+                                    transform="translate(-60 -145)">
+
+                                    <path d="M0 0
+                                        L-20 -8
+                                        L-150 -100
+                                        L-135 -125
+                                        L15 -25 Z"
+                                        fill="url(#gradienteAmarelo)"
+                                        stroke="#20272F"
+                                        stroke-width="6"/>
+
+
+                                    <!-- CAÇAMBA -->
+
+                                    <g id="cacamba"
+                                        transform="translate(-145 -105)">
+
+                                        <path d="M0 0
+                                            L-65 -20
+                                            L-100 30
+                                            L-65 65
+                                            L-10 50
+                                            L12 12 Z"
+                                            fill="#424C55"
+                                            stroke="#20272F"
+                                            stroke-width="7"/>
+
+                                        <path d="M-100 30
+                                            L-115 55
+                                            L-72 77
+                                            L-65 65"
+                                            fill="#252B30"
+                                            stroke="#20272F"
+                                            stroke-width="5"/>
+
+                                    </g>
+
+                                </g>
+
+                            </g>
+
+                        </g>
+
+                    </g>
+
+
+                    <!-- PONTOS DE ARTICULAÇÃO -->
+
+                    <g id="pontosArticulacao"
+                        fill="#F5C85F"
+                        stroke="#20272F"
+                        stroke-width="5">
+
+                        <circle cx="535" cy="300" r="12"/>
+
+                        <circle cx="475" cy="155" r="10"/>
+
+                        <circle cx="415" cy="10" r="9"/>
+
+                    </g>
+
+                </svg>
+
+            </div>
+
+
+            <!-- RODAPÉ DA JANELA -->
+
+            <div class="rodape-janela">
+
+                <span>ESCAVADEIRA HIDRÁULICA</span>
+
+                <span id="statusComponente">
+                    AGUARDANDO MOVIMENTO
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             RODAPÉ PRINCIPAL
+        ================================================== -->
+
+        <footer class="rodape-painel">
+
+            <div>
+                CENTRO DE FORMAÇÃO — MÁQUINAS PESADAS
+            </div>
+
+            <div>
+                SIMULADOR DIDÁTICO • VERSÃO 2.0
+            </div>
+
+            <div>
+                <a href="../../simuladores/escavadeira/simulador.html">
+                    VOLTAR À PLATAFORMA
+                </a>
+            </div>
+
+        </footer>
+
+    </div>
+    
+</body>
+<script src="js/simulador_painel.js"></script>
+<script src="js/ponte_simulador.js"></script>
+</html>

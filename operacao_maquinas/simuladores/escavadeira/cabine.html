@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cabine Virtual | Escavadeira Hidráulica</title>
+
+    <link rel="stylesheet" href="css/cabine.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+
+        <div class="identidade">
+            <span class="marca">CENTRO DE FORMAÇÃO</span>
+            <h1>CABINE VIRTUAL</h1>
+            <p>Simulador visual de escavadeira hidráulica</p>
+        </div>
+
+        <div class="status-cabine">
+            <span class="indicador"></span>
+            <span id="statusMaquina">SISTEMA PRONTO</span>
+        </div>
+
+    </header>
+
+
+    <main class="area-principal">
+
+        <!-- PAINEL SUPERIOR -->
+
+        <section class="painel-superior">
+
+            <div class="identificacao-maquina">
+                <span class="etiqueta">SIMULAÇÃO EDUCATIVA</span>
+                <h2>VISÃO DO OPERADOR</h2>
+                <p>Perspectiva em primeira pessoa</p>
+            </div>
+
+            <div class="indicadores">
+
+                <div class="indicador-card">
+                    <span>HORÍMETRO</span>
+                    <strong id="horimetro">0000.0 h</strong>
+                </div>
+
+                <div class="indicador-card">
+                    <span>COMBUSTÍVEL</span>
+                    <strong id="combustivel">85%</strong>
+                </div>
+
+                <div class="indicador-card">
+                    <span>TEMPERATURA</span>
+                    <strong id="temperatura">78 °C</strong>
+                </div>
+
+                <div class="indicador-card">
+                    <span>PRESSÃO</span>
+                    <strong id="pressao">NORMAL</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- AMBIENTE DA CABINE -->
+
+        <section class="cabine">
+
+            <div class="para-brisa">
+
+                <div class="paisagem">
+
+                    <div class="ceu"></div>
+
+                    <div class="montanha montanha-1"></div>
+                    <div class="montanha montanha-2"></div>
+
+                    <div class="terreno"></div>
+
+                    <div class="area-trabalho">
+                        <span>ÁREA DE OPERAÇÃO</span>
+                    </div>
+
+                </div>
+
+                <div class="coluna-cabine coluna-esquerda"></div>
+                <div class="coluna-cabine coluna-direita"></div>
+
+                <div class="estrutura-superior"></div>
+
+                <div class="monitor-principal">
+
+                    <div class="monitor-cabecalho">
+                        <span>EXCAVATOR SYSTEM</span>
+                        <span id="horaSistema">08:00</span>
+                    </div>
+
+                    <div class="monitor-conteudo">
+
+                        <div class="monitor-status">
+                            <span class="status-verde"></span>
+                            <strong>SISTEMA OPERACIONAL</strong>
+                        </div>
+
+                        <div class="monitor-informacoes">
+
+                            <div>
+                                <span>ROTAÇÃO</span>
+                                <strong id="rotacao">1.200 RPM</strong>
+                            </div>
+
+                            <div>
+                                <span>VELOCIDADE</span>
+                                <strong id="velocidade">0.0 km/h</strong>
+                            </div>
+
+                            <div>
+                                <span>GIRO</span>
+                                <strong id="giro">CENTRALIZADO</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="monitor-rodape">
+                            MONITOR DE OPERAÇÃO — SIMULAÇÃO
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PAINEL INFERIOR -->
+
+            <div class="painel-inferior">
+
+                <div class="painel-central">
+
+                    <div class="botoes-painel">
+
+                        <button class="botao-painel" id="botaoPartida">
+                            <span class="icone">⏻</span>
+                            <span>PARTIDA</span>
+                        </button>
+
+                        <button class="botao-painel" id="botaoFarol">
+                            <span class="icone">◉</span>
+                            <span>ILUMINAÇÃO</span>
+                        </button>
+
+                        <button class="botao-painel" id="botaoAlarme">
+                            <span class="icone">!</span>
+                            <span>ALERTAS</span>
+                        </button>
+
+                    </div>
+
+                    <div class="painel-instrumentos">
+
+                        <div class="instrumento">
+                            <span>ÓLEO DO MOTOR</span>
+                            <strong id="oleoMotor">NORMAL</strong>
+                        </div>
+
+                        <div class="instrumento">
+                            <span>SISTEMA HIDRÁULICO</span>
+                            <strong id="sistemaHidraulico">NORMAL</strong>
+                        </div>
+
+                        <div class="instrumento">
+                            <span>BATERIA</span>
+                            <strong id="bateria">NORMAL</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- VISUALIZAÇÃO EXTERNA DA ESCAVADEIRA -->
+
+<section class="visualizacao-externa">
+
+    <div class="visualizacao-cabecalho">
+        <div>
+            <span>MONITOR EXTERNO</span>
+            <h3>VISUALIZAÇÃO DA MÁQUINA</h3>
+        </div>
+
+        <span class="indicador-conexao">
+            ● SIMULADOR CONECTADO
+        </span>
+    </div>
+
+    <iframe
+        id="simuladorExterno"
+        src="simulador_painel.html"
+        title="Visualização externa da escavadeira">
+    </iframe>
+
+</section>
+
+
+            <!-- ÁREA DOS COMANDOS -->
+
+            <div class="console-comandos">
+
+                <div class="console-titulo">
+                    <span>COMANDOS DO OPERADOR</span>
+                    <small>CONTROLES VIRTUAIS</small>
+                </div>
+
+
+                <div class="comandos">
+
+                    <!-- JOYSTICK ESQUERDO -->
+
+                    <div class="joystick-area">
+
+                        <h3>JOYSTICK ESQUERDO</h3>
+
+                        <div class="joystick" id="joystickEsquerdo">
+
+                            <button class="comando cima"
+                                data-comando="braco-estender">▲</button>
+
+                            <button class="comando baixo"
+                                data-comando="braco-recolher">▼</button>
+
+                            <button class="comando esquerda"
+                                data-comando="giro-esquerda">◀</button>
+
+                            <button class="comando direita"
+                                data-comando="giro-direita">▶</button>
+
+                            <div class="base-joystick">
+                                <div class="haste"></div>
+                                <div class="punho"></div>
+                            </div>
+
+                        </div>
+
+                        <div class="legenda-comandos">
+                            <span>Movimentação do braço e giro</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- JOYSTICK DIREITO -->
+
+                    <div class="joystick-area">
+
+                        <h3>JOYSTICK DIREITO</h3>
+
+                        <div class="joystick" id="joystickDireito">
+
+                            <button class="comando cima"
+                                data-comando="lanca-elevar">▲</button>
+
+                            <button class="comando baixo"
+                                data-comando="lanca-abaixar">▼</button>
+
+                            <button class="comando esquerda"
+                                data-comando="cacamba-abrir">◀</button>
+
+                            <button class="comando direita"
+                                data-comando="cacamba-fechar">▶</button>
+
+                            <div class="base-joystick">
+                                <div class="haste"></div>
+                                <div class="punho"></div>
+                            </div>
+
+                        </div>
+
+                        <div class="legenda-comandos">
+                            <span>Movimentação da lança e caçamba</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PEDAL E ESTEIRAS -->
+
+                <div class="comandos-inferiores">
+
+                    <div class="pedal-grupo">
+
+                        <h3>CONTROLE DE DESLOCAMENTO</h3>
+
+                        <div class="pedais">
+
+                            <button class="pedal" data-comando="esteira-esquerda">
+                                <span>◀</span>
+                                <strong>ESTEIRA ESQUERDA</strong>
+                            </button>
+
+                            <button class="pedal" data-comando="esteira-direita">
+                                <span>▶</span>
+                                <strong>ESTEIRA DIREITA</strong>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTROLES GERAIS -->
+
+        <section class="barra-controles">
+
+            <div class="instrucoes">
+                <strong>CONTROLES DA SIMULAÇÃO</strong>
+                <span>Utilize os comandos virtuais ou o teclado.</span>
+            </div>
+
+            <div class="atalhos">
+                <span><kbd>ESPAÇO</kbd> Pausar</span>
+                <span><kbd>R</kbd> Centralizar</span>
+            </div>
+
+            <button id="botaoPausa" class="botao-acao">
+                PAUSAR SIMULAÇÃO
+            </button>
+
+            <button id="botaoCentralizar" class="botao-acao secundario">
+                CENTRALIZAR
+            </button>
+
+        </section>
+
+
+        <!-- AVISO -->
+
+        <footer class="rodape">
+
+            <p>
+                Este ambiente é uma simulação educativa de caráter ilustrativo.
+                Não reproduz integralmente os sistemas de uma máquina real e
+                não substitui treinamento prático, supervisão profissional
+                ou consulta ao manual do fabricante.
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <script src="js/cabine.js"></script>
+
+</body>
+
+</html>
