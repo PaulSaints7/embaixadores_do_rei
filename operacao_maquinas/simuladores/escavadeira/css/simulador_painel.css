@@ -1,0 +1,1942 @@
+/* =========================================================
+   CENTRO DE FORMAÇÃO — MÁQUINAS PESADAS
+   PAINEL VIRTUAL DE OPERAÇÃO
+   Arquivo: css/simulador_painel.css
+========================================================= */
+
+
+/* =========================================================
+   1. VARIÁVEIS GERAIS
+========================================================= */
+
+:root {
+
+    --azul-escuro: #101E2D;
+    --azul-secundario: #1C3044;
+    --azul-claro: #29465F;
+
+    --amarelo: #E8AC25;
+    --amarelo-claro: #F5C85F;
+
+    --grafite: #20272F;
+    --grafite-claro: #303B46;
+
+    --cinza: #687481;
+    --cinza-claro: #F0F3F6;
+
+    --branco: #FFFFFF;
+    --borda: #DCE2E8;
+
+    --verde: #36A56E;
+    --vermelho: #C94A43;
+
+    --fonte-titulo: 'Barlow Condensed', sans-serif;
+    --fonte-texto: 'Inter', sans-serif;
+
+}
+
+
+/* =========================================================
+   2. RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    min-height: 100vh;
+
+    background: #DDE3E9;
+
+    color: var(--grafite);
+
+    font-family: var(--fonte-texto);
+
+    overflow-x: hidden;
+
+}
+
+button {
+    font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--amarelo);
+    outline-offset: 3px;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   3. PAINEL PRINCIPAL
+========================================================= */
+
+.painel-operacao {
+
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--cinza-claro);
+
+}
+
+
+/* =========================================================
+   4. CABEÇALHO
+========================================================= */
+
+.cabecalho-painel {
+
+    min-height: 105px;
+
+    padding: 15px 28px;
+
+    display: grid;
+
+    grid-template-columns: 260px 1fr 240px;
+
+    align-items: center;
+
+    gap: 20px;
+
+    background: var(--azul-escuro);
+
+    border-bottom: 5px solid var(--amarelo);
+
+    color: var(--branco);
+
+}
+
+
+/* MARCA */
+
+.marca-painel {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+}
+
+.marca-icone {
+
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: var(--amarelo);
+
+    color: var(--azul-escuro);
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    border-radius: 7px;
+
+    border: 2px solid var(--amarelo-claro);
+
+}
+
+.marca-texto {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+.marca-texto span {
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: #AAB8C6;
+
+}
+
+.marca-texto strong {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 21px;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* TÍTULO CENTRAL */
+
+.titulo-painel {
+
+    text-align: center;
+
+}
+
+.titulo-painel span {
+
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: var(--amarelo);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+}
+
+.titulo-painel h1 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: clamp(24px, 2.5vw, 34px);
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+}
+
+.titulo-painel p {
+
+    margin-top: 3px;
+
+    color: #B8C4CF;
+
+    font-size: 12px;
+
+}
+
+
+/* STATUS GERAL */
+
+.status-geral {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    gap: 10px;
+
+}
+
+.indicador-conexao {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+}
+
+.ponto-status {
+
+    width: 9px;
+    height: 9px;
+
+    display: inline-block;
+
+    background: var(--verde);
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 8px rgba(54, 165, 110, 0.65);
+
+}
+
+.identificacao-simulador {
+
+    padding: 6px 13px;
+
+    background: var(--azul-secundario);
+
+    border: 1px solid #3D5871;
+
+    border-radius: 4px;
+
+    color: var(--amarelo-claro);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* =========================================================
+   5. CONTEÚDO PRINCIPAL
+========================================================= */
+
+.conteudo-painel {
+
+    flex: 1;
+
+    display: grid;
+
+    grid-template-columns: 245px minmax(400px, 1fr) 270px;
+
+    gap: 15px;
+
+    padding: 16px;
+
+    align-items: start;
+
+}
+
+.coluna-esquerda,
+.coluna-central,
+.coluna-direita {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+    min-width: 0;
+
+}
+
+
+/* =========================================================
+   6. PAINÉIS E CARTÕES
+========================================================= */
+
+.painel-card {
+
+    padding: 16px;
+
+    background: var(--branco);
+
+    border: 1px solid var(--borda);
+
+    border-radius: 7px;
+
+    box-shadow: 0 3px 10px rgba(16, 30, 45, 0.06);
+
+}
+
+.titulo-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding-bottom: 12px;
+
+    margin-bottom: 14px;
+
+    border-bottom: 2px solid var(--cinza-claro);
+
+}
+
+.titulo-card h2 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.6px;
+
+    color: var(--azul-escuro);
+
+}
+
+.icone-card {
+
+    width: 27px;
+    height: 27px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #FFF5D9;
+
+    border-radius: 5px;
+
+    color: #A36D00;
+
+    font-size: 17px;
+
+}
+
+
+/* =========================================================
+   7. STATUS DA MÁQUINA
+========================================================= */
+
+.status-maquina {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+.status-linha {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+.status-linha span {
+
+    color: var(--cinza);
+
+    font-size: 11px;
+
+}
+
+.status-linha strong {
+
+    color: var(--azul-escuro);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    text-align: right;
+
+}
+
+#estadoMaquina {
+    color: var(--verde);
+}
+
+
+/* =========================================================
+   8. COMPONENTE SELECIONADO
+========================================================= */
+
+.componente-informacao {
+
+    padding: 12px;
+
+    background: #F5F7F9;
+
+    border-left: 4px solid var(--amarelo);
+
+    border-radius: 4px;
+
+}
+
+.rotulo-informacao {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: var(--cinza);
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.2px;
+
+}
+
+.componente-informacao h3 {
+
+    margin-bottom: 8px;
+
+    color: var(--azul-escuro);
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 22px;
+
+}
+
+.componente-informacao p {
+
+    color: #596673;
+
+    font-size: 11px;
+
+    line-height: 1.6;
+
+}
+
+.movimento-informacao {
+
+    margin-top: 13px;
+
+    padding: 10px 12px;
+
+    background: #EDF2F6;
+
+    border-radius: 4px;
+
+}
+
+.movimento-informacao strong {
+
+    display: block;
+
+    color: var(--azul-secundario);
+
+    font-size: 12px;
+
+}
+
+
+/* =========================================================
+   9. INDICADORES DE MOVIMENTO
+========================================================= */
+
+.indicador-item {
+
+    margin-bottom: 16px;
+
+}
+
+.indicador-item:last-child {
+    margin-bottom: 0;
+}
+
+.indicador-cabecalho {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 7px;
+
+}
+
+.indicador-cabecalho span {
+
+    color: #536170;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+}
+
+.indicador-cabecalho strong {
+
+    color: var(--azul-escuro);
+
+    font-size: 10px;
+
+}
+
+.barra-indicador {
+
+    width: 100%;
+
+    height: 8px;
+
+    overflow: hidden;
+
+    background: #E4E9EE;
+
+    border-radius: 20px;
+
+}
+
+.barra-preenchimento {
+
+    width: 50%;
+
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #D9940C,
+        #F5C85F
+    );
+
+    border-radius: 20px;
+
+    transition: width 0.15s linear;
+
+}
+
+
+/* =========================================================
+   10. AVISO EDUCACIONAL
+========================================================= */
+
+.aviso-educacional {
+
+    display: flex;
+
+    gap: 11px;
+
+    padding: 14px;
+
+    background: #FFF7E4;
+
+    border: 1px solid #F0D99F;
+
+    border-radius: 6px;
+
+}
+
+.aviso-icone {
+
+    color: #A36D00;
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+}
+
+.aviso-educacional strong {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #765000;
+
+    font-size: 10px;
+
+    letter-spacing: 0.6px;
+
+}
+
+.aviso-educacional p {
+
+    color: #765F32;
+
+    font-size: 10px;
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================================================
+   11. MONITOR CENTRAL
+========================================================= */
+
+.area-operacao {
+
+    overflow: hidden;
+
+    background: var(--azul-escuro);
+
+    border-radius: 8px;
+
+    box-shadow: 0 5px 18px rgba(16, 30, 45, 0.13);
+
+}
+
+.cabecalho-area {
+
+    min-height: 76px;
+
+    padding: 15px 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    background: var(--azul-secundario);
+
+    border-bottom: 3px solid var(--amarelo);
+
+}
+
+.rotulo-area {
+
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: var(--amarelo);
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+.cabecalho-area h2 {
+
+    color: var(--branco);
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 23px;
+
+    letter-spacing: 0.7px;
+
+}
+
+.estado-monitor {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: #D4DEE7;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    text-align: right;
+
+}
+
+.estado-monitor .ponto-status {
+
+    width: 7px;
+    height: 7px;
+
+}
+
+
+/* INDICADORES SUPERIORES */
+
+.indicadores-superiores {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 10px;
+
+    padding: 13px 18px;
+
+    background: #162A3D;
+
+}
+
+.indicador-superior {
+
+    padding: 8px;
+
+    background: #20394F;
+
+    border: 1px solid #35516A;
+
+    border-radius: 4px;
+
+    text-align: center;
+
+}
+
+.indicador-superior span {
+
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #9EAFBF;
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+}
+
+.indicador-superior strong {
+
+    color: var(--amarelo-claro);
+
+    font-size: 10px;
+
+    letter-spacing: 0.4px;
+
+}
+
+
+/* =========================================================
+   12. ÁREA DE VISUALIZAÇÃO
+========================================================= */
+
+.area-visualizacao {
+
+    min-height: 370px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 25px;
+
+    background-color: #E9EDF1;
+
+    background-image:
+        linear-gradient(rgba(16, 30, 45, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 30, 45, 0.045) 1px, transparent 1px);
+
+    background-size: 25px 25px;
+
+}
+
+.mensagem-visualizacao {
+
+    max-width: 360px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    border: 1px solid #CFD8E0;
+
+    border-radius: 8px;
+
+    box-shadow: 0 5px 20px rgba(16, 30, 45, 0.08);
+
+}
+
+.icone-visualizacao {
+
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--amarelo);
+
+    font-size: 36px;
+
+}
+
+.mensagem-visualizacao strong {
+
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: var(--azul-escuro);
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 21px;
+
+}
+
+.mensagem-visualizacao p {
+
+    margin-bottom: 18px;
+
+    color: var(--cinza);
+
+    font-size: 11px;
+
+    line-height: 1.6;
+
+}
+
+.mensagem-visualizacao button {
+
+    padding: 12px 17px;
+
+    background: var(--azul-escuro);
+
+    border: 2px solid var(--amarelo);
+
+    border-radius: 5px;
+
+    color: var(--branco);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+.mensagem-visualizacao button:hover {
+
+    background: var(--azul-claro);
+
+    transform: translateY(-2px);
+
+}
+
+
+/* RODAPÉ DO MONITOR */
+
+.rodape-monitor {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding: 12px 18px;
+
+    background: #142638;
+
+    color: #9EAFBF;
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.7px;
+
+}
+
+
+/* =========================================================
+   13. MAPA DE COMANDOS DO TECLADO
+========================================================= */
+
+.painel-teclado {
+
+    padding: 17px;
+
+    background: var(--branco);
+
+    border: 1px solid var(--borda);
+
+    border-radius: 7px;
+
+    box-shadow: 0 3px 10px rgba(16, 30, 45, 0.06);
+
+}
+
+.teclado-comandos {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 10px;
+
+}
+
+.grupo-comando {
+
+    padding: 10px;
+
+    background: #F3F6F8;
+
+    border: 1px solid #E0E6EB;
+
+    border-radius: 5px;
+
+}
+
+.grupo-titulo {
+
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: var(--azul-escuro);
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.8px;
+
+}
+
+.teclas {
+
+    display: flex;
+
+    gap: 6px;
+
+}
+
+.tecla {
+
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 5px;
+
+}
+
+.tecla kbd,
+.comando-especial kbd {
+
+    min-width: 31px;
+
+    min-height: 31px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 5px;
+
+    background: var(--azul-escuro);
+
+    border-bottom: 3px solid #07121D;
+
+    border-radius: 4px;
+
+    color: var(--amarelo-claro);
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+}
+
+.tecla span {
+
+    color: var(--cinza);
+
+    font-size: 8px;
+
+    text-align: center;
+
+}
+
+
+/* COMANDOS ESPECIAIS */
+
+.comandos-especiais {
+
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 13px;
+
+    padding-top: 12px;
+
+    border-top: 1px solid var(--borda);
+
+}
+
+.comando-especial {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+.comando-especial kbd {
+
+    min-width: auto;
+
+    padding: 6px 10px;
+
+    font-size: 12px;
+
+}
+
+.comando-especial span {
+
+    color: #536170;
+
+    font-size: 9px;
+
+}
+
+
+/* =========================================================
+   14. CONTROLES DE OPERAÇÃO
+========================================================= */
+
+.painel-controles {
+
+    padding: 15px;
+
+}
+
+.grupo-controle {
+
+    margin-bottom: 15px;
+
+    padding-bottom: 13px;
+
+    border-bottom: 1px solid #E9EDF1;
+
+}
+
+.grupo-controle:last-of-type {
+    margin-bottom: 10px;
+}
+
+.titulo-controle {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 9px;
+
+}
+
+.titulo-controle span {
+
+    width: 23px;
+    height: 23px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: var(--azul-escuro);
+
+    border-radius: 4px;
+
+    color: var(--amarelo-claro);
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+}
+
+.titulo-controle strong {
+
+    color: var(--azul-escuro);
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 15px;
+
+    letter-spacing: 0.5px;
+
+}
+
+.botoes-controle {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 8px;
+
+}
+
+.botao-comando {
+
+    min-height: 58px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 3px;
+
+    background: #F0F3F6;
+
+    border: 1px solid #D8E0E7;
+
+    border-bottom: 3px solid #C4CED7;
+
+    border-radius: 5px;
+
+    color: var(--azul-escuro);
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition: background 0.15s, transform 0.15s;
+
+}
+
+.botao-comando small {
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.3px;
+
+}
+
+.botao-comando:hover {
+
+    background: #FFF4D6;
+
+    border-color: var(--amarelo);
+
+}
+
+.botao-comando:active,
+.botao-comando.controle-pressionado {
+
+    background: var(--amarelo);
+
+    border-color: #B77D09;
+
+    transform: translateY(2px);
+
+}
+
+
+/* =========================================================
+   15. CONTROLES GERAIS
+========================================================= */
+
+.controles-gerais {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-top: 15px;
+
+}
+
+.botao-pausar,
+.botao-centralizar {
+
+    width: 100%;
+
+    min-height: 42px;
+
+    padding: 10px;
+
+    border-radius: 5px;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+.botao-pausar {
+
+    background: var(--azul-escuro);
+
+    border: 1px solid var(--azul-escuro);
+
+    color: var(--branco);
+
+}
+
+.botao-pausar:hover {
+
+    background: var(--azul-claro);
+
+}
+
+.botao-centralizar {
+
+    background: #FFF4D6;
+
+    border: 1px solid #E7C66D;
+
+    color: #765000;
+
+}
+
+.botao-centralizar:hover {
+
+    background: #F9E6B2;
+
+}
+
+
+/* =========================================================
+   16. ÚLTIMO COMANDO
+========================================================= */
+
+.ultimo-comando {
+
+    padding: 12px;
+
+    background: #F4F6F8;
+
+    border-left: 4px solid var(--amarelo);
+
+    border-radius: 4px;
+
+}
+
+.ultimo-comando strong {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: var(--azul-escuro);
+
+    font-size: 11px;
+
+}
+
+.ultimo-comando span {
+
+    color: var(--cinza);
+
+    font-size: 9px;
+
+}
+
+
+/* =========================================================
+   17. CONTROLE DA JANELA
+========================================================= */
+
+.painel-janela {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+.botao-janela {
+
+    width: 100%;
+
+    min-height: 38px;
+
+    padding: 9px;
+
+    background: var(--azul-escuro);
+
+    border: 1px solid var(--azul-escuro);
+
+    border-radius: 4px;
+
+    color: var(--branco);
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+.botao-janela:hover {
+
+    background: var(--azul-claro);
+
+}
+
+.botao-janela.botao-secundario {
+
+    background: #F0F3F6;
+
+    border-color: #D8E0E7;
+
+    color: var(--azul-escuro);
+
+}
+
+.botao-janela.botao-secundario:hover {
+
+    background: #E2E8EE;
+
+}
+
+
+/* =========================================================
+   18. JANELA FLUTUANTE DA ESCAVADEIRA
+========================================================= */
+
+.janela-escavadeira {
+
+    position: fixed;
+
+    z-index: 1000;
+
+    top: 125px;
+    right: 300px;
+
+    width: 540px;
+
+    min-width: 320px;
+
+    min-height: 280px;
+
+    background: var(--azul-escuro);
+
+    border: 2px solid var(--amarelo);
+
+    border-radius: 8px;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.30);
+
+    display: flex;
+
+    flex-direction: column;
+
+    overflow: hidden;
+
+    resize: both;
+
+}
+
+.janela-escavadeira.oculta {
+
+    display: none;
+
+}
+
+.janela-escavadeira.minimizada {
+
+    height: 43px !important;
+
+    min-height: 43px;
+
+    resize: none;
+
+}
+
+.janela-escavadeira.minimizada .conteudo-janela,
+.janela-escavadeira.minimizada .rodape-janela {
+
+    display: none;
+
+}
+
+.janela-escavadeira.maximizada {
+
+    top: 110px !important;
+
+    right: 20px !important;
+
+    width: calc(100vw - 40px) !important;
+
+    height: calc(100vh - 130px) !important;
+
+    resize: none;
+
+}
+
+
+/* BARRA DA JANELA */
+
+.barra-janela {
+
+    min-height: 43px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 7px 12px;
+
+    background: var(--azul-secundario);
+
+    border-bottom: 2px solid var(--amarelo);
+
+    cursor: move;
+
+    user-select: none;
+
+}
+
+.titulo-janela {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+}
+
+.ponto-janela {
+
+    width: 9px;
+    height: 9px;
+
+    background: var(--verde);
+
+    border-radius: 50%;
+
+}
+
+.titulo-janela strong {
+
+    color: var(--branco);
+
+    font-size: 10px;
+
+    letter-spacing: 0.8px;
+
+}
+
+.acoes-janela {
+
+    display: flex;
+
+    gap: 5px;
+
+}
+
+.acoes-janela button {
+
+    width: 27px;
+    height: 25px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #344D63;
+
+    border: 1px solid #526B80;
+
+    border-radius: 3px;
+
+    color: var(--branco);
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+}
+
+.acoes-janela button:hover {
+
+    background: var(--amarelo);
+
+    color: var(--azul-escuro);
+
+}
+
+
+/* CONTEÚDO DA JANELA */
+
+.conteudo-janela {
+
+    flex: 1;
+
+    min-height: 220px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 10px;
+
+    overflow: hidden;
+
+    background-color: #E9EDF1;
+
+    background-image:
+        linear-gradient(rgba(16, 30, 45, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 30, 45, 0.05) 1px, transparent 1px);
+
+    background-size: 25px 25px;
+
+}
+
+.conteudo-janela svg {
+
+    width: 100%;
+
+    height: 100%;
+
+    max-height: 430px;
+
+    overflow: visible;
+
+}
+
+
+/* RODAPÉ DA JANELA */
+
+.rodape-janela {
+
+    min-height: 29px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    padding: 5px 12px;
+
+    background: #142638;
+
+    color: #B8C4CF;
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.6px;
+
+}
+
+
+/* =========================================================
+   19. RODAPÉ PRINCIPAL
+========================================================= */
+
+.rodape-painel {
+
+    min-height: 43px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 10px 22px;
+
+    background: var(--azul-escuro);
+
+    border-top: 3px solid var(--amarelo);
+
+    color: #AAB8C6;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+
+}
+
+.rodape-painel a {
+
+    color: var(--amarelo-claro);
+
+    transition: 0.2s;
+
+}
+
+.rodape-painel a:hover {
+
+    color: var(--branco);
+
+}
+
+
+/* =========================================================
+   20. RESPONSIVIDADE
+========================================================= */
+
+@media (max-width: 1250px) {
+
+    .conteudo-painel {
+
+        grid-template-columns: 220px minmax(350px, 1fr);
+
+    }
+
+    .coluna-direita {
+
+        grid-column: 1 / -1;
+
+        display: grid;
+
+        grid-template-columns: repeat(2, 1fr);
+
+        align-items: start;
+
+    }
+
+    .painel-controles {
+
+        grid-row: span 2;
+
+    }
+
+    .janela-escavadeira {
+
+        right: 20px;
+
+        width: 460px;
+
+    }
+
+}
+
+
+@media (max-width: 850px) {
+
+    .cabecalho-painel {
+
+        grid-template-columns: 1fr 1fr;
+
+        padding: 15px;
+
+    }
+
+    .titulo-painel {
+
+        grid-column: 1 / -1;
+
+        grid-row: 2;
+
+        text-align: left;
+
+    }
+
+    .status-geral {
+
+        grid-column: 2;
+
+        grid-row: 1;
+
+    }
+
+    .conteudo-painel {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .coluna-direita {
+
+        grid-column: auto;
+
+        display: flex;
+
+    }
+
+    .teclado-comandos {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .janela-escavadeira {
+
+        top: auto;
+
+        right: 10px;
+        bottom: 55px;
+
+        width: min(460px, calc(100vw - 20px));
+
+        height: 300px;
+
+    }
+
+    .area-visualizacao {
+
+        min-height: 300px;
+
+    }
+
+}
+
+
+@media (max-width: 520px) {
+
+    .cabecalho-painel {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .marca-painel {
+
+        justify-content: center;
+
+    }
+
+    .titulo-painel {
+
+        grid-column: auto;
+
+        grid-row: auto;
+
+        text-align: center;
+
+    }
+
+    .status-geral {
+
+        grid-column: auto;
+
+        grid-row: auto;
+
+        align-items: center;
+
+    }
+
+    .conteudo-painel {
+
+        padding: 10px;
+
+    }
+
+    .indicadores-superiores {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .teclado-comandos {
+
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+    .comandos-especiais {
+
+        flex-direction: column;
+
+    }
+
+    .rodape-monitor,
+    .rodape-painel {
+
+        flex-direction: column;
+
+        align-items: center;
+
+        text-align: center;
+
+    }
+
+    .janela-escavadeira {
+
+        right: 5px;
+        bottom: 10px;
+
+        width: calc(100vw - 10px);
+
+        height: 270px;
+
+        min-width: 0;
+
+    }
+
+}
+
+
+/* =========================================================
+   21. ACESSIBILIDADE
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+
+        animation-duration: 0.01ms !important;
+
+    }
+
+}

@@ -1,0 +1,1165 @@
+/* =========================================================
+   CENTRO DE FORMAÇÃO — CABINE VIRTUAL
+   Arquivo: css/cabine.css
+========================================================= */
+
+:root {
+    --azul-escuro: #101E2D;
+    --azul-secundario: #1C3044;
+    --azul-claro: #29465F;
+
+    --amarelo: #E8AC25;
+    --amarelo-claro: #F5C85F;
+
+    --grafite: #20272F;
+    --grafite-2: #303942;
+    --grafite-3: #414B55;
+
+    --preto: #11161B;
+    --cinza: #AAB2BA;
+    --branco: #F4F6F8;
+
+    --verde: #48C78E;
+    --vermelho: #E85D5D;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #DCE1E6;
+    color: var(--branco);
+    font-family: "Inter", sans-serif;
+}
+
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.cabecalho {
+    min-height: 105px;
+    padding: 20px 5%;
+    background: var(--azul-escuro);
+    border-bottom: 5px solid var(--amarelo);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.identidade .marca {
+    color: var(--amarelo);
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.identidade h1 {
+    margin-top: 3px;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.identidade p {
+    margin-top: 2px;
+    color: #B7C3CE;
+    font-size: 12px;
+}
+
+.status-cabine {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 11px 18px;
+    background: #172A3B;
+    border: 1px solid #39516A;
+    border-radius: 5px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.indicador {
+    width: 9px;
+    height: 9px;
+    background: var(--verde);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--verde);
+}
+
+
+/* =========================================================
+   ÁREA PRINCIPAL
+========================================================= */
+
+.area-principal {
+    width: min(1500px, 96%);
+    margin: 25px auto;
+}
+
+
+/* =========================================================
+   PAINEL SUPERIOR
+========================================================= */
+
+.painel-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 20px 25px;
+    margin-bottom: 20px;
+
+    background: var(--azul-secundario);
+    border-left: 5px solid var(--amarelo);
+    border-radius: 5px;
+}
+
+.etiqueta {
+    display: inline-block;
+    padding: 5px 9px;
+
+    background: var(--amarelo);
+    color: var(--azul-escuro);
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.identificacao-maquina h2 {
+    margin-top: 7px;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+.identificacao-maquina p {
+    margin-top: 3px;
+    color: #B8C5D0;
+    font-size: 12px;
+}
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(100px, 1fr));
+    gap: 10px;
+}
+
+.indicador-card {
+    min-width: 105px;
+    padding: 12px 14px;
+
+    background: #14283A;
+    border: 1px solid #3B5268;
+    border-radius: 4px;
+}
+
+.indicador-card span {
+    display: block;
+    margin-bottom: 6px;
+
+    color: #AAB9C6;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.indicador-card strong {
+    color: var(--amarelo-claro);
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 19px;
+}
+
+
+/* =========================================================
+   ESTRUTURA DA CABINE
+========================================================= */
+
+.cabine {
+    overflow: hidden;
+
+    background: var(--grafite);
+    border: 8px solid #151B21;
+    border-radius: 12px;
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, .24),
+        inset 0 0 0 2px #56616A;
+}
+
+
+/* =========================================================
+   PARA-BRISA
+========================================================= */
+
+.para-brisa {
+    position: relative;
+    height: 390px;
+    overflow: hidden;
+
+    background: #263D4E;
+    border-bottom: 12px solid #161D23;
+}
+
+.paisagem {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(
+        to bottom,
+        #77A9C5 0%,
+        #B5D1D8 52%,
+        #8C9D7D 53%,
+        #687653 100%
+    );
+}
+
+.ceu {
+    position: absolute;
+    inset: 0 0 45%;
+
+    background: linear-gradient(
+        to bottom,
+        #6C9DB9,
+        #B9D4DF
+    );
+}
+
+.montanha {
+    position: absolute;
+    bottom: 26%;
+    width: 65%;
+    height: 35%;
+
+    background: #71836E;
+    clip-path: polygon(
+        0 100%,
+        15% 60%,
+        30% 75%,
+        48% 15%,
+        65% 62%,
+        82% 35%,
+        100% 100%
+    );
+}
+
+.montanha-1 {
+    left: -5%;
+    opacity: .85;
+}
+
+.montanha-2 {
+    right: -10%;
+    height: 28%;
+    background: #87977A;
+    transform: scaleX(-1);
+}
+
+.terreno {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 35%;
+
+    background: linear-gradient(
+        to bottom,
+        #85805E,
+        #5B5944
+    );
+}
+
+.area-trabalho {
+    position: absolute;
+    bottom: 15%;
+    left: 35%;
+
+    width: 30%;
+    height: 25%;
+
+    border-bottom: 4px dashed rgba(255,255,255,.25);
+    border-top: 1px solid rgba(255,255,255,.15);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: rgba(255,255,255,.65);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+
+/* =========================================================
+   COLUNAS E ESTRUTURA DO PARA-BRISA
+========================================================= */
+
+.coluna-cabine {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 4;
+
+    width: 34px;
+
+    background: linear-gradient(
+        to right,
+        #11171C,
+        #3D4852,
+        #171E24
+    );
+
+    box-shadow: 4px 0 8px rgba(0,0,0,.4);
+}
+
+.coluna-esquerda {
+    left: 0;
+}
+
+.coluna-direita {
+    right: 0;
+}
+
+.estrutura-superior {
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 23px;
+
+    background: linear-gradient(
+        to bottom,
+        #11171D,
+        #37414A
+    );
+}
+
+
+/* =========================================================
+   MONITOR PRINCIPAL
+========================================================= */
+
+.monitor-principal {
+    position: absolute;
+    z-index: 8;
+
+    top: 25px;
+    right: 7%;
+
+    width: 275px;
+
+    padding: 8px;
+
+    background: linear-gradient(
+        145deg,
+        #343E47,
+        #11171D
+    );
+
+    border: 3px solid #4B565F;
+    border-radius: 8px;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,.5);
+}
+
+.monitor-cabecalho {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 6px 8px;
+
+    background: #111C25;
+    color: var(--amarelo-claro);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.monitor-conteudo {
+    padding: 13px 10px;
+
+    background: #152A34;
+    border: 2px solid #40545C;
+}
+
+.monitor-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding-bottom: 10px;
+    border-bottom: 1px solid #43545B;
+
+    color: #7FE0AE;
+    font-size: 10px;
+}
+
+.status-verde {
+    width: 7px;
+    height: 7px;
+
+    background: #53D58D;
+    border-radius: 50%;
+    box-shadow: 0 0 7px #53D58D;
+}
+
+.monitor-informacoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+
+    padding: 13px 0;
+}
+
+.monitor-informacoes div span {
+    display: block;
+    margin-bottom: 5px;
+
+    color: #A7BBC4;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.monitor-informacoes div strong {
+    color: #E9F0C5;
+    font-size: 12px;
+}
+
+.monitor-rodape {
+    padding-top: 8px;
+    border-top: 1px solid #43545B;
+
+    color: #8CA5AD;
+    font-size: 7px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   PAINEL INFERIOR
+========================================================= */
+
+.painel-inferior {
+    position: relative;
+
+    padding: 18px 25px;
+
+    background: linear-gradient(
+        to bottom,
+        #303A43,
+        #20272F 70%,
+        #151B20
+    );
+
+    border-bottom: 5px solid #11171C;
+}
+
+.painel-central {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.botoes-painel {
+    display: flex;
+    gap: 12px;
+}
+
+.botao-painel {
+    width: 85px;
+    height: 68px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+
+    background: linear-gradient(
+        145deg,
+        #3F4B55,
+        #202830
+    );
+
+    border: 2px solid #53606B;
+    border-radius: 6px;
+
+    color: #D9E0E5;
+    cursor: pointer;
+
+    box-shadow: 0 4px 5px rgba(0,0,0,.35);
+    transition: .2s;
+}
+
+.botao-painel:hover {
+    border-color: var(--amarelo);
+    transform: translateY(-2px);
+}
+
+.botao-painel.ativo {
+    border-color: var(--amarelo);
+    color: var(--amarelo-claro);
+}
+
+.botao-painel .icone {
+    font-size: 22px;
+}
+
+.botao-painel span:last-child {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.painel-instrumentos {
+    display: flex;
+    gap: 12px;
+}
+
+.instrumento {
+    min-width: 145px;
+    padding: 12px;
+
+    background: #151D24;
+    border: 1px solid #45515B;
+    border-radius: 4px;
+}
+
+.instrumento span {
+    display: block;
+    margin-bottom: 7px;
+
+    color: #9BA9B3;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.instrumento strong {
+    color: var(--verde);
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 17px;
+}
+
+
+/* =========================================================
+   CONSOLE DE COMANDOS
+========================================================= */
+
+.console-comandos {
+    padding: 25px;
+
+    background: linear-gradient(
+        to bottom,
+        #252E36,
+        #171E24
+    );
+}
+
+.console-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 15px;
+    border-bottom: 1px solid #46515A;
+}
+
+.console-titulo span {
+    color: var(--amarelo-claro);
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.console-titulo small {
+    color: #87949F;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   JOYSTICKS
+========================================================= */
+
+.comandos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+
+    max-width: 850px;
+    margin: 25px auto;
+}
+
+.joystick-area {
+    text-align: center;
+}
+
+.joystick-area h3 {
+    margin-bottom: 20px;
+
+    color: #C4CDD4;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.joystick {
+    position: relative;
+
+    width: 190px;
+    height: 190px;
+
+    margin: auto;
+
+    background: radial-gradient(
+        circle,
+        #414D57 0%,
+        #222B33 62%,
+        #11171D 100%
+    );
+
+    border: 8px solid #59656E;
+    border-radius: 50%;
+
+    box-shadow:
+        inset 0 5px 15px rgba(0,0,0,.8),
+        0 8px 12px rgba(0,0,0,.45);
+}
+
+.base-joystick {
+    position: absolute;
+    z-index: 2;
+
+    top: 50%;
+    left: 50%;
+
+    width: 55px;
+    height: 55px;
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        #68747D,
+        #202830 75%
+    );
+
+    border: 3px solid #7A858E;
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+
+    box-shadow: 0 5px 8px rgba(0,0,0,.6);
+    pointer-events: none;
+}
+
+.haste {
+    position: absolute;
+
+    top: -30px;
+    left: 50%;
+
+    width: 12px;
+    height: 48px;
+
+    background: linear-gradient(
+        to right,
+        #161C21,
+        #929CA3,
+        #242D34
+    );
+
+    border-radius: 6px;
+    transform: translateX(-50%);
+}
+
+.punho {
+    position: absolute;
+
+    top: -45px;
+    left: 50%;
+
+    width: 28px;
+    height: 22px;
+
+    background: linear-gradient(
+        145deg,
+        #68737B,
+        #1B232A
+    );
+
+    border: 2px solid #87929A;
+    border-radius: 7px;
+
+    transform: translateX(-50%);
+}
+
+.comando {
+    position: absolute;
+    z-index: 4;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        145deg,
+        #495660,
+        #202A32
+    );
+
+    border: 1px solid #697680;
+    border-radius: 50%;
+
+    color: #E6EDF1;
+    font-size: 15px;
+
+    cursor: pointer;
+    transition: .15s;
+}
+
+.comando:hover {
+    background: #5B6C79;
+    border-color: var(--amarelo);
+}
+
+.comando:active,
+.comando.pressionado {
+    background: var(--amarelo);
+    color: var(--azul-escuro);
+    transform: scale(.92);
+}
+
+.comando.cima {
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.comando.baixo {
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.comando.esquerda {
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.comando.direita {
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.comando.cima:active,
+.comando.cima.pressionado {
+    transform: translateX(-50%) scale(.92);
+}
+
+.comando.baixo:active,
+.comando.baixo.pressionado {
+    transform: translateX(-50%) scale(.92);
+}
+
+.comando.esquerda:active,
+.comando.esquerda.pressionado {
+    transform: translateY(-50%) scale(.92);
+}
+
+.comando.direita:active,
+.comando.direita.pressionado {
+    transform: translateY(-50%) scale(.92);
+}
+
+.legenda-comandos {
+    margin-top: 17px;
+    color: #929FA9;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   PEDAL E DESLOCAMENTO
+========================================================= */
+
+.comandos-inferiores {
+    margin-top: 30px;
+    padding-top: 22px;
+
+    border-top: 1px solid #45515A;
+}
+
+.pedal-grupo {
+    text-align: center;
+}
+
+.pedal-grupo h3 {
+    margin-bottom: 18px;
+
+    color: #BFC9D0;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.pedais {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.pedal {
+    width: 210px;
+    min-height: 75px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+
+    background: linear-gradient(
+        145deg,
+        #3C4852,
+        #1B232A
+    );
+
+    border: 2px solid #5B6872;
+    border-radius: 7px;
+
+    color: #E1E7EB;
+    cursor: pointer;
+
+    box-shadow: 0 5px 7px rgba(0,0,0,.4);
+    transition: .15s;
+}
+
+.pedal span {
+    color: var(--amarelo-claro);
+    font-size: 19px;
+}
+
+.pedal strong {
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.pedal:hover {
+    border-color: var(--amarelo);
+}
+
+.pedal:active,
+.pedal.pressionado {
+    background: #7A5B19;
+    transform: translateY(3px);
+}
+
+
+/* =========================================================
+   BARRA DE CONTROLES
+========================================================= */
+
+.barra-controles {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-top: 20px;
+    padding: 20px;
+
+    background: var(--azul-secundario);
+    border-left: 5px solid var(--amarelo);
+    border-radius: 5px;
+}
+
+.instrucoes strong {
+    display: block;
+    margin-bottom: 5px;
+
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.instrucoes span {
+    color: #B5C2CC;
+    font-size: 11px;
+}
+
+.atalhos {
+    display: flex;
+    gap: 15px;
+
+    color: #C2CDD5;
+    font-size: 10px;
+}
+
+kbd {
+    padding: 5px 7px;
+
+    background: #111D29;
+    border: 1px solid #53677A;
+    border-radius: 3px;
+
+    color: var(--amarelo-claro);
+    font-weight: 700;
+}
+
+.botao-acao {
+    padding: 12px 18px;
+
+    background: var(--amarelo);
+    border: 1px solid var(--amarelo-claro);
+    border-radius: 4px;
+
+    color: var(--azul-escuro);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .5px;
+
+    cursor: pointer;
+    transition: .2s;
+}
+
+.botao-acao:hover {
+    background: var(--amarelo-claro);
+    transform: translateY(-2px);
+}
+
+.botao-acao.secundario {
+    background: #263F55;
+    border-color: #58738A;
+    color: white;
+}
+
+.botao-acao.secundario:hover {
+    background: #34536E;
+}
+
+
+/* =========================================================
+   RODAPÉ
+========================================================= */
+
+.rodape {
+    margin: 20px 0 30px;
+    padding: 15px 20px;
+
+    background: #E9EDF0;
+    border-left: 4px solid #8A969F;
+
+    color: #59636C;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .painel-superior {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .indicadores {
+        width: 100%;
+    }
+
+    .painel-central {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .painel-instrumentos {
+        width: 100%;
+    }
+
+    .instrumento {
+        flex: 1;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .cabecalho {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .identidade h1 {
+        font-size: 28px;
+    }
+
+    .indicadores {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .para-brisa {
+        height: 300px;
+    }
+
+    .monitor-principal {
+        top: 35px;
+        right: 10%;
+        width: 230px;
+    }
+
+    .painel-instrumentos {
+        flex-direction: column;
+    }
+
+    .comandos {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .joystick {
+        width: 180px;
+        height: 180px;
+    }
+
+    .pedais {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .pedal {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .barra-controles {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .atalhos {
+        flex-wrap: wrap;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .area-principal {
+        width: 98%;
+    }
+
+    .painel-superior {
+        padding: 15px;
+    }
+
+    .console-comandos {
+        padding: 18px 10px;
+    }
+
+    .botoes-painel {
+        flex-wrap: wrap;
+    }
+
+    .monitor-principal {
+        right: 8%;
+        width: 210px;
+    }
+
+}
+
+/* =========================================================
+   VISUALIZAÇÃO EXTERNA DA ESCAVADEIRA
+========================================================= */
+
+.visualizacao-externa {
+    margin: 0;
+    padding: 20px;
+
+    background: #111820;
+    border-top: 4px solid var(--amarelo);
+}
+
+.visualizacao-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 15px;
+}
+
+.visualizacao-cabecalho span {
+    color: var(--amarelo-claro);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.visualizacao-cabecalho h3 {
+    margin-top: 5px;
+
+    color: white;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 20px;
+}
+
+.indicador-conexao {
+    color: #48C78E !important;
+}
+
+.visualizacao-externa iframe {
+    display: block;
+
+    width: 100%;
+    height: 620px;
+
+    background: #20272F;
+    border: 2px solid #45515B;
+    border-radius: 5px;
+}
+
+@media (max-width: 700px) {
+
+    .visualizacao-externa {
+        padding: 12px;
+    }
+
+    .visualizacao-externa iframe {
+        height: 450px;
+    }
+
+    .visualizacao-cabecalho {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}

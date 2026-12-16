@@ -1,0 +1,1181 @@
+/* =====================================================
+   CENTRO DE FORMAÇÃO — MÁQUINAS PESADAS
+   SIMULADOR INTERATIVO DE ESCAVADEIRA HIDRÁULICA
+   Arquivo: css/simulador.css
+===================================================== */
+
+
+/* =====================================================
+   01. VARIÁVEIS E CONFIGURAÇÕES GERAIS
+===================================================== */
+
+:root {
+    --azul-escuro: #101E2D;
+    --azul-secundario: #1C3044;
+    --azul-claro: #29465F;
+
+    --amarelo: #E8AC25;
+    --amarelo-claro: #F5C85F;
+
+    --grafite: #20272F;
+    --grafite-claro: #303B46;
+
+    --cinza: #687481;
+    --cinza-claro: #F3F5F7;
+
+    --branco: #FFFFFF;
+    --borda: #DDE3E8;
+
+    --verde: #36A56E;
+    --vermelho: #C94A43;
+
+    --fonte-titulo: 'Barlow Condensed', sans-serif;
+    --fonte-texto: 'Inter', sans-serif;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    font-family: var(--fonte-texto);
+    background: #E9EDF1;
+    color: var(--grafite);
+    min-height: 100vh;
+}
+
+
+/* =====================================================
+   02. CABEÇALHO
+===================================================== */
+
+.topo-simulador {
+    width: 100%;
+    background: var(--azul-escuro);
+    border-bottom: 5px solid var(--amarelo);
+    color: var(--branco);
+}
+
+
+.topo-conteudo {
+    max-width: 1600px;
+    min-height: 88px;
+    margin: auto;
+    padding: 15px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+
+.marca-icone {
+    width: 49px;
+    height: 49px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--amarelo);
+    color: var(--azul-escuro);
+
+    border-radius: 7px;
+
+    font-family: var(--fonte-titulo);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+
+.marca-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+
+.marca-texto strong {
+    font-family: var(--fonte-titulo);
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+
+.marca-texto span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--amarelo-claro);
+}
+
+
+.identificacao-simulador {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+
+.status-simulador {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    color: #C7D3DD;
+}
+
+
+.status-indicador {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+
+    background: var(--verde);
+    box-shadow: 0 0 9px rgba(54, 165, 110, 0.6);
+}
+
+
+.botao-voltar {
+    text-decoration: none;
+
+    padding: 11px 17px;
+
+    border: 1px solid #536577;
+    border-radius: 5px;
+
+    color: var(--branco);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+
+.botao-voltar:hover {
+    background: var(--amarelo);
+    border-color: var(--amarelo);
+    color: var(--azul-escuro);
+}
+
+
+/* =====================================================
+   03. APRESENTAÇÃO DO SIMULADOR
+===================================================== */
+
+.apresentacao-simulador {
+    width: 100%;
+    background:
+        linear-gradient(110deg, #101E2D 0%, #1C3044 65%, #29465F 100%);
+
+    color: var(--branco);
+
+    border-bottom: 1px solid #344B60;
+}
+
+
+.apresentacao-conteudo {
+    max-width: 1600px;
+    margin: auto;
+    padding: 30px;
+}
+
+
+.etiqueta-simulador {
+    display: inline-block;
+
+    background: rgba(232, 172, 37, 0.15);
+    border: 1px solid rgba(232, 172, 37, 0.55);
+
+    color: var(--amarelo-claro);
+
+    padding: 6px 11px;
+    border-radius: 3px;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+
+    margin-bottom: 12px;
+}
+
+
+.apresentacao-conteudo h1 {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+
+.apresentacao-conteudo > p {
+    margin-top: 5px;
+
+    color: #C0CCD6;
+    font-size: 13px;
+}
+
+
+.informacoes-simulador {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+
+    margin-top: 23px;
+}
+
+
+.informacoes-simulador span {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    color: #D4DEE6;
+}
+
+
+/* =====================================================
+   04. ÁREA PRINCIPAL
+===================================================== */
+
+.area-principal {
+    max-width: 1600px;
+    margin: auto;
+    padding: 30px;
+}
+
+
+.painel-superior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 19px;
+}
+
+
+.titulo-painel {
+    color: var(--cinza);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+
+.painel-superior h2 {
+    margin-top: 4px;
+
+    font-family: var(--fonte-titulo);
+    font-size: 27px;
+    color: var(--azul-escuro);
+}
+
+
+.estado-maquina {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 14px;
+
+    background: #E1F1E8;
+    color: #287A52;
+
+    border-radius: 4px;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+
+.estado-indicador {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--verde);
+}
+
+
+/* =====================================================
+   05. LAYOUT PRINCIPAL
+===================================================== */
+
+.layout-simulador {
+    display: grid;
+
+    grid-template-columns: 245px minmax(400px, 1fr) 260px;
+
+    gap: 17px;
+
+    align-items: stretch;
+}
+
+
+/* =====================================================
+   06. PAINÉIS LATERAIS
+===================================================== */
+
+.painel-informacoes,
+.painel-controles {
+    background: var(--branco);
+
+    border: 1px solid var(--borda);
+    border-radius: 7px;
+
+    padding: 19px;
+
+    box-shadow: 0 3px 12px rgba(16, 30, 45, 0.05);
+}
+
+
+.cabecalho-card {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding-bottom: 17px;
+    border-bottom: 1px solid var(--borda);
+}
+
+
+.numero-card {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--azul-escuro);
+    color: var(--amarelo);
+
+    border-radius: 4px;
+
+    font-family: var(--fonte-titulo);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+
+.cabecalho-card div span {
+    display: block;
+
+    color: var(--cinza);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+
+.cabecalho-card h3 {
+    margin-top: 3px;
+
+    font-family: var(--fonte-titulo);
+    font-size: 18px;
+    color: var(--azul-escuro);
+}
+
+
+/* =====================================================
+   07. INFORMAÇÕES DO COMPONENTE
+===================================================== */
+
+.componente-destaque {
+    padding: 24px 0 21px;
+}
+
+
+.icone-componente {
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #FFF4D9;
+    color: #B47B08;
+
+    border-radius: 6px;
+
+    font-size: 25px;
+    margin-bottom: 13px;
+}
+
+
+.componente-destaque h3 {
+    font-family: var(--fonte-titulo);
+    font-size: 22px;
+    color: var(--azul-escuro);
+}
+
+
+.componente-destaque p {
+    margin-top: 8px;
+
+    color: var(--cinza);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+.divisor {
+    height: 1px;
+    background: var(--borda);
+    margin: 2px 0 19px;
+}
+
+
+.informacao-movimento {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    margin-bottom: 19px;
+}
+
+
+.rotulo-informacao {
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--cinza);
+}
+
+
+.informacao-movimento strong {
+    font-size: 11px;
+    color: var(--azul-escuro);
+}
+
+
+/* =====================================================
+   08. AVISOS
+===================================================== */
+
+.aviso-educativo {
+    margin-top: 12px;
+    padding: 13px;
+
+    background: #FFF7E4;
+    border-left: 4px solid var(--amarelo);
+
+    border-radius: 3px;
+}
+
+
+.aviso-educativo strong {
+    font-size: 9px;
+    color: #8D650C;
+    letter-spacing: 1px;
+}
+
+
+.aviso-educativo p {
+    margin-top: 7px;
+
+    font-size: 10px;
+    line-height: 1.6;
+    color: #715B2B;
+}
+
+
+/* =====================================================
+   09. ÁREA CENTRAL DA MÁQUINA
+===================================================== */
+
+.area-maquina {
+    min-width: 0;
+
+    background: var(--branco);
+
+    border: 1px solid var(--borda);
+    border-radius: 7px;
+
+    padding: 19px;
+
+    box-shadow: 0 3px 12px rgba(16, 30, 45, 0.05);
+}
+
+
+.cabecalho-maquina {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--borda);
+}
+
+
+.cabecalho-maquina span {
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: var(--cinza);
+}
+
+
+.cabecalho-maquina h3 {
+    margin-top: 4px;
+
+    font-family: var(--fonte-titulo);
+    font-size: 20px;
+    color: var(--azul-escuro);
+}
+
+
+.indicador-visualizacao {
+    padding: 8px 11px;
+
+    background: var(--azul-escuro);
+    color: var(--amarelo-claro) !important;
+
+    border-radius: 3px;
+
+    font-size: 8px !important;
+}
+
+
+/* =====================================================
+   10. PALCO DA ESCAVADEIRA
+===================================================== */
+
+.palco-maquina {
+    position: relative;
+
+    width: 100%;
+    min-height: 440px;
+
+    margin-top: 12px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #F4F7FA 0%,
+            #E9EEF3 75%,
+            #DDE4EA 100%
+        );
+
+    border: 1px solid #E1E7EC;
+    border-radius: 4px;
+}
+
+
+.grade-fundo {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(rgba(41, 70, 95, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(41, 70, 95, 0.045) 1px, transparent 1px);
+
+    background-size: 30px 30px;
+}
+
+
+.linha-solo {
+    position: absolute;
+
+    width: 100%;
+    height: 2px;
+
+    bottom: 62px;
+
+    background: #8796A4;
+}
+
+
+.desenho-escavadeira {
+    position: absolute;
+
+    width: 100%;
+    max-width: 850px;
+
+    height: auto;
+
+    left: 50%;
+    bottom: 30px;
+
+    transform: translateX(-50%);
+
+    overflow: visible;
+}
+
+
+.identificacao-componente {
+    position: absolute;
+
+    padding: 5px 9px;
+
+    background: var(--azul-escuro);
+    color: var(--amarelo-claro);
+
+    border-radius: 3px;
+
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+
+    pointer-events: none;
+}
+
+
+.identificacao-lanca {
+    top: 12%;
+    left: 31%;
+}
+
+
+.identificacao-braco {
+    top: 8%;
+    left: 13%;
+}
+
+
+.identificacao-cacamba {
+    top: 37%;
+    left: 3%;
+}
+
+
+/* =====================================================
+   11. LEGENDA DA MÁQUINA
+===================================================== */
+
+.legenda-maquina {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid var(--borda);
+}
+
+
+.legenda-maquina span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--cinza);
+}
+
+
+.legenda-ponto {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+
+.legenda-ponto.amarelo {
+    background: var(--amarelo);
+}
+
+
+.legenda-ponto.azul {
+    background: var(--azul-claro);
+}
+
+
+.legenda-ponto.cinza {
+    background: #697580;
+}
+
+
+/* =====================================================
+   12. BOTÕES INFERIORES
+===================================================== */
+
+.controles-inferiores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding-top: 15px;
+}
+
+
+.botao-secundario {
+    padding: 10px 13px;
+
+    background: #F1F4F6;
+    border: 1px solid #D9E0E6;
+    border-radius: 4px;
+
+    color: var(--azul-escuro);
+
+    font-family: var(--fonte-texto);
+    font-size: 10px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+
+.botao-secundario:hover {
+    background: var(--azul-escuro);
+    color: var(--branco);
+    border-color: var(--azul-escuro);
+}
+
+
+/* =====================================================
+   13. PAINEL DE CONTROLES
+===================================================== */
+
+.grupo-controle {
+    padding: 17px 0;
+
+    border-bottom: 1px solid var(--borda);
+}
+
+
+.titulo-controle {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    margin-bottom: 11px;
+}
+
+
+.titulo-controle strong {
+    font-family: var(--fonte-titulo);
+    font-size: 18px;
+    color: var(--azul-escuro);
+}
+
+
+.titulo-controle span {
+    font-size: 9px;
+    color: var(--cinza);
+}
+
+
+.botoes-controle {
+    display: flex;
+    gap: 9px;
+}
+
+
+.botoes-controle button {
+    flex: 1;
+
+    height: 39px;
+
+    background: var(--azul-escuro);
+    border: none;
+    border-radius: 4px;
+
+    color: var(--amarelo-claro);
+
+    font-size: 18px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.botoes-controle button:hover {
+    background: var(--amarelo);
+    color: var(--azul-escuro);
+    transform: translateY(-2px);
+}
+
+
+.botoes-controle button:active {
+    transform: scale(0.96);
+}
+
+
+.botoes-controle button:focus-visible,
+.botao-secundario:focus-visible {
+    outline: 3px solid var(--amarelo);
+    outline-offset: 3px;
+}
+
+
+/* =====================================================
+   14. ORIENTAÇÃO DOS CONTROLES
+===================================================== */
+
+.orientacao-controles {
+    margin-top: 18px;
+    padding: 13px;
+
+    background: #EDF2F6;
+    border-radius: 4px;
+}
+
+
+.orientacao-controles strong {
+    color: var(--azul-escuro);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+.orientacao-controles p {
+    margin-top: 7px;
+
+    color: var(--cinza);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   15. PAINEL DE STATUS
+===================================================== */
+
+.painel-status {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 12px;
+
+    margin-top: 19px;
+}
+
+
+.status-item {
+    background: var(--azul-escuro);
+
+    border-bottom: 3px solid var(--amarelo);
+
+    border-radius: 4px;
+
+    padding: 16px 18px;
+}
+
+
+.status-item span {
+    display: block;
+
+    color: #AAB8C5;
+
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+
+.status-item strong {
+    display: block;
+
+    margin-top: 8px;
+
+    color: var(--branco);
+
+    font-family: var(--fonte-titulo);
+    font-size: 18px;
+}
+
+
+/* =====================================================
+   16. AVISO FINAL
+===================================================== */
+
+.aviso-final {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    margin-top: 20px;
+    padding: 19px;
+
+    background: #FFF7E4;
+
+    border: 1px solid #F0DDAE;
+    border-radius: 5px;
+}
+
+
+.aviso-final-icone {
+    flex-shrink: 0;
+
+    width: 29px;
+    height: 29px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--amarelo);
+    color: var(--azul-escuro);
+
+    border-radius: 50%;
+
+    font-weight: 900;
+}
+
+
+.aviso-final strong {
+    color: #8D650C;
+    font-size: 10px;
+    letter-spacing: 0.7px;
+}
+
+
+.aviso-final p {
+    margin-top: 6px;
+
+    color: #715B2B;
+
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   17. RODAPÉ
+===================================================== */
+
+.rodape-simulador {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    background: var(--azul-escuro);
+    border-top: 4px solid var(--amarelo);
+
+    padding: 25px 30px;
+
+    color: var(--branco);
+}
+
+
+.rodape-simulador div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+
+.rodape-simulador strong {
+    font-family: var(--fonte-titulo);
+    font-size: 17px;
+    letter-spacing: 0.7px;
+}
+
+
+.rodape-simulador span {
+    font-size: 9px;
+    color: #AAB8C5;
+}
+
+
+.rodape-versao {
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+
+/* =====================================================
+   18. RESPONSIVIDADE — TABLETS
+===================================================== */
+
+@media (max-width: 1150px) {
+
+    .layout-simulador {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .painel-controles {
+        grid-column: 1 / -1;
+    }
+
+    .painel-controles .grupo-controle {
+        display: inline-block;
+        width: 24%;
+        vertical-align: top;
+
+        padding: 15px 10px;
+    }
+
+    .orientacao-controles {
+        margin-top: 12px;
+    }
+
+    .palco-maquina {
+        min-height: 400px;
+    }
+
+}
+
+
+/* =====================================================
+   19. RESPONSIVIDADE — TABLETS PEQUENOS
+===================================================== */
+
+@media (max-width: 800px) {
+
+    .topo-conteudo {
+        padding: 15px 20px;
+    }
+
+    .identificacao-simulador {
+        gap: 12px;
+    }
+
+    .status-simulador {
+        display: none;
+    }
+
+    .apresentacao-conteudo {
+        padding: 25px 20px;
+    }
+
+    .area-principal {
+        padding: 20px;
+    }
+
+    .layout-simulador {
+        grid-template-columns: 1fr;
+    }
+
+    .painel-controles {
+        grid-column: auto;
+    }
+
+    .painel-controles .grupo-controle {
+        width: 48%;
+    }
+
+    .painel-status {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =====================================================
+   20. RESPONSIVIDADE — CELULARES
+===================================================== */
+
+@media (max-width: 550px) {
+
+    .topo-conteudo {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .identificacao-simulador {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .marca-texto strong {
+        font-size: 17px;
+    }
+
+    .apresentacao-conteudo h1 {
+        font-size: 32px;
+    }
+
+    .informacoes-simulador {
+        gap: 10px;
+        flex-direction: column;
+    }
+
+    .area-principal {
+        padding: 14px;
+    }
+
+    .painel-superior {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .palco-maquina {
+        min-height: 300px;
+    }
+
+    .desenho-escavadeira {
+        width: 125%;
+        max-width: none;
+        left: 50%;
+    }
+
+    .identificacao-componente {
+        font-size: 7px;
+        padding: 4px 6px;
+    }
+
+    .painel-controles .grupo-controle {
+        width: 100%;
+    }
+
+    .controles-inferiores {
+        flex-direction: column;
+    }
+
+    .botao-secundario {
+        width: 100%;
+    }
+
+    .rodape-simulador {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 22px 18px;
+    }
+
+}
+
+
+/* =====================================================
+   21. ACESSIBILIDADE
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* =====================================================
+   FIM DO ARQUIVO
+===================================================== */
