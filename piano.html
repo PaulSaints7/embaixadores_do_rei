@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Virtual Piano Studio - Um simulador de piano virtual interativo e educativo.">
+
+    <meta name="theme-color" content="#102B49">
+
+    <title>Virtual Piano Studio | Piano Virtual</title>
+
+    <!-- Ícone -->
+    <link rel="icon" href="imagens/favicon.png">
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="css/piano.css">
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         CABEÇALHO
+    ====================================== -->
+
+    <header class="cabecalho">
+
+        <div class="logo-container">
+
+            <div class="logo-icon">
+                🎹
+            </div>
+
+            <div class="logo-texto">
+                <h1>Virtual Piano <span>Studio</span></h1>
+                <p>Seu laboratório musical interativo</p>
+            </div>
+
+        </div>
+
+        <div class="cabecalho-info">
+
+            <span class="status-indicador"></span>
+
+            <span class="status-texto">
+                Sistema pronto
+            </span>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================
+         CONTEÚDO PRINCIPAL
+    ====================================== -->
+
+    <main class="container-principal">
+
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="apresentacao">
+
+            <div class="apresentacao-texto">
+
+                <span class="etiqueta">
+                    ESTÚDIO MUSICAL DIGITAL
+                </span>
+
+                <h2>
+                    Descubra a música.
+                    <span>Toque sua inspiração.</span>
+                </h2>
+
+                <p>
+                    Explore o universo musical através de um piano
+                    virtual interativo. Aprenda notas, experimente
+                    acordes e crie suas próprias melodias.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PAINEL DE CONTROLE
+        ====================================== -->
+
+        <section class="painel-controles">
+
+            <div class="painel-titulo">
+
+                <h3>Configurações do instrumento</h3>
+
+                <span class="instrumento-status">
+                    ● Pronto para tocar
+                </span>
+
+            </div>
+
+
+            <div class="controles-grid">
+
+
+                <!-- TIMBRE -->
+
+                <div class="controle-grupo">
+
+                    <label for="seletor-timbre">
+                        Timbre
+                    </label>
+
+                    <select id="seletor-timbre">
+
+                        <option value="piano">
+                            Piano acústico
+                        </option>
+
+                        <option value="eletrico">
+                            Piano elétrico
+                        </option>
+
+                        <option value="orgao">
+                            Órgão
+                        </option>
+
+                        <option value="senoidal">
+                            Som suave
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- VOLUME -->
+
+                <div class="controle-grupo volume-grupo">
+
+                    <label for="controle-volume">
+                        Volume
+                        <span id="valor-volume">70%</span>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="controle-volume"
+                        min="0"
+                        max="100"
+                        value="70"
+                    >
+
+                </div>
+
+
+                <!-- OITAVA -->
+
+                <div class="controle-grupo">
+
+                    <label for="seletor-oitava">
+                        Região do teclado
+                    </label>
+
+                    <select id="seletor-oitava">
+
+                        <option value="0">
+                            Região central
+                        </option>
+
+                        <option value="-1">
+                            Uma oitava abaixo
+                        </option>
+
+                        <option value="1">
+                            Uma oitava acima
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- IDENTIFICAÇÃO -->
+
+                <div class="controle-grupo">
+
+                    <label for="mostrar-notas">
+                        Identificação das notas
+                    </label>
+
+                    <select id="mostrar-notas">
+
+                        <option value="sim">
+                            Mostrar notas
+                        </option>
+
+                        <option value="nao">
+                            Ocultar notas
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ÁREA DE EXECUÇÃO
+        ====================================== -->
+
+        <section class="area-instrumento">
+
+            <div class="instrumento-cabecalho">
+
+                <div>
+
+                    <span class="subtitulo">
+                        INSTRUMENTO VIRTUAL
+                    </span>
+
+                    <h3>Meu Piano</h3>
+
+                </div>
+
+                <div class="nota-atual">
+
+                    <span>NOTA ATUAL</span>
+
+                    <strong id="nota-atual">
+                        --
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- DISPLAY MUSICAL -->
+
+            <div class="display-musical">
+
+                <div class="display-info">
+
+                    <span>EXECUÇÃO MUSICAL</span>
+
+                    <strong id="display-nota">
+                        Aguardando execução...
+                    </strong>
+
+                </div>
+
+                <div class="display-frequencia">
+
+                    <span>FREQUÊNCIA</span>
+
+                    <strong id="display-frequencia">
+                        0 Hz
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- TECLADO -->
+
+            <div class="teclado-container">
+
+                <div
+                    id="teclado-piano"
+                    class="teclado-piano"
+                    aria-label="Teclado de piano virtual"
+                >
+
+                    <!-- As teclas serão geradas pelo JavaScript -->
+
+                </div>
+
+            </div>
+
+
+            <!-- INSTRUÇÕES -->
+
+            <div class="instrucoes-teclado">
+
+                <p>
+                    <span>🖱️</span>
+                    Clique nas teclas para tocar.
+                </p>
+
+                <p>
+                    <span>⌨️</span>
+                    Utilize também o teclado do computador.
+                </p>
+
+                <p>
+                    <span>📱</span>
+                    Compatível com telas sensíveis ao toque.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             GRAVAÇÃO
+        ====================================== -->
+
+        <section class="painel-gravacao">
+
+            <div class="secao-cabecalho">
+
+                <div>
+
+                    <span class="subtitulo">
+                        CRIAÇÃO MUSICAL
+                    </span>
+
+                    <h3>Grave sua melodia</h3>
+
+                </div>
+
+                <span id="status-gravacao" class="status-gravacao">
+                    Aguardando
+                </span>
+
+            </div>
+
+
+            <div class="gravacao-controles">
+
+                <button
+                    id="btn-gravar"
+                    class="botao botao-gravar"
+                    type="button"
+                >
+                    ● Gravar
+                </button>
+
+                <button
+                    id="btn-parar"
+                    class="botao botao-secundario"
+                    type="button"
+                    disabled
+                >
+                    ■ Parar
+                </button>
+
+                <button
+                    id="btn-reproduzir"
+                    class="botao botao-principal"
+                    type="button"
+                    disabled
+                >
+                    ▶ Reproduzir
+                </button>
+
+                <button
+                    id="btn-limpar"
+                    class="botao botao-secundario"
+                    type="button"
+                    disabled
+                >
+                    ✕ Limpar
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             METRÔNOMO
+        ====================================== -->
+
+        <section class="painel-metronomo">
+
+            <div class="secao-cabecalho">
+
+                <div>
+
+                    <span class="subtitulo">
+                        RITMO E TEMPO
+                    </span>
+
+                    <h3>Metrônomo</h3>
+
+                </div>
+
+                <div class="indicador-batida" id="indicador-batida">
+                    ●
+                </div>
+
+            </div>
+
+
+            <div class="metronomo-conteudo">
+
+                <div class="bpm-display">
+
+                    <strong id="valor-bpm">
+                        120
+                    </strong>
+
+                    <span>BPM</span>
+
+                </div>
+
+
+                <div class="metronomo-ajuste">
+
+                    <label for="controle-bpm">
+                        Velocidade
+                    </label>
+
+                    <input
+                        type="range"
+                        id="controle-bpm"
+                        min="40"
+                        max="240"
+                        value="120"
+                    >
+
+                    <div class="bpm-limites">
+
+                        <span>40 BPM</span>
+
+                        <span>240 BPM</span>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="btn-metronomo"
+                    class="botao botao-principal"
+                    type="button"
+                >
+                    ▶ Iniciar metrônomo
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ÁREA DIDÁTICA
+        ====================================== -->
+
+        <section class="area-didatica">
+
+            <div class="secao-cabecalho">
+
+                <div>
+
+                    <span class="subtitulo">
+                        APRENDIZAGEM MUSICAL
+                    </span>
+
+                    <h3>Explore a teoria musical</h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="didatica-grid">
+
+
+                <!-- NOTAS -->
+
+                <article class="card-didatico">
+
+                    <div class="card-icone">
+                        🎼
+                    </div>
+
+                    <h4>Notas musicais</h4>
+
+                    <p>
+                        Conheça as sete notas naturais e suas
+                        alterações musicais.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="link-didatico"
+                        id="btn-notas"
+                    >
+                        Explorar notas →
+                    </button>
+
+                </article>
+
+
+                <!-- ACORDES -->
+
+                <article class="card-didatico">
+
+                    <div class="card-icone">
+                        🎹
+                    </div>
+
+                    <h4>Acordes</h4>
+
+                    <p>
+                        Descubra como combinar notas para
+                        construir acordes.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="link-didatico"
+                        id="btn-acordes"
+                    >
+                        Explorar acordes →
+                    </button>
+
+                </article>
+
+
+                <!-- ESCALAS -->
+
+                <article class="card-didatico">
+
+                    <div class="card-icone">
+                        🎵
+                    </div>
+
+                    <h4>Escalas musicais</h4>
+
+                    <p>
+                        Aprenda escalas maiores, menores
+                        e suas aplicações.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="link-didatico"
+                        id="btn-escalas"
+                    >
+                        Explorar escalas →
+                    </button>
+
+                </article>
+
+
+                <!-- APRENDIZAGEM -->
+
+                <article class="card-didatico">
+
+                    <div class="card-icone">
+                        📚
+                    </div>
+
+                    <h4>Modo aprendizagem</h4>
+
+                    <p>
+                        Pratique identificação de notas e
+                        desenvolva sua percepção musical.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="link-didatico"
+                        id="btn-aprendizagem"
+                    >
+                        Começar a aprender →
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             MODAL DIDÁTICO
+        ====================================== -->
+
+        <div
+            id="modal-didatico"
+            class="modal-didatico"
+            aria-hidden="true"
+        >
+
+            <div class="modal-conteudo">
+
+                <button
+                    type="button"
+                    id="fechar-modal"
+                    class="fechar-modal"
+                    aria-label="Fechar"
+                >
+                    ×
+                </button>
+
+                <div id="conteudo-modal">
+
+                    <!-- Conteúdo gerado pelo JavaScript -->
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- =====================================
+         RODAPÉ
+    ====================================== -->
+
+    <footer class="rodape">
+
+        <div class="rodape-logo">
+            🎹 Virtual Piano Studio
+        </div>
+
+        <p>
+            Um espaço para aprender, experimentar e criar música.
+        </p>
+
+        <span>
+            Desenvolvido com HTML, CSS e JavaScript.
+        </span>
+
+    </footer>
+
+
+    <!-- =====================================
+         ARQUIVOS JAVASCRIPT
+    ====================================== -->
+
+    <script src="js/audio.js"></script>
+
+    <script src="js/gravacao.js"></script>
+
+    <script src="js/teoria.js"></script>
+
+    <script src="js/piano.js"></script>
+
+
+</body>
+
+</html>
