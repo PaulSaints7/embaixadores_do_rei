@@ -1,0 +1,821 @@
+/* ==========================================================
+   BIBLOS
+   SISTEMA DE QUESTIONÁRIOS
+========================================================== */
+
+
+/* ==========================================================
+   01. ÁREA DE AVALIAÇÕES
+========================================================== */
+
+.avaliacoes-livro {
+
+    padding-top: 65px;
+
+    padding-bottom: 65px;
+
+    border-top: 3px solid var(--preto);
+
+}
+
+
+.grade-quizzes {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+
+}
+
+
+/* ==========================================================
+   02. CARTÕES DOS QUESTIONÁRIOS
+========================================================== */
+
+.cartao-quiz {
+
+    background: var(--branco);
+
+    border: 4px solid var(--preto);
+
+    box-shadow: var(--sombra-forte);
+
+    overflow: hidden;
+
+    transition: var(--transicao);
+
+}
+
+
+.cartao-quiz:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow: 8px 10px 0 var(--preto);
+
+}
+
+
+.quiz-identificacao {
+
+    padding: 17px 20px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    background: var(--azul-marinho);
+
+    border-bottom: 3px solid var(--preto);
+
+}
+
+
+.quiz-numero {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 27px;
+
+    font-weight: 800;
+
+    color: var(--dourado);
+
+}
+
+
+.quiz-etiqueta {
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    color: var(--branco);
+
+}
+
+
+.quiz-corpo {
+
+    padding: 30px 25px;
+
+}
+
+
+.quiz-corpo h3 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 27px;
+
+    color: var(--azul-marinho);
+
+    margin-bottom: 15px;
+
+}
+
+
+.quiz-corpo > p {
+
+    min-height: 85px;
+
+    font-size: 12px;
+
+    color: var(--cinza);
+
+}
+
+
+.quiz-detalhes {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin: 25px 0;
+
+    padding: 13px 0;
+
+    border-top: 2px solid var(--preto);
+
+    border-bottom: 2px solid var(--preto);
+
+}
+
+
+.quiz-detalhes span {
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    color: var(--dourado-escuro);
+
+}
+
+
+/* ==========================================================
+   03. IDENTIFICAÇÃO DOS NÍVEIS
+========================================================== */
+
+.quiz-facil {
+
+    border-top: 9px solid #3A9D65;
+
+}
+
+
+.quiz-intermediario {
+
+    border-top: 9px solid var(--dourado);
+
+}
+
+
+.quiz-dificil {
+
+    border-top: 9px solid var(--azul-marinho);
+
+}
+
+
+/* ==========================================================
+   04. BOTÕES DOS QUESTIONÁRIOS
+========================================================== */
+
+.botao-quiz {
+
+    width: 100%;
+
+    padding: 15px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    background: var(--azul-marinho);
+
+    color: var(--branco);
+
+    border: 3px solid var(--preto);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    transition: var(--transicao);
+
+}
+
+
+.botao-quiz:hover {
+
+    background: var(--dourado);
+
+    color: var(--preto);
+
+}
+
+
+.botao-quiz span {
+
+    font-size: 20px;
+
+}
+
+
+.botao-quiz:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+}
+
+
+/* ==========================================================
+   05. ÁREA DO QUESTIONÁRIO
+========================================================== */
+
+.area-questionario {
+
+    max-width: 1000px;
+
+    margin: 50px auto;
+
+    padding: 40px;
+
+    background: var(--branco);
+
+    border: 4px solid var(--preto);
+
+    box-shadow: 7px 7px 0 var(--preto);
+
+}
+
+
+.questionario-cabecalho {
+
+    padding-bottom: 25px;
+
+    border-bottom: 3px solid var(--preto);
+
+}
+
+
+.questionario-cabecalho > span {
+
+    display: inline-block;
+
+    padding: 7px 13px;
+
+    background: var(--dourado);
+
+    border: 2px solid var(--preto);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+}
+
+
+.questionario-cabecalho h2 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 30px;
+
+    color: var(--azul-marinho);
+
+    margin: 15px 0 8px;
+
+}
+
+
+.questionario-cabecalho p {
+
+    font-size: 13px;
+
+    color: var(--cinza);
+
+}
+
+
+/* ==========================================================
+   06. PROGRESSO DAS QUESTÕES
+========================================================== */
+
+.quiz-progresso {
+
+    margin: 30px 0;
+
+}
+
+
+.quiz-progresso-texto {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 12px;
+
+}
+
+
+.quiz-progresso-texto span {
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    color: var(--azul-marinho);
+
+}
+
+
+.quiz-barra {
+
+    height: 17px;
+
+    background: var(--cinza-claro);
+
+    border: 2px solid var(--preto);
+
+    overflow: hidden;
+
+}
+
+
+#quiz-barra-preenchimento {
+
+    width: 0%;
+
+    height: 100%;
+
+    background: var(--dourado);
+
+    transition: width 0.4s ease;
+
+}
+
+
+/* ==========================================================
+   07. PERGUNTAS
+========================================================== */
+
+.quiz-pergunta {
+
+    padding: 25px;
+
+    background: var(--azul-celeste-suave);
+
+    border: 3px solid var(--preto);
+
+    box-shadow: var(--sombra-media);
+
+}
+
+
+.quiz-pergunta > span {
+
+    display: inline-block;
+
+    margin-bottom: 15px;
+
+    color: var(--dourado-escuro);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+}
+
+
+.quiz-pergunta h3 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 21px;
+
+    line-height: 1.6;
+
+    color: var(--azul-marinho);
+
+}
+
+
+/* ==========================================================
+   08. ALTERNATIVAS
+========================================================== */
+
+.quiz-alternativas {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 15px;
+
+    margin: 30px 0;
+
+}
+
+
+.quiz-alternativa {
+
+    min-height: 75px;
+
+    padding: 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    background: var(--branco);
+
+    border: 2px solid var(--preto);
+
+    box-shadow: 2px 2px 0 var(--preto);
+
+    text-align: left;
+
+    transition: var(--transicao);
+
+}
+
+
+.quiz-alternativa:hover {
+
+    background: var(--azul-celeste-claro);
+
+    transform: translateY(-2px);
+
+}
+
+
+.quiz-alternativa:focus-visible {
+
+    outline: 3px solid var(--dourado);
+
+    outline-offset: 3px;
+
+}
+
+
+.quiz-alternativa .alternativa-letra {
+
+    width: 32px;
+
+    height: 32px;
+
+    min-width: 32px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: var(--azul-marinho);
+
+    color: var(--dourado);
+
+    border: 2px solid var(--preto);
+
+    font-weight: 800;
+
+}
+
+
+.quiz-alternativa .alternativa-texto {
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    color: var(--azul-marinho);
+
+}
+
+
+/* ALTERNATIVA SELECIONADA */
+
+.quiz-alternativa.selecionada {
+
+    background: var(--dourado-claro);
+
+    border: 3px solid var(--preto);
+
+    box-shadow: 3px 3px 0 var(--preto);
+
+}
+
+
+/* RESPOSTA CORRETA */
+
+.quiz-alternativa.correta {
+
+    background: #D8F0DF;
+
+    border: 3px solid #267B4A;
+
+}
+
+
+/* RESPOSTA INCORRETA */
+
+.quiz-alternativa.incorreta {
+
+    background: #F9DCDC;
+
+    border: 3px solid #A52A2A;
+
+}
+
+
+/* ==========================================================
+   09. AÇÕES
+========================================================== */
+
+.quiz-acoes {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    margin-top: 25px;
+
+}
+
+
+#quiz-proxima {
+
+    padding: 15px 25px;
+
+    background: var(--azul-marinho);
+
+    border: 3px solid var(--preto);
+
+    box-shadow: var(--sombra-media);
+
+    color: var(--branco);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    transition: var(--transicao);
+
+}
+
+
+#quiz-proxima:hover:not(:disabled) {
+
+    background: var(--dourado);
+
+    color: var(--preto);
+
+}
+
+
+#quiz-proxima:disabled {
+
+    opacity: 0.4;
+
+    cursor: not-allowed;
+
+}
+
+
+/* ==========================================================
+   10. RESULTADO
+========================================================== */
+
+.quiz-resultado {
+
+    margin-top: 35px;
+
+    padding: 35px;
+
+    background: var(--azul-celeste);
+
+    border: 4px solid var(--preto);
+
+    box-shadow: var(--sombra-forte);
+
+    text-align: center;
+
+}
+
+
+.quiz-resultado > span {
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    color: var(--azul-marinho);
+
+}
+
+
+.quiz-resultado > strong {
+
+    display: block;
+
+    margin: 15px 0;
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 55px;
+
+    color: var(--azul-marinho);
+
+    text-shadow: 2px 2px 0 var(--branco);
+
+}
+
+
+.quiz-resultado p {
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: var(--azul-marinho);
+
+    margin-bottom: 25px;
+
+}
+
+
+#quiz-reiniciar {
+
+    padding: 14px 25px;
+
+    background: var(--dourado);
+
+    border: 3px solid var(--preto);
+
+    box-shadow: var(--sombra-media);
+
+    color: var(--preto);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    transition: var(--transicao);
+
+}
+
+
+#quiz-reiniciar:hover {
+
+    background: var(--azul-marinho);
+
+    color: var(--branco);
+
+}
+
+
+/* ==========================================================
+   11. RESPONSIVIDADE DOS QUESTIONÁRIOS
+========================================================== */
+
+@media (max-width: 900px) {
+
+    .grade-quizzes {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .grade-quizzes {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .quiz-corpo > p {
+
+        min-height: auto;
+
+    }
+
+
+    .area-questionario {
+
+        margin: 35px 15px;
+
+        padding: 22px 16px;
+
+    }
+
+
+    .questionario-cabecalho h2 {
+
+        font-size: 24px;
+
+    }
+
+
+    .quiz-pergunta {
+
+        padding: 20px 15px;
+
+    }
+
+
+    .quiz-pergunta h3 {
+
+        font-size: 17px;
+
+    }
+
+
+    .quiz-alternativas {
+
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+
+    }
+
+
+    .quiz-alternativa {
+
+        min-height: 65px;
+
+        padding: 13px;
+
+    }
+
+
+    .quiz-resultado {
+
+        padding: 25px 15px;
+
+    }
+
+
+    .quiz-resultado > strong {
+
+        font-size: 45px;
+
+    }
+
+
+    .quiz-acoes {
+
+        justify-content: stretch;
+
+    }
+
+
+    #quiz-proxima {
+
+        width: 100%;
+
+    }
+
+}
+
+
+/* ==========================================================
+   FIM DO SISTEMA DE QUESTIONÁRIOS
+========================================================== */

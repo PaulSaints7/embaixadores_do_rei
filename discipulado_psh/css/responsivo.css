@@ -1,0 +1,746 @@
+/* ==========================================================
+   BIBLOS
+   RESPONSIVIDADE GERAL
+========================================================== */
+
+
+/* ==========================================================
+   01. TABLETS E NOTEBOOKS
+========================================================== */
+
+@media (max-width: 1100px) {
+
+    .cabecalho-conteudo {
+
+        padding: 15px 20px;
+
+        flex-wrap: wrap;
+
+    }
+
+
+    .menu-principal {
+
+        gap: 15px;
+
+    }
+
+
+    .grade-livros {
+
+        grid-template-columns: repeat(3, 1fr);
+
+    }
+
+
+    .grade-informacoes {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+
+    .testamento-apresentacao,
+    .livro-apresentacao {
+
+        margin-left: 25px;
+
+        margin-right: 25px;
+
+    }
+
+
+    .progresso-testamento {
+
+        margin-left: 25px;
+
+        margin-right: 25px;
+
+    }
+
+
+    .orientacao-estudo {
+
+        margin-left: 25px;
+
+        margin-right: 25px;
+
+    }
+
+
+    .navegacao-entre-livros,
+    .navegacao-testamentos {
+
+        margin-left: 25px;
+
+        margin-right: 25px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   02. TABLETS
+========================================================== */
+
+@media (max-width: 850px) {
+
+    .cabecalho-conteudo {
+
+        justify-content: center;
+
+    }
+
+
+    .menu-principal {
+
+        order: 3;
+
+        width: 100%;
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+    }
+
+
+    .apresentacao {
+
+        padding: 55px 35px;
+
+        gap: 35px;
+
+    }
+
+
+    .apresentacao-referencia {
+
+        min-width: 230px;
+
+        padding: 25px;
+
+    }
+
+
+    .testamentos {
+
+        gap: 20px;
+
+    }
+
+
+    .cartao-conteudo {
+
+        padding: 25px;
+
+    }
+
+
+    .niveis {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+
+    .grade-livros {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+
+    .testamento-apresentacao,
+    .livro-apresentacao {
+
+        padding: 35px;
+
+    }
+
+
+    .livro-referencia {
+
+        min-width: 200px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   03. CELULARES
+========================================================== */
+
+@media (max-width: 600px) {
+
+
+    /* CABEÇALHO */
+
+    .cabecalho-conteudo {
+
+        padding: 15px;
+
+        gap: 15px;
+
+    }
+
+
+    .marca-simbolo {
+
+        width: 45px;
+
+        height: 45px;
+
+    }
+
+
+    .marca-simbolo span {
+
+        font-size: 26px;
+
+    }
+
+
+    .marca-texto h1 {
+
+        font-size: 21px;
+
+    }
+
+
+    .marca-texto span {
+
+        font-size: 8px;
+
+    }
+
+
+    .cabecalho-identificacao {
+
+        display: none;
+
+    }
+
+
+    .menu-principal {
+
+        gap: 12px;
+
+    }
+
+
+    .menu-link {
+
+        font-size: 10px;
+
+    }
+
+
+    /* APRESENTAÇÃO */
+
+    .apresentacao {
+
+        min-height: auto;
+
+        padding: 55px 22px;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 35px;
+
+    }
+
+
+    .apresentacao h2 {
+
+        font-size: 36px;
+
+    }
+
+
+    .apresentacao-conteudo > p {
+
+        font-size: 13px;
+
+    }
+
+
+    .apresentacao-referencia {
+
+        width: 100%;
+
+        min-width: 0;
+
+    }
+
+
+    /* ESTATÍSTICAS */
+
+    .estatisticas {
+
+        margin: 0 12px;
+
+        padding: 22px 10px;
+
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 20px 0;
+
+    }
+
+
+    .estatistica {
+
+        padding: 10px;
+
+    }
+
+
+    .estatistica:nth-child(2) {
+
+        border-right: none;
+
+    }
+
+
+    .estatistica:nth-child(3),
+    .estatistica:nth-child(4) {
+
+        border-top: 2px solid var(--preto);
+
+        padding-top: 20px;
+
+    }
+
+
+    .estatistica strong {
+
+        font-size: 30px;
+
+    }
+
+
+    .estatistica span {
+
+        font-size: 8px;
+
+        text-align: center;
+
+    }
+
+
+    /* SEÇÕES */
+
+    .escrituras,
+    .metodologia {
+
+        padding: 60px 18px;
+
+    }
+
+
+    .secao-cabecalho h2,
+    .metodologia-cabecalho h2 {
+
+        font-size: 27px;
+
+    }
+
+
+    /* TESTAMENTOS */
+
+    .testamentos {
+
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+
+    }
+
+
+    .cartao-conteudo {
+
+        padding: 25px 20px;
+
+    }
+
+
+    .cartao-conteudo h3 {
+
+        font-size: 21px;
+
+    }
+
+
+    /* NÍVEIS */
+
+    .niveis {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    /* RODAPÉ */
+
+    .rodape-conteudo {
+
+        padding: 35px 20px;
+
+    }
+
+
+    .rodape-final {
+
+        flex-direction: column;
+
+        align-items: center;
+
+    }
+
+
+    /* NAVEGAÇÃO */
+
+    .navegacao-livro {
+
+        padding: 20px 15px;
+
+        flex-wrap: wrap;
+
+        font-size: 10px;
+
+    }
+
+
+    /* TESTAMENTO */
+
+    .testamento-apresentacao {
+
+        margin: 10px 15px 30px;
+
+        padding: 30px 20px;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+
+    .testamento-apresentacao h2 {
+
+        font-size: 32px;
+
+    }
+
+
+    .testamento-emblema {
+
+        min-height: 150px;
+
+        min-width: 100%;
+
+    }
+
+
+    .testamento-emblema > span:first-child {
+
+        font-size: 50px;
+
+    }
+
+
+    .testamento-estatisticas {
+
+        gap: 20px;
+
+        justify-content: space-between;
+
+    }
+
+
+    .testamento-estatisticas strong {
+
+        font-size: 25px;
+
+    }
+
+
+    .testamento-estatisticas span {
+
+        font-size: 8px;
+
+    }
+
+
+    /* PROGRESSO */
+
+    .progresso-testamento {
+
+        margin: 35px 15px;
+
+        padding: 20px;
+
+    }
+
+
+    .progresso-testamento-cabecalho h3 {
+
+        font-size: 15px;
+
+    }
+
+
+    /* CATEGORIAS */
+
+    .categorias-testamento {
+
+        padding: 20px 15px;
+
+    }
+
+
+    .categoria-cabecalho {
+
+        padding: 17px;
+
+    }
+
+
+    .categoria-cabecalho h3 {
+
+        font-size: 15px;
+
+    }
+
+
+    .grade-livros {
+
+        padding: 15px;
+
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 10px;
+
+    }
+
+
+    .cartao-livro {
+
+        min-height: 90px;
+
+        padding: 12px;
+
+    }
+
+
+    .cartao-livro strong {
+
+        font-size: 12px;
+
+    }
+
+
+    /* ORIENTAÇÃO */
+
+    .orientacao-estudo {
+
+        margin: 40px 15px;
+
+        padding: 30px 18px;
+
+    }
+
+
+    .orientacao-conteudo h2 {
+
+        font-size: 25px;
+
+    }
+
+
+    /* LIVRO */
+
+    .livro-apresentacao {
+
+        margin: 10px 15px 40px;
+
+        padding: 30px 20px;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+
+    .livro-identificacao h2 {
+
+        font-size: 36px;
+
+    }
+
+
+    .livro-informacoes {
+
+        gap: 15px;
+
+        justify-content: space-between;
+
+    }
+
+
+    .livro-info {
+
+        padding-right: 10px;
+
+    }
+
+
+    .livro-info span {
+
+        font-size: 8px;
+
+    }
+
+
+    .livro-info strong {
+
+        font-size: 15px;
+
+    }
+
+
+    .livro-referencia {
+
+        min-width: 100%;
+
+    }
+
+
+    /* ESTUDO */
+
+    .estudo-livro,
+    .avaliacoes-livro {
+
+        padding: 25px 15px;
+
+    }
+
+
+    .grade-informacoes {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .texto-biblico,
+    .estrutura-biblica,
+    .temas-biblicos,
+    .referencias-biblicas {
+
+        padding: 22px 18px;
+
+    }
+
+
+    /* NAVEGAÇÃO FINAL */
+
+    .navegacao-entre-livros {
+
+        margin: 35px 15px;
+
+        padding: 18px;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        text-align: center;
+
+    }
+
+
+    .navegacao-testamentos {
+
+        margin: 35px 15px;
+
+        padding: 18px;
+
+        flex-direction: column;
+
+        text-align: center;
+
+    }
+
+
+}
+
+
+/* ==========================================================
+   04. CELULARES PEQUENOS
+========================================================== */
+
+@media (max-width: 380px) {
+
+
+    .apresentacao h2 {
+
+        font-size: 30px;
+
+    }
+
+
+    .menu-principal {
+
+        gap: 8px;
+
+    }
+
+
+    .menu-link {
+
+        font-size: 9px;
+
+    }
+
+
+    .grade-livros {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .testamento-estatisticas {
+
+        gap: 12px;
+
+    }
+
+
+    .testamento-estatisticas strong {
+
+        font-size: 22px;
+
+    }
+
+
+    .livro-identificacao h2 {
+
+        font-size: 30px;
+
+    }
+
+
+}
+
+
+/* ==========================================================
+   FIM DA RESPONSIVIDADE
+========================================================== */

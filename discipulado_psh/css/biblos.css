@@ -1,0 +1,2353 @@
+/* ==========================================================
+   BIBLOS
+   PROJETO DE DISCIPULADO BÍBLICO
+
+   IDENTIDADE VISUAL PRINCIPAL
+========================================================== */
+
+
+/* ==========================================================
+   01. VARIÁVEIS E PALETA
+========================================================== */
+
+:root {
+
+    /* AZUIS */
+
+    --azul-celeste: #78BDE8;
+    --azul-celeste-claro: #B9DDF4;
+    --azul-celeste-suave: #E5F3FC;
+
+    --azul-marinho: #102B49;
+    --azul-marinho-medio: #183D61;
+    --azul-marinho-claro: #294F70;
+
+
+    /* DOURADOS */
+
+    --dourado: #D6AD45;
+    --dourado-claro: #E8CB7D;
+    --dourado-escuro: #A98024;
+
+
+    /* NEUTROS */
+
+    --preto: #000000;
+    --branco: #FFFFFF;
+
+    --cinza: #65717D;
+    --cinza-claro: #EDF1F4;
+
+
+    /* FUNDOS */
+
+    --fundo-principal: #EAF5FC;
+    --fundo-painel: #FFFFFF;
+
+
+    /* BORDAS */
+
+    --borda-forte: 3px solid #000000;
+    --borda-media: 2px solid #000000;
+
+
+    /* SOMBRAS */
+
+    --sombra-forte: 5px 5px 0px #000000;
+    --sombra-media: 3px 3px 0px #000000;
+
+
+    /* FONTES */
+
+    --fonte-titulo: 'Cinzel', serif;
+    --fonte-texto: 'Open Sans', sans-serif;
+
+
+    /* TRANSIÇÕES */
+
+    --transicao: 0.3s ease;
+
+}
+
+
+/* ==========================================================
+   02. RESET
+========================================================== */
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+    scroll-padding-top: 100px;
+
+}
+
+
+body {
+
+    font-family: var(--fonte-texto);
+
+    background: var(--fundo-principal);
+
+    color: var(--azul-marinho);
+
+    line-height: 1.7;
+
+    min-height: 100vh;
+
+}
+
+
+button,
+input,
+select {
+
+    font: inherit;
+
+}
+
+
+button {
+
+    cursor: pointer;
+
+}
+
+
+a {
+
+    text-decoration: none;
+
+    color: inherit;
+
+}
+
+
+img {
+
+    max-width: 100%;
+
+    display: block;
+
+}
+
+
+/* ==========================================================
+   03. CABEÇALHO INSTITUCIONAL
+========================================================== */
+
+.cabecalho {
+
+    width: 100%;
+
+    background: var(--azul-marinho);
+
+    border-bottom: 5px solid var(--preto);
+
+    position: relative;
+
+    z-index: 100;
+
+}
+
+
+.cabecalho-conteudo {
+
+    max-width: 1400px;
+
+    margin: auto;
+
+    padding: 15px 35px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 25px;
+
+}
+
+
+/* MARCA */
+
+.marca {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    flex-shrink: 0;
+
+}
+
+
+.marca-simbolo {
+
+    width: 55px;
+
+    height: 55px;
+
+    background: var(--dourado);
+
+    border: 3px solid var(--preto);
+
+    box-shadow: 3px 3px 0 var(--preto);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+.marca-simbolo span {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 32px;
+
+    font-weight: 800;
+
+    color: var(--azul-marinho);
+
+}
+
+
+.marca-texto h1 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    color: var(--dourado);
+
+    line-height: 1.2;
+
+}
+
+
+.marca-texto span {
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    color: var(--branco);
+
+}
+
+
+/* MENU */
+
+.menu-principal {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 25px;
+
+}
+
+
+.menu-link {
+
+    color: var(--branco);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    transition: var(--transicao);
+
+    padding: 8px 0;
+
+    border-bottom: 2px solid transparent;
+
+}
+
+
+.menu-link:hover,
+.menu-link.ativo {
+
+    color: var(--dourado);
+
+    border-bottom-color: var(--dourado);
+
+}
+
+
+/* IDENTIFICAÇÃO */
+
+.cabecalho-identificacao {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+
+.identificacao-texto {
+
+    color: var(--dourado-claro);
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+}
+
+
+.identificacao-divisor {
+
+    height: 20px;
+
+    width: 2px;
+
+    background: var(--dourado);
+
+}
+
+
+/* ==========================================================
+   04. APRESENTAÇÃO PRINCIPAL
+========================================================== */
+
+.apresentacao {
+
+    max-width: 1400px;
+
+    min-height: 480px;
+
+    margin: auto;
+
+    padding: 75px 60px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 60px;
+
+    background: var(--azul-celeste);
+
+    border-bottom: var(--borda-forte);
+
+}
+
+
+.apresentacao-conteudo {
+
+    max-width: 720px;
+
+}
+
+
+.apresentacao-etiqueta {
+
+    display: inline-block;
+
+    background: var(--azul-marinho);
+
+    color: var(--dourado);
+
+    padding: 8px 16px;
+
+    border: var(--borda-forte);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.apresentacao h2 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: clamp(35px, 5vw, 65px);
+
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    color: var(--azul-marinho);
+
+    text-shadow: 2px 2px 0 var(--branco);
+
+}
+
+
+.apresentacao h2 span {
+
+    display: block;
+
+    color: var(--branco);
+
+    -webkit-text-stroke: 1.5px var(--preto);
+
+    text-shadow: 3px 3px 0 var(--preto);
+
+}
+
+
+.apresentacao-conteudo > p {
+
+    max-width: 580px;
+
+    margin: 25px 0 30px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    color: var(--azul-marinho);
+
+}
+
+
+.botao-principal {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 15px 25px;
+
+    background: var(--dourado);
+
+    border: var(--borda-forte);
+
+    box-shadow: var(--sombra-forte);
+
+    color: var(--preto);
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    transition: var(--transicao);
+
+}
+
+
+.botao-principal:hover {
+
+    transform: translate(-3px, -3px);
+
+    box-shadow: 8px 8px 0 var(--preto);
+
+}
+
+
+.botao-principal span {
+
+    font-size: 20px;
+
+}
+
+
+/* REFERÊNCIA */
+
+.apresentacao-referencia {
+
+    width: 310px;
+
+    min-width: 270px;
+
+    padding: 35px;
+
+    background: var(--azul-marinho);
+
+    border: 4px solid var(--preto);
+
+    box-shadow: 8px 8px 0 var(--preto);
+
+    color: var(--branco);
+
+    text-align: center;
+
+}
+
+
+.referencia-simbolo {
+
+    color: var(--dourado);
+
+    font-size: 40px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.apresentacao-referencia p {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 18px;
+
+    line-height: 1.8;
+
+}
+
+
+.apresentacao-referencia > span {
+
+    display: block;
+
+    color: var(--dourado);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    margin-top: 20px;
+
+}
+
+
+/* ==========================================================
+   05. ESTATÍSTICAS
+========================================================== */
+
+.estatisticas {
+
+    max-width: 1200px;
+
+    margin: -1px auto 0;
+
+    padding: 35px 25px;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    background: var(--branco);
+
+    border: var(--borda-forte);
+
+    box-shadow: var(--sombra-forte);
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+.estatistica {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-right: 2px solid var(--preto);
+
+}
+
+
+.estatistica:last-child {
+
+    border-right: none;
+
+}
+
+
+.estatistica strong {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 38px;
+
+    color: var(--azul-marinho);
+
+}
+
+
+.estatistica span {
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    color: var(--dourado-escuro);
+
+}
+
+
+/* ==========================================================
+   06. SEÇÕES
+========================================================== */
+
+.escrituras,
+.metodologia {
+
+    max-width: 1300px;
+
+    margin: auto;
+
+    padding: 85px 35px;
+
+}
+
+
+.secao-cabecalho,
+.metodologia-cabecalho {
+
+    text-align: center;
+
+    max-width: 750px;
+
+    margin: 0 auto 50px;
+
+}
+
+
+.secao-etiqueta {
+
+    display: inline-block;
+
+    color: var(--dourado-escuro);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+
+}
+
+
+.secao-cabecalho h2,
+.metodologia-cabecalho h2 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: clamp(27px, 4vw, 40px);
+
+    font-weight: 800;
+
+    color: var(--azul-marinho);
+
+    text-shadow: 1px 1px 0 var(--branco);
+
+}
+
+
+.secao-cabecalho p,
+.metodologia-cabecalho p {
+
+    margin-top: 15px;
+
+    color: var(--cinza);
+
+    font-size: 14px;
+
+}
+
+
+/* ==========================================================
+   07. CARTÕES DOS TESTAMENTOS
+========================================================== */
+
+.testamentos {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 35px;
+
+}
+
+
+.cartao-testamento {
+
+    background: var(--branco);
+
+    border: 4px solid var(--preto);
+
+    box-shadow: var(--sombra-forte);
+
+    overflow: hidden;
+
+    transition: var(--transicao);
+
+}
+
+
+.cartao-testamento:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow: 8px 11px 0 var(--preto);
+
+}
+
+
+.cartao-topo {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 18px 25px;
+
+    background: var(--azul-marinho);
+
+    border-bottom: 3px solid var(--preto);
+
+}
+
+
+.cartao-numero {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 27px;
+
+    font-weight: 800;
+
+    color: var(--dourado);
+
+}
+
+
+.cartao-categoria {
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    color: var(--branco);
+
+}
+
+
+.cartao-conteudo {
+
+    padding: 35px;
+
+}
+
+
+.cartao-simbolo {
+
+    font-size: 45px;
+
+    color: var(--dourado-escuro);
+
+    margin-bottom: 15px;
+
+}
+
+
+.cartao-subtitulo {
+
+    color: var(--dourado-escuro);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+
+.cartao-conteudo h3 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 25px;
+
+    line-height: 1.4;
+
+    color: var(--azul-marinho);
+
+    margin: 12px 0;
+
+}
+
+
+.cartao-conteudo > p {
+
+    color: var(--cinza);
+
+    font-size: 13px;
+
+    min-height: 75px;
+
+}
+
+
+.cartao-dados {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    margin: 30px 0;
+
+    padding: 20px 0;
+
+    border-top: 2px solid var(--preto);
+
+    border-bottom: 2px solid var(--preto);
+
+}
+
+
+.cartao-dados > div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+}
+
+
+.cartao-dados > div:first-child {
+
+    border-right: 2px solid var(--preto);
+
+}
+
+
+.cartao-dados strong {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 32px;
+
+    color: var(--azul-marinho);
+
+}
+
+
+.cartao-dados span {
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    color: var(--dourado-escuro);
+
+}
+
+
+.botao-testamento {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 16px 20px;
+
+    background: var(--azul-marinho);
+
+    border: var(--borda-forte);
+
+    color: var(--branco);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    transition: var(--transicao);
+
+}
+
+
+.botao-testamento:hover {
+
+    background: var(--dourado);
+
+    color: var(--preto);
+
+}
+
+
+.botao-testamento span {
+
+    font-size: 20px;
+
+}
+
+
+/* ==========================================================
+   08. METODOLOGIA
+========================================================== */
+
+.metodologia {
+
+    padding-top: 45px;
+
+}
+
+
+.niveis {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+
+}
+
+
+.nivel {
+
+    padding: 30px;
+
+    background: var(--branco);
+
+    border: var(--borda-forte);
+
+    box-shadow: var(--sombra-media);
+
+    transition: var(--transicao);
+
+}
+
+
+.nivel:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: var(--sombra-forte);
+
+}
+
+
+.nivel-indice {
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+
+.nivel h3 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 25px;
+
+    margin: 15px 0;
+
+    color: var(--azul-marinho);
+
+}
+
+
+.nivel p {
+
+    font-size: 13px;
+
+    color: var(--cinza);
+
+}
+
+
+.nivel-facil {
+
+    border-top: 9px solid #3A9D65;
+
+}
+
+
+.nivel-facil .nivel-indice {
+
+    color: #267B4A;
+
+}
+
+
+.nivel-intermediario {
+
+    border-top: 9px solid var(--dourado);
+
+}
+
+
+.nivel-intermediario .nivel-indice {
+
+    color: var(--dourado-escuro);
+
+}
+
+
+.nivel-dificil {
+
+    border-top: 9px solid var(--azul-marinho);
+
+}
+
+
+.nivel-dificil .nivel-indice {
+
+    color: var(--azul-marinho);
+
+}
+
+
+/* ==========================================================
+   09. CHAMADA FINAL
+========================================================== */
+
+.chamada-final {
+
+    padding: 65px 30px;
+
+    text-align: center;
+
+    background: var(--azul-marinho);
+
+    border-top: 4px solid var(--preto);
+
+    border-bottom: 4px solid var(--preto);
+
+    color: var(--branco);
+
+}
+
+
+.chamada-simbolo {
+
+    display: block;
+
+    font-size: 35px;
+
+    color: var(--dourado);
+
+    margin-bottom: 15px;
+
+}
+
+
+.chamada-final h2 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: clamp(23px, 4vw, 35px);
+
+    color: var(--dourado);
+
+}
+
+
+.chamada-final p {
+
+    margin: 20px 0 10px;
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 16px;
+
+}
+
+
+.chamada-referencia {
+
+    color: var(--azul-celeste);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* ==========================================================
+   10. RODAPÉ
+========================================================== */
+
+.rodape {
+
+    background: #091B2D;
+
+    border-top: 5px solid var(--preto);
+
+    color: var(--branco);
+
+}
+
+
+.rodape-conteudo {
+
+    max-width: 1300px;
+
+    margin: auto;
+
+    padding: 40px 35px 25px;
+
+    text-align: center;
+
+}
+
+
+.rodape-marca {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+}
+
+
+.rodape-marca strong {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 28px;
+
+    letter-spacing: 4px;
+
+    color: var(--dourado);
+
+}
+
+
+.rodape-marca span {
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+
+.rodape-conteudo > p {
+
+    margin: 20px 0 30px;
+
+    font-size: 12px;
+
+    color: var(--azul-celeste-claro);
+
+}
+
+
+.rodape-final {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #52677A;
+
+}
+
+
+.rodape-final span {
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    color: var(--dourado-claro);
+
+}
+
+
+/* ==========================================================
+   11. NAVEGAÇÃO INTERNA
+========================================================== */
+
+.navegacao-livro {
+
+    max-width: 1300px;
+
+    margin: auto;
+
+    padding: 25px 35px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+
+.navegacao-livro a {
+
+    color: var(--azul-marinho);
+
+}
+
+
+.navegacao-livro a:hover {
+
+    color: var(--dourado-escuro);
+
+}
+
+
+.navegacao-livro span {
+
+    color: var(--cinza);
+
+}
+
+
+/* ==========================================================
+   12. PÁGINA DO TESTAMENTO
+========================================================== */
+
+.testamento-apresentacao {
+
+    max-width: 1300px;
+
+    margin: 10px auto 35px;
+
+    padding: 50px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 35px;
+
+    background: var(--azul-celeste);
+
+    border: var(--borda-forte);
+
+    box-shadow: var(--sombra-forte);
+
+}
+
+
+.testamento-etiqueta {
+
+    display: inline-block;
+
+    background: var(--azul-marinho);
+
+    color: var(--dourado);
+
+    padding: 7px 13px;
+
+    border: 2px solid var(--preto);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+
+.testamento-apresentacao h2 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: clamp(30px, 5vw, 50px);
+
+    font-weight: 800;
+
+    margin: 15px 0;
+
+    color: var(--azul-marinho);
+
+}
+
+
+.testamento-apresentacao-conteudo > p {
+
+    max-width: 650px;
+
+    color: var(--azul-marinho);
+
+    font-size: 14px;
+
+}
+
+
+.testamento-estatisticas {
+
+    display: flex;
+
+    gap: 35px;
+
+    margin-top: 30px;
+
+}
+
+
+.testamento-estatisticas > div {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.testamento-estatisticas strong {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 30px;
+
+}
+
+
+.testamento-estatisticas span {
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+}
+
+
+.testamento-emblema {
+
+    min-width: 190px;
+
+    min-height: 190px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: var(--azul-marinho);
+
+    border: 4px solid var(--preto);
+
+    box-shadow: 6px 6px 0 var(--preto);
+
+    color: var(--dourado);
+
+}
+
+
+.testamento-emblema > span:first-child {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 65px;
+
+    font-weight: 800;
+
+}
+
+
+.emblema-linha {
+
+    width: 65px;
+
+    height: 3px;
+
+    background: var(--dourado);
+
+    margin: 8px;
+
+}
+
+
+.testamento-emblema > span:last-child {
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* ==========================================================
+   13. PROGRESSO
+========================================================== */
+
+.progresso-testamento {
+
+    max-width: 1200px;
+
+    margin: 55px auto;
+
+    padding: 30px;
+
+    background: var(--branco);
+
+    border: var(--borda-forte);
+
+    box-shadow: var(--sombra-media);
+
+}
+
+
+.progresso-testamento-cabecalho {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+}
+
+
+.progresso-testamento-cabecalho span {
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    color: var(--dourado-escuro);
+
+}
+
+
+.progresso-testamento-cabecalho h3 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 20px;
+
+}
+
+
+.progresso-testamento-cabecalho > strong {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 30px;
+
+    color: var(--azul-marinho);
+
+}
+
+
+.progresso-testamento-barra {
+
+    height: 16px;
+
+    margin: 20px 0 12px;
+
+    background: var(--cinza-claro);
+
+    border: 2px solid var(--preto);
+
+    overflow: hidden;
+
+}
+
+
+#progresso-preenchimento {
+
+    width: 0%;
+
+    height: 100%;
+
+    background: var(--dourado);
+
+    transition: width 0.5s ease;
+
+}
+
+
+.progresso-testamento > p {
+
+    font-size: 11px;
+
+    color: var(--cinza);
+
+}
+
+
+/* ==========================================================
+   14. CATEGORIAS BÍBLICAS
+========================================================== */
+
+.pagina-testamento {
+
+    padding-bottom: 70px;
+
+}
+
+
+.categorias-testamento {
+
+    max-width: 1300px;
+
+    margin: auto;
+
+    padding: 30px 35px;
+
+}
+
+
+.lista-categorias {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 35px;
+
+}
+
+
+.categoria-biblica {
+
+    background: var(--branco);
+
+    border: var(--borda-forte);
+
+    box-shadow: var(--sombra-media);
+
+    overflow: hidden;
+
+}
+
+
+.categoria-cabecalho {
+
+    padding: 20px 25px;
+
+    background: var(--azul-marinho);
+
+    border-bottom: 3px solid var(--preto);
+
+    color: var(--branco);
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+}
+
+
+.categoria-cabecalho h3 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 19px;
+
+    color: var(--dourado);
+
+}
+
+
+.categoria-cabecalho span {
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    color: var(--azul-celeste);
+
+}
+
+
+.grade-livros {
+
+    padding: 25px;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 15px;
+
+}
+
+
+.cartao-livro {
+
+    min-height: 105px;
+
+    padding: 17px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    background: var(--azul-celeste-suave);
+
+    border: 2px solid var(--preto);
+
+    box-shadow: 2px 2px 0 var(--preto);
+
+    transition: var(--transicao);
+
+}
+
+
+.cartao-livro:hover {
+
+    background: var(--dourado-claro);
+
+    transform: translateY(-4px);
+
+    box-shadow: 4px 6px 0 var(--preto);
+
+}
+
+
+.cartao-livro strong {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 14px;
+
+    color: var(--azul-marinho);
+
+}
+
+
+.cartao-livro span {
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    color: var(--dourado-escuro);
+
+    letter-spacing: 1px;
+
+}
+
+
+.carregamento-livros {
+
+    padding: 50px;
+
+    text-align: center;
+
+    background: var(--branco);
+
+    border: var(--borda-forte);
+
+}
+
+
+.carregamento-livros span {
+
+    color: var(--dourado);
+
+    font-size: 35px;
+
+}
+
+
+/* ==========================================================
+   15. ORIENTAÇÃO DE ESTUDO
+========================================================== */
+
+.orientacao-estudo {
+
+    max-width: 1200px;
+
+    margin: 60px auto;
+
+    padding: 45px;
+
+    background: var(--azul-marinho);
+
+    border: 4px solid var(--preto);
+
+    box-shadow: var(--sombra-forte);
+
+}
+
+
+.orientacao-conteudo {
+
+    text-align: center;
+
+}
+
+
+.orientacao-conteudo h2 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 32px;
+
+    color: var(--dourado);
+
+    margin: 12px 0;
+
+}
+
+
+.orientacao-conteudo > p {
+
+    color: var(--azul-celeste-claro);
+
+    font-size: 13px;
+
+    max-width: 700px;
+
+    margin: auto;
+
+}
+
+
+.orientacao-niveis {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+
+    margin-top: 30px;
+
+}
+
+
+.orientacao-niveis span {
+
+    padding: 10px 20px;
+
+    background: var(--dourado);
+
+    border: 2px solid var(--preto);
+
+    color: var(--preto);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+}
+
+
+/* ==========================================================
+   16. PÁGINA DO LIVRO
+========================================================== */
+
+.pagina-livro {
+
+    padding-bottom: 70px;
+
+}
+
+
+.livro-apresentacao {
+
+    max-width: 1300px;
+
+    margin: 10px auto 60px;
+
+    padding: 55px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 35px;
+
+    background: var(--azul-celeste);
+
+    border: var(--borda-forte);
+
+    box-shadow: var(--sombra-forte);
+
+}
+
+
+.livro-categoria {
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    color: var(--dourado-escuro);
+
+}
+
+
+.livro-identificacao h2 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: clamp(35px, 5vw, 55px);
+
+    color: var(--azul-marinho);
+
+    margin: 10px 0;
+
+}
+
+
+.livro-identificacao > p {
+
+    max-width: 650px;
+
+    font-size: 14px;
+
+}
+
+
+.livro-informacoes {
+
+    display: flex;
+
+    gap: 35px;
+
+    margin-top: 30px;
+
+}
+
+
+.livro-info {
+
+    display: flex;
+
+    flex-direction: column;
+
+    padding-right: 25px;
+
+    border-right: 2px solid var(--preto);
+
+}
+
+
+.livro-info:last-child {
+
+    border-right: none;
+
+}
+
+
+.livro-info span {
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    color: var(--dourado-escuro);
+
+}
+
+
+.livro-info strong {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 20px;
+
+}
+
+
+.livro-referencia {
+
+    min-width: 250px;
+
+    padding: 30px;
+
+    background: var(--azul-marinho);
+
+    border: 4px solid var(--preto);
+
+    box-shadow: 6px 6px 0 var(--preto);
+
+    text-align: center;
+
+    color: var(--branco);
+
+}
+
+
+.livro-referencia-simbolo {
+
+    display: block;
+
+    font-size: 35px;
+
+    color: var(--dourado);
+
+}
+
+
+.livro-referencia-titulo {
+
+    display: block;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    color: var(--dourado);
+
+    margin: 15px 0;
+
+}
+
+
+.livro-referencia p {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 16px;
+
+}
+
+
+/* ==========================================================
+   17. ESTUDO DO LIVRO
+========================================================== */
+
+.estudo-livro,
+.avaliacoes-livro {
+
+    max-width: 1250px;
+
+    margin: auto;
+
+    padding: 30px 35px;
+
+}
+
+
+.titulo-secao-livro {
+
+    margin-bottom: 35px;
+
+}
+
+
+.titulo-secao-livro > span {
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    color: var(--dourado-escuro);
+
+}
+
+
+.titulo-secao-livro h2 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: clamp(27px, 4vw, 37px);
+
+    color: var(--azul-marinho);
+
+    margin: 8px 0;
+
+}
+
+
+.titulo-secao-livro p {
+
+    font-size: 13px;
+
+    color: var(--cinza);
+
+}
+
+
+/* INFORMAÇÕES */
+
+.grade-informacoes {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 35px;
+
+}
+
+
+.informacao-livro {
+
+    padding: 25px;
+
+    background: var(--branco);
+
+    border: var(--borda-forte);
+
+    box-shadow: var(--sombra-media);
+
+}
+
+
+.informacao-icone {
+
+    font-size: 28px;
+
+    color: var(--dourado-escuro);
+
+}
+
+
+.informacao-livro h3 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 16px;
+
+    margin: 10px 0;
+
+}
+
+
+.informacao-livro p {
+
+    font-size: 12px;
+
+    color: var(--cinza);
+
+}
+
+
+/* CONTEÚDO BÍBLICO */
+
+.conteudo-biblico {
+
+    margin: 25px 0;
+
+    background: var(--branco);
+
+    border: var(--borda-forte);
+
+    box-shadow: var(--sombra-media);
+
+}
+
+
+.conteudo-biblico-cabecalho {
+
+    padding: 20px 25px;
+
+    background: var(--azul-marinho);
+
+    border-bottom: 3px solid var(--preto);
+
+}
+
+
+.conteudo-biblico-cabecalho span {
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    color: var(--dourado);
+
+}
+
+
+.conteudo-biblico-cabecalho h3 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 20px;
+
+    color: var(--branco);
+
+}
+
+
+.texto-biblico,
+.estrutura-biblica,
+.temas-biblicos,
+.referencias-biblicas {
+
+    padding: 30px;
+
+    font-size: 13px;
+
+    color: var(--cinza);
+
+}
+
+
+.texto-biblico p {
+
+    margin-bottom: 15px;
+
+}
+
+
+.estrutura-biblica ul,
+.temas-biblicos ul,
+.referencias-biblicas ul {
+
+    padding-left: 25px;
+
+}
+
+
+.estrutura-biblica li,
+.temas-biblicos li,
+.referencias-biblicas li {
+
+    margin-bottom: 12px;
+
+}
+
+
+/* ==========================================================
+   18. NAVEGAÇÃO ENTRE LIVROS
+========================================================== */
+
+.navegacao-entre-livros {
+
+    max-width: 1200px;
+
+    margin: 50px auto;
+
+    padding: 25px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    background: var(--branco);
+
+    border: var(--borda-forte);
+
+}
+
+
+.navegacao-entre-livros > div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+}
+
+
+.navegacao-entre-livros span {
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    color: var(--dourado-escuro);
+
+    letter-spacing: 1px;
+
+}
+
+
+.navegacao-entre-livros a {
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    color: var(--azul-marinho);
+
+}
+
+
+.navegacao-entre-livros a:hover {
+
+    color: var(--dourado-escuro);
+
+}
+
+
+.navegacao-voltar {
+
+    text-align: center;
+
+}
+
+
+/* ==========================================================
+   19. NAVEGAÇÃO ENTRE TESTAMENTOS
+========================================================== */
+
+.navegacao-testamentos {
+
+    max-width: 1200px;
+
+    margin: 50px auto;
+
+    padding: 25px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    background: var(--branco);
+
+    border: var(--borda-forte);
+
+    box-shadow: var(--sombra-media);
+
+}
+
+
+.navegacao-testamentos a {
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    color: var(--azul-marinho);
+
+    transition: var(--transicao);
+
+}
+
+
+.navegacao-testamentos a:hover {
+
+    color: var(--dourado-escuro);
+
+}
+
+
+/* ==========================================================
+   20. ACESSIBILIDADE E ESTADOS
+========================================================== */
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+
+button:focus-visible,
+a:focus-visible {
+
+    outline: 3px solid var(--dourado);
+
+    outline-offset: 4px;
+
+}
+
+
+/* ==========================================================
+   FIM DA IDENTIDADE VISUAL PRINCIPAL
+========================================================== */
