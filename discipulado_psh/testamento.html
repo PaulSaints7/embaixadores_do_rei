@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="BIBLOS — Explore os livros do Antigo e do Novo Testamento.">
+
+    <meta name="theme-color" content="#102B49">
+
+    <title>Testamentos | BIBLOS</title>
+
+
+    <!-- =========================================
+         FONTES
+    ========================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+    <!-- =========================================
+         CSS
+    ========================================== -->
+
+    <link rel="stylesheet" href="css/biblos.css">
+    <link rel="stylesheet" href="css/responsivo.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         CABEÇALHO
+    ========================================== -->
+
+    <header class="cabecalho">
+
+        <div class="cabecalho-conteudo">
+
+            <a href="biblos.html"
+               class="marca"
+               aria-label="BIBLOS — Página inicial">
+
+                <div class="marca-simbolo">
+                    <span>Β</span>
+                </div>
+
+                <div class="marca-texto">
+
+                    <h1>BIBLOS</h1>
+
+                    <span>DISCIPULADO BÍBLICO</span>
+
+                </div>
+
+            </a>
+
+
+            <nav class="menu-principal"
+                 aria-label="Navegação principal">
+
+                <a href="biblos.html" class="menu-link">
+                    Início
+                </a>
+
+                <a href="testamento.html?tipo=antigo"
+                   class="menu-link"
+                   id="menu-antigo">
+
+                    Antigo Testamento
+
+                </a>
+
+                <a href="testamento.html?tipo=novo"
+                   class="menu-link"
+                   id="menu-novo">
+
+                    Novo Testamento
+
+                </a>
+
+            </nav>
+
+
+            <div class="cabecalho-identificacao">
+
+                <span class="identificacao-texto">
+                    66 LIVROS
+                </span>
+
+                <span class="identificacao-divisor"></span>
+
+                <span class="identificacao-texto">
+                    UMA SÓ BÍBLIA
+                </span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================
+         CONTEÚDO PRINCIPAL
+    ========================================== -->
+
+    <main class="pagina-testamento">
+
+
+        <!-- =====================================
+             NAVEGAÇÃO
+        ====================================== -->
+
+        <div class="navegacao-livro"
+             aria-label="Caminho de navegação">
+
+            <a href="biblos.html">
+                Início
+            </a>
+
+            <span aria-hidden="true">›</span>
+
+            <span id="navegacao-testamento"
+                  aria-current="page">
+
+                Testamento
+
+            </span>
+
+        </div>
+
+
+
+        <!-- =====================================
+             APRESENTAÇÃO DO TESTAMENTO
+        ====================================== -->
+
+        <section class="testamento-apresentacao">
+
+            <div class="testamento-apresentacao-conteudo">
+
+                <span class="testamento-etiqueta"
+                      id="testamento-etiqueta">
+
+                    EXPLORANDO AS ESCRITURAS
+
+                </span>
+
+
+                <h2 id="testamento-titulo">
+
+                    Antigo Testamento
+
+                </h2>
+
+
+                <p id="testamento-descricao">
+
+                    Conheça os livros que compõem esta parte das
+                    Escrituras Sagradas.
+
+                </p>
+
+
+                <div class="testamento-estatisticas">
+
+
+                    <!-- TOTAL DE LIVROS -->
+
+                    <div>
+
+                        <strong id="testamento-total">
+                            39
+                        </strong>
+
+                        <span>LIVROS</span>
+
+                    </div>
+
+
+                    <!-- CATEGORIAS -->
+
+                    <div>
+
+                        <strong id="testamento-categorias">
+                            05
+                        </strong>
+
+                        <span>CATEGORIAS</span>
+
+                    </div>
+
+
+                    <!-- QUESTIONÁRIOS -->
+
+                    <div>
+
+                        <strong id="testamento-questionarios">
+                            117
+                        </strong>
+
+                        <span>QUESTIONÁRIOS</span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- EMBLEMA -->
+
+            <div class="testamento-emblema">
+
+                <span id="testamento-numero">
+                    01
+                </span>
+
+                <div class="emblema-linha"></div>
+
+                <span id="testamento-emblema-texto">
+                    PRIMEIRA PARTE
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             PROGRESSO DO ESTUDO
+        ====================================== -->
+
+        <section class="progresso-testamento"
+                 aria-label="Progresso do estudo bíblico">
+
+            <div class="progresso-testamento-cabecalho">
+
+                <div>
+
+                    <span>JORNADA BÍBLICA</span>
+
+                    <h3>
+                        Seu progresso neste testamento
+                    </h3>
+
+                </div>
+
+
+                <strong id="progresso-percentual">
+                    0%
+                </strong>
+
+            </div>
+
+
+            <!-- BARRA DE PROGRESSO -->
+
+            <div class="progresso-testamento-barra"
+                 role="progressbar"
+                 aria-label="Progresso dos livros estudados"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="0"
+                 id="progresso-barra">
+
+                <div id="progresso-preenchimento"></div>
+
+            </div>
+
+
+            <!-- DESCRIÇÃO -->
+
+            <p id="progresso-descricao">
+
+                Você ainda não concluiu nenhum livro.
+
+            </p>
+
+        </section>
+
+
+
+        <!-- =====================================
+             NAVEGAÇÃO POR CATEGORIAS
+        ====================================== -->
+
+        <section class="categorias-testamento"
+                 id="categorias">
+
+
+            <div class="secao-cabecalho">
+
+                <span class="secao-etiqueta">
+                    ORGANIZAÇÃO BÍBLICA
+                </span>
+
+                <h2>
+                    Os Livros das Escrituras
+                </h2>
+
+                <p>
+                    Explore cada categoria e escolha o livro
+                    que deseja estudar.
+                </p>
+
+            </div>
+
+
+
+            <!-- =================================
+                 CATÁLOGO DINÂMICO
+            ================================== -->
+
+            <div class="lista-categorias"
+                 id="lista-categorias">
+
+                <div class="carregamento-livros">
+
+                    <span>✦</span>
+
+                    <p>
+                        Preparando os livros das Escrituras...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             ORIENTAÇÃO DE ESTUDO
+        ====================================== -->
+
+        <section class="orientacao-estudo">
+
+            <div class="orientacao-conteudo">
+
+                <span class="secao-etiqueta">
+                    SUA JORNADA DE APRENDIZADO
+                </span>
+
+                <h2>
+                    Um livro de cada vez.
+                </h2>
+
+                <p>
+                    Cada livro possui uma apresentação introdutória
+                    e três questionários progressivos, desenvolvidos
+                    para ampliar seu conhecimento bíblico.
+                </p>
+
+
+                <div class="orientacao-niveis">
+
+                    <span class="orientacao-facil">
+                        FÁCIL
+                    </span>
+
+                    <span class="orientacao-intermediario">
+                        INTERMEDIÁRIO
+                    </span>
+
+                    <span class="orientacao-dificil">
+                        DIFÍCIL
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             NAVEGAÇÃO ENTRE TESTAMENTOS
+        ====================================== -->
+
+        <section class="navegacao-testamentos">
+
+
+            <a href="testamento.html?tipo=antigo"
+               id="navegar-antigo">
+
+                ← ANTIGO TESTAMENTO
+
+            </a>
+
+
+            <a href="biblos.html">
+
+                VOLTAR AO INÍCIO
+
+            </a>
+
+
+            <a href="testamento.html?tipo=novo"
+               id="navegar-novo">
+
+                NOVO TESTAMENTO →
+
+            </a>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================================
+         RODAPÉ
+    ========================================== -->
+
+    <footer class="rodape">
+
+        <div class="rodape-conteudo">
+
+            <div class="rodape-marca">
+
+                <strong>BIBLOS</strong>
+
+                <span>
+                    PROJETO DE DISCIPULADO BÍBLICO
+                </span>
+
+            </div>
+
+
+            <p>
+                Uma jornada de conhecimento através das Escrituras Sagradas.
+            </p>
+
+
+            <div class="rodape-final">
+
+                <span>
+                    ANTIGO TESTAMENTO · NOVO TESTAMENTO
+                </span>
+
+                <span>
+                    SOLI DEO GLORIA
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+
+    <!-- BASE DE DADOS BÍBLICA -->
+
+    <script src="js/livros.js"></script>
+
+
+    <!-- NAVEGAÇÃO -->
+
+    <script src="js/navegacao.js"></script>
+
+
+    <!-- SISTEMA DE PONTUAÇÃO -->
+
+    <script src="js/pontuacao.js"></script>
+
+
+    <!-- SISTEMA DE PROGRESSO -->
+
+    <script src="js/progresso.js"></script>
+
+
+    <!-- CATÁLOGO DOS LIVROS -->
+
+    <script src="js/catalogo.js"></script>
+
+
+</body>
+
+</html>
