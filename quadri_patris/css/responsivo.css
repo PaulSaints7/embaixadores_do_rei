@@ -1,0 +1,640 @@
+/* ==========================================================
+   PATRIS — HISTÓRIA DA IGREJA EM QUADRINHOS
+   ARQUIVO: css/responsivo.css
+
+   RESPONSABILIDADES:
+   1. Adaptação para tablets.
+   2. Adaptação para celulares.
+   3. Ajustes de navegação.
+   4. Redimensionamento de galerias.
+   5. Preservação da experiência cinematográfica.
+
+   BREAKPOINTS:
+   Desktop: acima de 1100px
+   Notebook: até 1100px
+   Tablet: até 850px
+   Celular: até 600px
+   Celular pequeno: até 400px
+   ========================================================== */
+
+
+/* ==========================================================
+   1. NOTEBOOKS E TELAS MÉDIAS
+   ATÉ 1100px
+   ========================================================== */
+
+@media (max-width: 1100px) {
+
+    /* Jornadas */
+
+    .jornadas-grid {
+        gap: 18px;
+    }
+
+    .jornada-card {
+        min-height: 390px;
+    }
+
+    .jornada-conteudo {
+        padding: 24px 22px;
+    }
+
+    .jornada-regiao {
+        font-size: 1.55rem;
+    }
+
+
+    /* Personagens */
+
+    .personagens-grid {
+        gap: 20px;
+    }
+
+    .personagem-identificacao {
+        padding: 22px 20px 25px;
+    }
+
+    .personagem-nome {
+        font-size: 1.35rem;
+    }
+
+
+    /* Episódio */
+
+    .episodio-destaque {
+        grid-template-columns: 1fr 0.9fr;
+    }
+
+    .episodio-conteudo {
+        padding: 35px;
+    }
+
+}
+
+
+/* ==========================================================
+   2. TABLETS
+   ATÉ 850px
+   ========================================================== */
+
+@media (max-width: 850px) {
+
+    /* Cabeçalho */
+
+    .cabecalho {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .menu {
+        gap: 16px;
+    }
+
+    .menu a {
+        font-size: 0.75rem;
+    }
+
+
+    /* Capa */
+
+    .hero {
+        min-height: 600px;
+    }
+
+    .hero-conteudo {
+        max-width: 650px;
+    }
+
+
+    /* Jornadas */
+
+    .jornadas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .jornada-card {
+        min-height: 400px;
+    }
+
+    .jornada-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+
+    /* Personagens */
+
+    .personagens-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .personagem-card:last-child {
+        grid-column: 1 / -1;
+
+        width: calc(50% - 10px);
+        justify-self: center;
+    }
+
+
+    /* Episódio em destaque */
+
+    .episodio-destaque {
+        grid-template-columns: 1fr;
+    }
+
+    .episodio-arte {
+        min-height: 360px;
+    }
+
+    .episodio-arte::after {
+        background:
+            linear-gradient(
+                to bottom,
+                transparent 55%,
+                rgba(35, 29, 22, 0.6) 100%
+            );
+    }
+
+    .episodio-conteudo {
+        padding: 35px;
+    }
+
+
+    /* Personagem em destaque */
+
+    .personagem-destaque {
+        gap: 30px;
+        padding: 25px;
+    }
+
+}
+
+
+/* ==========================================================
+   3. TABLETS PEQUENOS E CELULARES GRANDES
+   ATÉ 700px
+   ========================================================== */
+
+@media (max-width: 700px) {
+
+    /* Cabeçalho */
+
+    .cabecalho {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .menu {
+        width: 100%;
+
+        justify-content: center;
+        flex-wrap: wrap;
+
+        gap: 12px 20px;
+    }
+
+    .botao-explorar {
+        display: none;
+    }
+
+
+    /* Capa */
+
+    .hero {
+        min-height: 560px;
+    }
+
+    .hero-titulo {
+        font-size: clamp(2.3rem, 8vw, 3.6rem);
+    }
+
+
+    /* Faixa de identidade */
+
+    .identidade-faixa {
+        flex-wrap: wrap;
+        justify-content: center;
+
+        gap: 18px;
+    }
+
+
+    /* Introdução */
+
+    .introducao {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+
+    /* Jornadas */
+
+    .jornadas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .jornada-card,
+    .jornada-card:last-child {
+        grid-column: auto;
+
+        min-height: 420px;
+    }
+
+
+    /* Personagens */
+
+    .personagens-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .personagem-card:last-child {
+        grid-column: auto;
+
+        width: 100%;
+    }
+
+    .personagem-imagem {
+        aspect-ratio: 5 / 4;
+    }
+
+
+    /* Personagem em destaque */
+
+    .personagem-destaque {
+        grid-template-columns: 1fr;
+    }
+
+    .personagem-destaque-imagem {
+        max-width: 430px;
+        width: 100%;
+
+        margin: 0 auto;
+    }
+
+
+    /* Episódio */
+
+    .episodio-arte {
+        min-height: 310px;
+    }
+
+    .episodio-conteudo {
+        padding: 28px;
+    }
+
+}
+
+
+/* ==========================================================
+   4. CELULARES
+   ATÉ 600px
+   ========================================================== */
+
+@media (max-width: 600px) {
+
+    /* Configuração geral */
+
+    body {
+        font-size: 15px;
+    }
+
+    .secao {
+        padding: 65px 6%;
+    }
+
+
+    /* Cabeçalho */
+
+    .cabecalho {
+        padding: 18px 6%;
+    }
+
+    .marca {
+        margin: 0 auto;
+    }
+
+    .menu {
+        gap: 10px 16px;
+    }
+
+    .menu a {
+        font-size: 0.68rem;
+        letter-spacing: 0.06em;
+    }
+
+
+    /* Capa */
+
+    .hero {
+        min-height: 520px;
+
+        padding: 70px 6%;
+    }
+
+    .hero-conteudo {
+        width: 100%;
+    }
+
+    .hero-titulo {
+        font-size: clamp(2.1rem, 10vw, 3.2rem);
+        line-height: 1.15;
+    }
+
+    .hero-descricao {
+        font-size: 1.05rem;
+    }
+
+
+    /* Faixa de identidade */
+
+    .identidade-faixa {
+        padding: 22px 6%;
+        gap: 14px;
+    }
+
+    .identidade-faixa span {
+        font-size: 0.65rem;
+    }
+
+
+    /* Introdução */
+
+    .introducao-texto {
+        font-size: 1.15rem;
+        line-height: 1.8;
+    }
+
+
+    /* Cabeçalhos das seções */
+
+    .secao-cabecalho {
+        margin-bottom: 30px;
+    }
+
+    .secao-titulo {
+        font-size: clamp(1.7rem, 8vw, 2.3rem);
+    }
+
+    .secao-descricao {
+        font-size: 1rem;
+    }
+
+
+    /* Jornadas */
+
+    .jornadas-grid {
+        margin-top: 32px;
+        gap: 20px;
+    }
+
+    .jornada-card {
+        min-height: 390px;
+    }
+
+    .jornada-conteudo {
+        padding: 24px;
+    }
+
+    .jornada-regiao {
+        font-size: 1.6rem;
+    }
+
+    .jornada-conteudo p {
+        font-size: 0.88rem;
+    }
+
+    .jornadas-nota {
+        margin-top: 28px;
+        padding: 17px 20px;
+
+        font-size: 1.05rem;
+    }
+
+
+    /* Personagens */
+
+    .personagens-grid {
+        gap: 22px;
+        margin-top: 32px;
+    }
+
+    .personagem-imagem {
+        aspect-ratio: 4 / 4.2;
+    }
+
+    .personagem-identificacao {
+        padding: 23px;
+    }
+
+    .personagem-nome {
+        font-size: 1.5rem;
+    }
+
+    .personagem-descricao {
+        font-size: 1.08rem;
+    }
+
+    .personagens-nota {
+        margin-top: 28px;
+        padding: 18px 20px;
+
+        font-size: 1.05rem;
+    }
+
+
+    /* Episódio */
+
+    .episodio-destaque {
+        margin-top: 30px;
+    }
+
+    .episodio-arte {
+        min-height: 250px;
+    }
+
+    .episodio-selo {
+        top: 18px;
+        left: 18px;
+
+        font-size: 0.58rem;
+    }
+
+    .episodio-conteudo {
+        padding: 25px 22px;
+    }
+
+    .episodio-conteudo h3 {
+        font-size: 1.65rem;
+    }
+
+    .episodio-conteudo p {
+        font-size: 1.12rem;
+    }
+
+    .episodio-metadados {
+        gap: 7px;
+    }
+
+    .episodio-metadados span {
+        font-size: 0.62rem;
+    }
+
+
+    /* Botões */
+
+    .botao-episodio {
+        width: 100%;
+
+        justify-content: center;
+
+        padding: 14px 18px;
+    }
+
+
+    /* Personagem em destaque */
+
+    .personagem-destaque {
+        margin-top: 35px;
+        padding: 20px;
+    }
+
+    .personagem-destaque-conteudo h3 {
+        font-size: 1.65rem;
+    }
+
+
+    /* Experiência sonora */
+
+    .experiencia-sonora {
+        padding: 55px 6%;
+    }
+
+
+    /* Rodapé */
+
+    .rodape {
+        padding: 40px 6%;
+    }
+
+}
+
+
+/* ==========================================================
+   5. CELULARES PEQUENOS
+   ATÉ 400px
+   ========================================================== */
+
+@media (max-width: 400px) {
+
+    /* Cabeçalho */
+
+    .menu {
+        gap: 10px 12px;
+    }
+
+    .menu a {
+        font-size: 0.62rem;
+    }
+
+
+    /* Capa */
+
+    .hero {
+        min-height: 480px;
+    }
+
+    .hero-titulo {
+        font-size: 2.15rem;
+    }
+
+
+    /* Seções */
+
+    .secao {
+        padding: 55px 5%;
+    }
+
+
+    /* Jornadas */
+
+    .jornada-card {
+        min-height: 350px;
+    }
+
+    .jornada-conteudo {
+        padding: 20px;
+    }
+
+    .jornada-regiao {
+        font-size: 1.4rem;
+    }
+
+
+    /* Personagens */
+
+    .personagem-identificacao {
+        padding: 20px;
+    }
+
+    .personagem-nome {
+        font-size: 1.35rem;
+    }
+
+
+    /* Episódio */
+
+    .episodio-conteudo {
+        padding: 22px 18px;
+    }
+
+    .episodio-conteudo h3 {
+        font-size: 1.45rem;
+    }
+
+    .episodio-metadados span {
+        padding: 6px 9px;
+    }
+
+}
+
+
+/* ==========================================================
+   6. TELAS MUITO LARGAS
+   ACIMA DE 1600px
+   ========================================================== */
+
+@media (min-width: 1600px) {
+
+    .jornadas-grid,
+    .personagens-grid,
+    .episodio-destaque,
+    .personagem-destaque {
+        max-width: 1450px;
+
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+}
+
+
+/* ==========================================================
+   7. ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* ==========================================================
+   FIM DE responsivo.css
+   ========================================================== */
