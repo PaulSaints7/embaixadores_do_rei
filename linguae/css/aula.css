@@ -1,0 +1,1481 @@
+/* ==========================================================
+   LINGUAE — AMBIENTE DE APRENDIZAGEM
+   Hebraico Bíblico e Grego Koiné
+   Arquivo: css/aula.css
+========================================================== */
+
+
+/* ==========================================================
+   1. VARIÁVEIS
+========================================================== */
+
+:root {
+
+    --fundo: #101D2C;
+    --fundo-profundo: #0B1724;
+
+    --painel: #142B45;
+    --painel-claro: #1B3855;
+
+    --verde: #24543F;
+    --verde-hover: #2E6A4F;
+
+    --dourado: #D2AC52;
+    --dourado-claro: #E6C875;
+
+    --magenta: #B83B78;
+    --magenta-escuro: #A52C65;
+
+    --texto: #F5F7F9;
+    --texto-secundario: #B9C5D0;
+
+    --borda: rgba(230, 200, 117, 0.18);
+
+    --raio: 16px;
+
+    --sombra:
+        0 12px 35px rgba(0, 0, 0, 0.22);
+
+}
+
+
+/* ==========================================================
+   2. RESET
+========================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    background:
+        radial-gradient(
+            circle at 85% 5%,
+            rgba(36, 84, 63, 0.18),
+            transparent 28%
+        ),
+        var(--fundo);
+
+    color: var(--texto);
+
+    font-family: 'Inter', sans-serif;
+
+    line-height: 1.7;
+
+    min-height: 100vh;
+
+}
+
+button,
+a {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* ==========================================================
+   3. CABEÇALHO
+========================================================== */
+
+.cabecalho-aula {
+
+    width: 100%;
+
+    min-height: 76px;
+
+    padding: 14px 6%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    background: rgba(11, 23, 36, 0.94);
+
+    border-bottom: 1px solid var(--borda);
+
+    position: relative;
+
+    z-index: 10;
+
+}
+
+.botao-voltar {
+
+    color: var(--texto-secundario);
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    transition: 0.25s;
+
+}
+
+.botao-voltar:hover {
+
+    color: var(--dourado-claro);
+
+    transform: translateX(-4px);
+
+}
+
+.identidade-aula {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    line-height: 1.3;
+
+}
+
+.identidade-aula span {
+
+    font-family: 'Cinzel', serif;
+
+    font-size: 1.25rem;
+
+    font-weight: 700;
+
+    color: var(--dourado);
+
+    letter-spacing: 3px;
+
+}
+
+.identidade-aula small {
+
+    color: var(--texto-secundario);
+
+    font-size: 0.65rem;
+
+}
+
+.identificacao-disciplina {
+
+    color: var(--dourado-claro);
+
+    font-size: 0.75rem;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+}
+
+
+/* ==========================================================
+   4. CONTEÚDO PRINCIPAL
+========================================================== */
+
+.conteudo-aula {
+
+    width: min(1100px, 90%);
+
+    margin: 0 auto;
+
+    padding: 55px 0 80px;
+
+}
+
+
+/* ==========================================================
+   5. APRESENTAÇÃO DA AULA
+========================================================== */
+
+.introducao-aula {
+
+    min-height: 340px;
+
+    padding: 55px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 35px;
+
+    background:
+        linear-gradient(
+            120deg,
+            #142B45,
+            #183B4D
+        );
+
+    border: 1px solid var(--borda);
+
+    border-radius: 22px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    box-shadow: var(--sombra);
+
+}
+
+.introducao-aula::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 280px;
+
+    height: 280px;
+
+    right: -100px;
+
+    top: -100px;
+
+    border: 1px solid rgba(210, 172, 82, 0.16);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 30px rgba(210, 172, 82, 0.025),
+        0 0 0 60px rgba(210, 172, 82, 0.025);
+
+}
+
+.informacoes-aula {
+
+    max-width: 650px;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+.etiqueta-aula {
+
+    display: inline-block;
+
+    margin-bottom: 18px;
+
+    padding: 6px 13px;
+
+    color: var(--dourado-claro);
+
+    background: rgba(210, 172, 82, 0.12);
+
+    border: 1px solid rgba(210, 172, 82, 0.3);
+
+    border-radius: 30px;
+
+    font-size: 0.72rem;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+}
+
+.informacoes-aula h1 {
+
+    font-family: 'Cinzel', serif;
+
+    font-size: clamp(2rem, 4vw, 3.1rem);
+
+    line-height: 1.25;
+
+    color: var(--texto);
+
+    margin-bottom: 18px;
+
+}
+
+.informacoes-aula p {
+
+    max-width: 550px;
+
+    color: var(--texto-secundario);
+
+    font-size: 1rem;
+
+}
+
+.simbolo-aula {
+
+    width: 170px;
+
+    height: 170px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: rgba(11, 23, 36, 0.55);
+
+    border: 1px solid rgba(230, 200, 117, 0.3);
+
+    border-radius: 50%;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+.simbolo-aula span {
+
+    font-size: 5rem;
+
+    line-height: 1.2;
+
+    color: var(--dourado-claro);
+
+    font-family: serif;
+
+}
+
+.simbolo-aula small {
+
+    color: var(--texto-secundario);
+
+    font-size: 0.7rem;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* ==========================================================
+   6. SEÇÕES
+========================================================== */
+
+.secao-aula {
+
+    margin-top: 65px;
+
+}
+
+.titulo-secao {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+
+}
+
+.titulo-secao > span {
+
+    width: 38px;
+
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: var(--verde);
+
+    color: var(--dourado-claro);
+
+    border-radius: 10px;
+
+    font-size: 0.85rem;
+
+    font-weight: 700;
+
+}
+
+.titulo-secao h2 {
+
+    font-family: 'Cinzel', serif;
+
+    font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+
+    color: var(--texto);
+
+    line-height: 1.4;
+
+}
+
+
+/* ==========================================================
+   7. CARTÕES DE OBJETIVOS
+========================================================== */
+
+.cartoes-objetivos {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 18px;
+
+}
+
+.cartao-objetivo {
+
+    padding: 25px;
+
+    background: var(--painel);
+
+    border: 1px solid var(--borda);
+
+    border-radius: var(--raio);
+
+    transition: 0.3s;
+
+}
+
+.cartao-objetivo:hover {
+
+    transform: translateY(-5px);
+
+    border-color: var(--dourado);
+
+}
+
+.icone-objetivo {
+
+    display: inline-flex;
+
+    width: 42px;
+
+    height: 42px;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-bottom: 15px;
+
+    background: rgba(184, 59, 120, 0.15);
+
+    color: #E477AB;
+
+    border-radius: 10px;
+
+    font-size: 1.3rem;
+
+}
+
+.cartao-objetivo h3 {
+
+    margin-bottom: 8px;
+
+    color: var(--dourado-claro);
+
+    font-family: 'Cinzel', serif;
+
+    font-size: 1rem;
+
+}
+
+.cartao-objetivo p {
+
+    color: var(--texto-secundario);
+
+    font-size: 0.88rem;
+
+}
+
+
+/* ==========================================================
+   8. BLOCOS EXPLICATIVOS
+========================================================== */
+
+.bloco-explicacao {
+
+    padding: 27px 30px;
+
+    background: var(--painel);
+
+    border-left: 4px solid var(--verde-hover);
+
+    border-radius: 0 var(--raio) var(--raio) 0;
+
+}
+
+.bloco-explicacao p {
+
+    color: var(--texto-secundario);
+
+    margin-bottom: 15px;
+
+    font-size: 0.95rem;
+
+}
+
+.bloco-explicacao p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+.bloco-explicacao strong {
+
+    color: var(--dourado-claro);
+
+}
+
+
+/* ==========================================================
+   9. PALAVRA EM DESTAQUE
+========================================================== */
+
+.palavra-destaque {
+
+    padding: 40px 25px;
+
+    margin-bottom: 25px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            #183B4D,
+            #142B45
+        );
+
+    border: 1px solid rgba(210, 172, 82, 0.35);
+
+    border-radius: 20px;
+
+    box-shadow: var(--sombra);
+
+}
+
+.palavra-hebraica {
+
+    font-family: serif;
+
+    font-size: clamp(3rem, 8vw, 5rem);
+
+    color: var(--dourado-claro);
+
+    line-height: 1.5;
+
+    direction: rtl;
+
+}
+
+.palavra-destaque h3 {
+
+    font-family: 'Cinzel', serif;
+
+    font-size: 1.5rem;
+
+    color: var(--texto);
+
+    margin-top: 12px;
+
+}
+
+.transliteracao {
+
+    color: var(--texto-secundario);
+
+    font-size: 0.85rem;
+
+}
+
+.significado {
+
+    color: var(--dourado-claro);
+
+    font-size: 1.1rem;
+
+    font-weight: 600;
+
+    margin-top: 10px;
+
+}
+
+.referencia-biblica {
+
+    display: inline-block;
+
+    margin-top: 20px;
+
+    padding: 6px 16px;
+
+    color: var(--texto);
+
+    background: rgba(184, 59, 120, 0.2);
+
+    border: 1px solid rgba(184, 59, 120, 0.4);
+
+    border-radius: 30px;
+
+    font-size: 0.8rem;
+
+}
+
+
+/* ==========================================================
+   10. COMPARAÇÃO ENTRE LÍNGUAS
+========================================================== */
+
+.comparacao-linguas {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+
+    margin-top: 22px;
+
+}
+
+.cartao-lingua {
+
+    padding: 28px;
+
+    background: var(--painel);
+
+    border: 1px solid var(--borda);
+
+    border-radius: var(--raio);
+
+    transition: 0.3s;
+
+}
+
+.cartao-lingua:hover {
+
+    transform: translateY(-4px);
+
+    border-color: var(--dourado);
+
+}
+
+.cartao-lingua h3 {
+
+    margin-bottom: 10px;
+
+    font-family: 'Cinzel', serif;
+
+    font-size: 1.15rem;
+
+    color: var(--dourado-claro);
+
+}
+
+.cartao-lingua p {
+
+    color: var(--texto-secundario);
+
+    font-size: 0.9rem;
+
+}
+
+.sigla-lingua {
+
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--dourado-claro);
+
+    font-family: serif;
+
+    font-size: 2rem;
+
+    direction: rtl;
+
+}
+
+.cartao-lingua.hebraico {
+
+    border-top: 3px solid var(--verde-hover);
+
+}
+
+.cartao-lingua.aramaico {
+
+    border-top: 3px solid var(--dourado);
+
+}
+
+.cartao-lingua.moderno {
+
+    border-top: 3px solid var(--magenta);
+
+}
+
+
+/* ==========================================================
+   11. OBSERVAÇÃO
+========================================================== */
+
+.observacao-aula {
+
+    margin-top: 20px;
+
+    padding: 18px 22px;
+
+    background: rgba(184, 59, 120, 0.1);
+
+    border-left: 4px solid var(--magenta);
+
+    border-radius: 0 12px 12px 0;
+
+    color: var(--texto-secundario);
+
+    font-size: 0.88rem;
+
+}
+
+.observacao-aula strong {
+
+    color: #E477AB;
+
+}
+
+
+/* ==========================================================
+   12. LINHA HISTÓRICA
+========================================================== */
+
+.linha-historica {
+
+    padding-left: 15px;
+
+    position: relative;
+
+}
+
+.linha-historica::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 7px;
+
+    top: 8px;
+
+    bottom: 15px;
+
+    width: 2px;
+
+    background: linear-gradient(
+        to bottom,
+        var(--dourado),
+        var(--verde),
+        var(--magenta)
+    );
+
+}
+
+.evento-historico {
+
+    display: flex;
+
+    gap: 22px;
+
+    margin-bottom: 28px;
+
+    position: relative;
+
+}
+
+.marcador-historico {
+
+    width: 16px;
+
+    height: 16px;
+
+    flex-shrink: 0;
+
+    margin-top: 7px;
+
+    background: var(--dourado);
+
+    border: 3px solid var(--fundo);
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 2px var(--dourado);
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+.evento-historico h3 {
+
+    color: var(--dourado-claro);
+
+    font-family: 'Cinzel', serif;
+
+    font-size: 1rem;
+
+    margin-bottom: 5px;
+
+}
+
+.evento-historico p {
+
+    color: var(--texto-secundario);
+
+    font-size: 0.9rem;
+
+}
+
+
+/* ==========================================================
+   13. RESUMO
+========================================================== */
+
+.resumo-cartao {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 14px;
+
+}
+
+.resumo-cartao p {
+
+    padding: 20px;
+
+    background: var(--painel);
+
+    border: 1px solid var(--borda);
+
+    border-radius: 12px;
+
+    color: var(--texto-secundario);
+
+    font-size: 0.9rem;
+
+}
+
+.resumo-cartao p::before {
+
+    content: "✦";
+
+    color: var(--dourado);
+
+    margin-right: 10px;
+
+}
+
+
+/* ==========================================================
+   14. QUESTIONÁRIO
+========================================================== */
+
+.descricao-questionario {
+
+    margin-bottom: 25px;
+
+    color: var(--texto-secundario);
+
+    font-size: 0.9rem;
+
+}
+
+.pergunta {
+
+    margin-bottom: 25px;
+
+    padding: 25px;
+
+    background: var(--painel);
+
+    border: 1px solid var(--borda);
+
+    border-radius: var(--raio);
+
+}
+
+.pergunta h3 {
+
+    margin-bottom: 20px;
+
+    color: var(--texto);
+
+    font-size: 1rem;
+
+    line-height: 1.6;
+
+}
+
+.alternativa {
+
+    width: 100%;
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    padding: 14px 17px;
+
+    text-align: left;
+
+    background: var(--fundo-profundo);
+
+    color: var(--texto-secundario);
+
+    border: 1px solid rgba(185, 197, 208, 0.16);
+
+    border-radius: 10px;
+
+    font-size: 0.9rem;
+
+    transition: 0.25s;
+
+}
+
+.alternativa:hover:not(:disabled) {
+
+    border-color: var(--dourado);
+
+    color: var(--texto);
+
+    background: var(--painel-claro);
+
+}
+
+.alternativa:disabled {
+
+    cursor: default;
+
+    opacity: 0.85;
+
+}
+
+.alternativa.correta {
+
+    background: rgba(36, 84, 63, 0.45);
+
+    border-color: #4CBA7B;
+
+    color: #A7E7BE;
+
+}
+
+.alternativa.incorreta {
+
+    background: rgba(184, 59, 120, 0.2);
+
+    border-color: var(--magenta);
+
+    color: #F0A5C8;
+
+}
+
+.feedback {
+
+    margin-top: 12px;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+}
+
+.feedback-correto {
+
+    color: #7ED6A1;
+
+}
+
+.feedback-incorreto {
+
+    color: #E477AB;
+
+}
+
+
+/* ==========================================================
+   15. RESULTADO
+========================================================== */
+
+.resultado-questionario {
+
+    margin-top: 25px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    background: var(--fundo-profundo);
+
+    border: 1px solid var(--borda);
+
+    border-radius: var(--raio);
+
+}
+
+.resultado-questionario span {
+
+    display: block;
+
+    color: var(--dourado-claro);
+
+    font-family: 'Cinzel', serif;
+
+    font-size: 2rem;
+
+    font-weight: 700;
+
+}
+
+.resultado-questionario p {
+
+    color: var(--texto-secundario);
+
+    font-size: 0.9rem;
+
+}
+
+.resultado-finalizado {
+
+    border-color: var(--verde-hover);
+
+}
+
+.botao-reiniciar {
+
+    display: block;
+
+    margin: 18px auto 0;
+
+    padding: 12px 22px;
+
+    background: transparent;
+
+    border: 1px solid var(--magenta);
+
+    border-radius: 8px;
+
+    color: #E477AB;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    transition: 0.25s;
+
+}
+
+.botao-reiniciar:hover {
+
+    background: var(--magenta);
+
+    color: white;
+
+}
+
+
+/* ==========================================================
+   16. CONCLUSÃO
+========================================================== */
+
+.conclusao-aula {
+
+    margin-top: 75px;
+
+    padding: 45px 35px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #142B45,
+            #183B4D
+        );
+
+    border: 1px solid var(--borda);
+
+    border-radius: 22px;
+
+}
+
+.simbolo-conclusao {
+
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--dourado-claro);
+
+    font-family: serif;
+
+    font-size: 3rem;
+
+}
+
+.conclusao-aula h2 {
+
+    margin-bottom: 15px;
+
+    font-family: 'Cinzel', serif;
+
+    font-size: clamp(1.4rem, 3vw, 2rem);
+
+    color: var(--texto);
+
+}
+
+.conclusao-aula p {
+
+    max-width: 650px;
+
+    margin: 0 auto 25px;
+
+    color: var(--texto-secundario);
+
+    font-size: 0.92rem;
+
+}
+
+.botao-proxima-aula {
+
+    display: inline-block;
+
+    padding: 13px 25px;
+
+    background: var(--verde);
+
+    border: 1px solid var(--dourado);
+
+    border-radius: 9px;
+
+    color: var(--texto);
+
+    font-size: 0.9rem;
+
+    font-weight: 700;
+
+    transition: 0.25s;
+
+}
+
+.botao-proxima-aula:hover {
+
+    background: var(--verde-hover);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+
+}
+
+
+/* ==========================================================
+   17. RODAPÉ
+========================================================== */
+
+.rodape-aula {
+
+    padding: 30px 20px;
+
+    text-align: center;
+
+    background: var(--fundo-profundo);
+
+    border-top: 1px solid var(--borda);
+
+}
+
+.rodape-aula p {
+
+    color: var(--dourado);
+
+    font-family: 'Cinzel', serif;
+
+    font-size: 0.9rem;
+
+    letter-spacing: 1px;
+
+}
+
+.rodape-aula small {
+
+    color: var(--texto-secundario);
+
+    font-size: 0.75rem;
+
+}
+
+
+/* ==========================================================
+   18. RESPONSIVIDADE
+========================================================== */
+
+@media (max-width: 800px) {
+
+    .introducao-aula {
+
+        padding: 35px;
+
+    }
+
+    .cartoes-objetivos {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .cartao-objetivo {
+
+        display: grid;
+
+        grid-template-columns: 45px 1fr;
+
+        column-gap: 12px;
+
+        align-items: center;
+
+    }
+
+    .icone-objetivo {
+
+        grid-row: span 2;
+
+        margin: 0;
+
+    }
+
+    .cartao-objetivo h3 {
+
+        margin-bottom: 3px;
+
+    }
+
+    .cartao-objetivo p {
+
+        grid-column: 2;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .cabecalho-aula {
+
+        padding: 13px 5%;
+
+        gap: 10px;
+
+    }
+
+    .botao-voltar {
+
+        font-size: 0.72rem;
+
+    }
+
+    .identidade-aula span {
+
+        font-size: 1rem;
+
+    }
+
+    .identidade-aula small {
+
+        display: none;
+
+    }
+
+    .identificacao-disciplina {
+
+        font-size: 0.58rem;
+
+        letter-spacing: 0.5px;
+
+    }
+
+    .conteudo-aula {
+
+        width: 92%;
+
+        padding-top: 25px;
+
+    }
+
+    .introducao-aula {
+
+        min-height: auto;
+
+        padding: 30px 23px;
+
+        flex-direction: column-reverse;
+
+        align-items: flex-start;
+
+        gap: 20px;
+
+    }
+
+    .simbolo-aula {
+
+        width: 90px;
+
+        height: 90px;
+
+        align-self: flex-end;
+
+    }
+
+    .simbolo-aula span {
+
+        font-size: 2.8rem;
+
+    }
+
+    .simbolo-aula small {
+
+        font-size: 0.55rem;
+
+    }
+
+    .informacoes-aula h1 {
+
+        font-size: 1.85rem;
+
+    }
+
+    .informacoes-aula p {
+
+        font-size: 0.88rem;
+
+    }
+
+    .secao-aula {
+
+        margin-top: 45px;
+
+    }
+
+    .titulo-secao h2 {
+
+        font-size: 1.15rem;
+
+    }
+
+    .bloco-explicacao {
+
+        padding: 22px 18px;
+
+    }
+
+    .comparacao-linguas {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .resumo-cartao {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .palavra-destaque {
+
+        padding: 30px 15px;
+        
+
+    }
+
+    .pergunta {
+
+        padding: 20px 16px;
+
+    }
+
+    .conclusao-aula {
+
+        padding: 35px 20px;
+
+        margin-top: 50px;
+
+    }
+
+}
+
+/* ==========================================================
+   LINGUAE — DESTAQUE DAS LETRAS HEBRAICAS
+   ========================================================== */
+
+.cartao-lingua .palavra-destaque {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px;
+    gap: 12px;
+}
+
+.cartao-lingua .palavra-destaque span {
+    font-family: "Times New Roman", serif;
+    font-size: 4.5rem;
+    font-weight: 500;
+    line-height: 1.3;
+    direction: rtl;
+    color: #E6C875;
+}
+
+.cartao-lingua h3 {
+    font-size: 1.05rem;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* Ajuste para celulares */
+
+@media (max-width: 600px) {
+
+    .cartao-lingua .palavra-destaque {
+        min-height: 80px;
+    }
+
+    .cartao-lingua .palavra-destaque span {
+        font-size: 3.5rem;
+    }
+
+}
