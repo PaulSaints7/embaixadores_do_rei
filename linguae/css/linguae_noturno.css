@@ -1,0 +1,1430 @@
+/* ==========================================================
+   LINGUAE — ESCOLA DE LÍNGUAS BÍBLICAS
+   VERSÃO NOTURNA
+
+   Arquivo: css/linguae_noturno.css
+
+   IDENTIDADE VISUAL:
+   Azul-marinho
+   Verde-floresta
+   Amarelo-dourado
+   Magenta
+
+   DESENVOLVIMENTO:
+   Mobile First
+========================================================== */
+
+
+/* ==========================================================
+   1. VARIÁVEIS
+========================================================== */
+
+:root {
+
+    --azul-fundo: #101D2C;
+    --azul-cabecalho: #0B1724;
+    --azul-cartao: #192B3D;
+    --azul-claro: #29445F;
+
+    --verde-floresta: #24543F;
+    --verde-profundo: #183A2C;
+    --verde-claro: #3D7658;
+
+    --dourado: #D2AC52;
+    --dourado-claro: #E8CC83;
+
+    --magenta: #B83B78;
+    --magenta-claro: #E47BAA;
+
+    --branco: #F5F7F9;
+    --texto-claro: #E1E7ED;
+    --texto-secundario: #B9C5D0;
+
+    --borda: rgba(255,255,255,0.10);
+
+    --fonte-titulo: 'Cinzel', serif;
+    --fonte-texto: 'Inter', sans-serif;
+
+}
+
+
+/* ==========================================================
+   2. RESET
+========================================================== */
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    font-family: var(--fonte-texto);
+
+    background: var(--azul-fundo);
+
+    color: var(--branco);
+
+}
+
+
+a {
+
+    color: inherit;
+    text-decoration: none;
+
+}
+
+
+button {
+
+    font-family: inherit;
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+
+/* ==========================================================
+   3. ESTRUTURA PRINCIPAL
+========================================================== */
+
+.pagina {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.conteudo {
+
+    width: 100%;
+
+    max-width: 1150px;
+
+    margin: 0 auto;
+
+    flex: 1;
+
+}
+
+
+/* ==========================================================
+   4. CABEÇALHO
+========================================================== */
+
+.cabecalho {
+
+    min-height: 75px;
+
+    padding: 10px 6%;
+
+    background: var(--azul-cabecalho);
+
+    border-bottom: 2px solid var(--dourado);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+
+.marca {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+.marca-simbolo {
+
+    width: 43px;
+
+    height: 43px;
+
+    border: 1px solid var(--dourado);
+
+    border-radius: 5px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 25px;
+
+    color: var(--dourado-claro);
+
+}
+
+
+.marca-texto h1 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 21px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: var(--branco);
+
+}
+
+
+.marca-texto span {
+
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: 9px;
+
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    color: var(--dourado-claro);
+
+}
+
+
+.cabecalho-acoes {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 17px;
+
+}
+
+
+.identificacao {
+
+    font-size: 9px;
+
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    color: var(--texto-secundario);
+
+}
+
+
+.perfil {
+
+    width: 36px;
+
+    height: 36px;
+
+    border: 1px solid rgba(255,255,255,0.25);
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: var(--dourado-claro);
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+}
+
+
+/* ==========================================================
+   5. APRESENTAÇÃO
+========================================================== */
+
+.apresentacao {
+
+    padding: 32px 7% 25px;
+
+    border-bottom: 1px solid var(--borda);
+
+}
+
+
+.etiqueta {
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    color: var(--dourado-claro);
+
+}
+
+
+.apresentacao h2 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: clamp(23px, 3vw, 32px);
+
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    color: var(--branco);
+
+}
+
+
+.apresentacao p {
+
+    margin-top: 9px;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    color: var(--texto-secundario);
+
+}
+
+
+/* ==========================================================
+   6. ÁREA DAS DISCIPLINAS
+========================================================== */
+
+.area-disciplinas {
+
+    padding: 25px 7% 20px;
+
+}
+
+
+.titulo-secao {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    margin-bottom: 17px;
+
+}
+
+
+.titulo-secao > div > span {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.4px;
+
+    color: var(--magenta-claro);
+
+}
+
+
+.titulo-secao h2 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 19px;
+
+    font-weight: 600;
+
+    color: var(--branco);
+
+}
+
+
+.contador {
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    color: var(--texto-secundario);
+
+}
+
+
+/* ==========================================================
+   7. ABAS
+========================================================== */
+
+.abas {
+
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 9px;
+
+    margin-bottom: 13px;
+
+}
+
+
+.aba {
+
+    min-height: 58px;
+
+    padding: 9px 12px;
+
+    border: 1px solid var(--borda);
+
+    border-radius: 6px;
+
+    background: var(--azul-cartao);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    color: var(--texto-secundario);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.25s ease,
+                border-color 0.25s ease,
+                color 0.25s ease;
+
+}
+
+
+.aba-letra {
+
+    font-family: serif;
+
+    font-size: 23px;
+
+}
+
+
+.aba-hebraico.ativa {
+
+    background: var(--verde-profundo);
+
+    border-color: var(--dourado);
+
+    color: var(--branco);
+
+}
+
+
+.aba-hebraico.ativa .aba-letra {
+
+    color: var(--dourado-claro);
+
+}
+
+
+.aba-grego.ativa {
+
+    background: #382035;
+
+    border-color: var(--magenta);
+
+    color: var(--branco);
+
+}
+
+
+.aba-grego.ativa .aba-letra {
+
+    color: var(--magenta-claro);
+
+}
+
+
+.aba:not(.ativa):hover {
+
+    background: var(--azul-claro);
+
+    color: var(--branco);
+
+}
+
+
+.aba:focus-visible {
+
+    outline: 2px solid var(--dourado-claro);
+
+    outline-offset: 3px;
+
+}
+
+
+/* ==========================================================
+   8. PAINÉIS DAS DISCIPLINAS
+========================================================== */
+
+.painel {
+
+    min-height: 335px;
+
+    padding: 22px 25px;
+
+    border: 1px solid var(--borda);
+
+    border-radius: 8px;
+
+    background: var(--azul-cartao);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    animation: aparecer 0.3s ease;
+
+}
+
+
+.painel[hidden] {
+
+    display: none;
+
+}
+
+
+.painel-hebraico {
+
+    border-top: 3px solid var(--dourado);
+
+}
+
+
+.painel-grego {
+
+    border-top: 3px solid var(--magenta);
+
+}
+
+
+@keyframes aparecer {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(5px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* ==========================================================
+   9. CABEÇALHO DOS PAINÉIS
+========================================================== */
+
+.painel-superior {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+
+.disciplina-numero {
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.2px;
+
+    color: var(--texto-secundario);
+
+}
+
+
+.disciplina-simbolo {
+
+    font-size: 17px;
+
+    color: var(--dourado);
+
+}
+
+
+.painel-grego .disciplina-simbolo {
+
+    color: var(--magenta-claro);
+
+}
+
+
+/* ==========================================================
+   10. IDENTIDADE DAS LÍNGUAS
+========================================================== */
+
+.painel-identidade {
+
+    text-align: center;
+
+    padding: 18px 0 12px;
+
+}
+
+
+.letras-hebraicas,
+.letras-gregas {
+
+    font-family: serif;
+
+    font-size: clamp(37px, 6vw, 55px);
+
+    font-weight: 500;
+
+    letter-spacing: 8px;
+
+    line-height: 1.5;
+
+}
+
+
+.letras-hebraicas {
+
+    color: var(--dourado-claro);
+
+}
+
+
+.letras-gregas {
+
+    color: var(--magenta-claro);
+
+}
+
+
+.linha-decorativa {
+
+    display: block;
+
+    width: 65px;
+
+    height: 2px;
+
+    margin: 10px auto;
+
+    background: var(--dourado);
+
+}
+
+
+.painel-grego .linha-decorativa {
+
+    background: var(--magenta);
+
+}
+
+
+.idioma-origem {
+
+    display: block;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    color: var(--texto-secundario);
+
+}
+
+
+/* ==========================================================
+   11. DESCRIÇÃO
+========================================================== */
+
+.painel-descricao {
+
+    text-align: center;
+
+    margin-bottom: 20px;
+
+}
+
+
+.painel-descricao h3 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 22px;
+
+    font-weight: 600;
+
+    color: var(--branco);
+
+}
+
+
+.painel-descricao p {
+
+    max-width: 470px;
+
+    margin: 9px auto 0;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    color: var(--texto-secundario);
+
+}
+
+
+/* ==========================================================
+   12. RODAPÉ DOS PAINÉIS
+========================================================== */
+
+.painel-inferior {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+}
+
+
+.informacao-disciplina {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+
+    color: var(--dourado-claro);
+
+}
+
+
+.informacao-icone {
+
+    font-size: 14px;
+
+}
+
+
+.painel-grego .informacao-disciplina {
+
+    color: var(--magenta-claro);
+
+}
+
+
+/* ==========================================================
+   13. BOTÕES DE ACESSO
+========================================================== */
+
+.botao {
+
+    min-height: 43px;
+
+    min-width: 155px;
+
+    padding: 10px 15px;
+
+    border-radius: 5px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    transition: 0.25s ease;
+
+}
+
+
+.botao span {
+
+    font-size: 18px;
+
+}
+
+
+.botao-hebraico {
+
+    background: var(--dourado);
+
+    color: #17291E;
+
+}
+
+
+.botao-hebraico:hover {
+
+    background: var(--dourado-claro);
+
+}
+
+
+.botao-grego {
+
+    background: var(--magenta);
+
+    color: var(--branco);
+
+}
+
+
+.botao-grego:hover {
+
+    background: #CF4D8B;
+
+}
+
+
+/* ==========================================================
+   14. FRASE FINAL
+========================================================== */
+
+.frase-final {
+
+    padding: 17px 7% 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    text-align: center;
+
+}
+
+
+.aspas {
+
+    font-family: Georgia, serif;
+
+    font-size: 35px;
+
+    line-height: 1;
+
+    color: var(--dourado);
+
+}
+
+
+.frase-final p {
+
+    max-width: 450px;
+
+    font-size: 11px;
+
+    line-height: 1.6;
+
+    color: var(--texto-secundario);
+
+}
+
+
+/* ==========================================================
+   15. RODAPÉ GERAL
+========================================================== */
+
+.rodape {
+
+    min-height: 53px;
+
+    padding: 10px 6%;
+
+    background: var(--azul-cabecalho);
+
+    border-top: 1px solid var(--borda);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+}
+
+
+.rodape-marca {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    color: var(--dourado-claro);
+
+}
+
+
+.rodape > span {
+
+    font-size: 9px;
+
+    letter-spacing: 0.7px;
+
+    color: var(--texto-secundario);
+
+}
+
+
+.rodape-versao {
+
+    color: var(--dourado-claro) !important;
+
+}
+
+
+/* ==========================================================
+   16. TABLETS
+========================================================== */
+
+@media (min-width: 768px) {
+
+    .cabecalho {
+
+        padding-left: 9%;
+
+        padding-right: 9%;
+
+    }
+
+
+    .apresentacao {
+
+        padding-top: 40px;
+
+        padding-left: 10%;
+
+        padding-right: 10%;
+
+    }
+
+
+    .area-disciplinas {
+
+        padding-left: 10%;
+
+        padding-right: 10%;
+
+    }
+
+
+    .painel {
+
+        min-height: 370px;
+
+        padding: 28px 35px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   17. COMPUTADORES
+========================================================== */
+
+@media (min-width: 1100px) {
+
+    .cabecalho {
+
+        padding-left: calc((100% - 1050px) / 2);
+
+        padding-right: calc((100% - 1050px) / 2);
+
+    }
+
+
+    .apresentacao {
+
+        padding-top: 45px;
+
+        padding-bottom: 35px;
+
+    }
+
+
+    .area-disciplinas {
+
+        padding-top: 32px;
+
+    }
+
+
+}
+
+
+/* ==========================================================
+   18. CELULARES
+========================================================== */
+
+@media (max-width: 600px) {
+
+
+    .cabecalho {
+
+        min-height: 65px;
+
+        padding: 9px 4%;
+
+    }
+
+
+    .marca {
+
+        gap: 9px;
+
+    }
+
+
+    .marca-simbolo {
+
+        width: 36px;
+
+        height: 36px;
+
+        font-size: 21px;
+
+    }
+
+
+    .marca-texto h1 {
+
+        font-size: 17px;
+
+        letter-spacing: 1.5px;
+
+    }
+
+
+    .marca-texto span {
+
+        font-size: 7px;
+
+        letter-spacing: 0.6px;
+
+    }
+
+
+    .cabecalho-acoes {
+
+        gap: 9px;
+
+    }
+
+
+    .identificacao {
+
+        font-size: 7px;
+
+        letter-spacing: 0.4px;
+
+    }
+
+
+    .perfil {
+
+        width: 31px;
+
+        height: 31px;
+
+    }
+
+
+    /* APRESENTAÇÃO */
+
+    .apresentacao {
+
+        padding: 25px 5% 21px;
+
+    }
+
+
+    .etiqueta {
+
+        font-size: 8px;
+
+        margin-bottom: 9px;
+
+    }
+
+
+    .apresentacao h2 {
+
+        font-size: 22px;
+
+    }
+
+
+    .apresentacao p {
+
+        font-size: 11px;
+
+        max-width: 300px;
+
+    }
+
+
+    /* DISCIPLINAS */
+
+    .area-disciplinas {
+
+        padding: 22px 4% 15px;
+
+    }
+
+
+    .titulo-secao {
+
+        margin-bottom: 13px;
+
+    }
+
+
+    .titulo-secao h2 {
+
+        font-size: 17px;
+
+    }
+
+
+    .contador {
+
+        font-size: 8px;
+
+    }
+
+
+    /* ABAS */
+
+    .abas {
+
+        gap: 7px;
+
+        margin-bottom: 10px;
+
+    }
+
+
+    .aba {
+
+        min-height: 52px;
+
+        padding: 7px 5px;
+
+        gap: 7px;
+
+        font-size: 10px;
+
+    }
+
+
+    .aba-letra {
+
+        font-size: 21px;
+
+    }
+
+
+    /* PAINÉIS */
+
+    .painel {
+
+        min-height: 320px;
+
+        padding: 17px 15px;
+
+    }
+
+
+    .disciplina-numero {
+
+        font-size: 8px;
+
+    }
+
+
+    .letras-hebraicas,
+    .letras-gregas {
+
+        font-size: 37px;
+
+        letter-spacing: 5px;
+
+    }
+
+
+    .idioma-origem {
+
+        font-size: 8px;
+
+        letter-spacing: 1px;
+
+    }
+
+
+    .painel-descricao h3 {
+
+        font-size: 19px;
+
+    }
+
+
+    .painel-descricao p {
+
+        font-size: 11px;
+
+        line-height: 1.6;
+
+    }
+
+
+    .painel-inferior {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 13px;
+
+    }
+
+
+    .informacao-disciplina {
+
+        justify-content: center;
+
+        font-size: 8px;
+
+    }
+
+
+    .botao {
+
+        width: 100%;
+
+        min-height: 44px;
+
+        font-size: 11px;
+
+    }
+
+
+    /* FRASE FINAL */
+
+    .frase-final {
+
+        padding: 12px 5% 20px;
+
+    }
+
+
+    .frase-final p {
+
+        font-size: 10px;
+
+    }
+
+
+    /* RODAPÉ */
+
+    .rodape {
+
+        min-height: 48px;
+
+        padding: 9px 4%;
+
+    }
+
+
+    .rodape-marca {
+
+        font-size: 10px;
+
+    }
+
+
+    .rodape > span {
+
+        font-size: 7px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   19. CELULARES ESTREITOS
+========================================================== */
+
+@media (max-width: 360px) {
+
+
+    .identificacao {
+
+        display: none;
+
+    }
+
+
+    .apresentacao h2 {
+
+        font-size: 20px;
+
+    }
+
+
+    .aba {
+
+        font-size: 9px;
+
+    }
+
+
+    .painel {
+
+        padding: 15px 12px;
+
+    }
+
+
+    .letras-hebraicas,
+    .letras-gregas {
+
+        font-size: 32px;
+
+        letter-spacing: 3px;
+
+    }
+
+
+    .painel-descricao h3 {
+
+        font-size: 17px;
+
+    }
+
+
+    .rodape > span:nth-child(2) {
+
+        font-size: 6px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   20. ACESSIBILIDADE
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+
+
+/* ==========================================================
+   FIM DO ARQUIVO
+   LINGUAE — VERSÃO NOTURNA
+========================================================== */
