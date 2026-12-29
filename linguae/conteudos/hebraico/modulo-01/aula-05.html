@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#101D2C">
+
+    <title>Aula 05 — Primeiras descobertas | LINGUAE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Hebrew:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../../../css/aula.css">
+
+    <style>
+        /* Elementos visuais específicos desta aula */
+
+        .alfabeto-pratico {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 14px;
+            margin: 25px 0;
+        }
+
+        .letra-pratica {
+            padding: 18px 10px;
+            border-radius: 12px;
+            background: rgba(36, 84, 63, 0.18);
+            border: 1px solid rgba(210, 172, 82, 0.3);
+            text-align: center;
+        }
+
+        .letra-pratica .caractere {
+            display: block;
+            font-family: "Noto Sans Hebrew", serif;
+            font-size: 3.5rem;
+            color: #E6C875;
+            line-height: 1.5;
+        }
+
+        .letra-pratica strong {
+            display: block;
+            color: #F5F7F9;
+            margin-top: 5px;
+        }
+
+        .letra-pratica small {
+            display: block;
+            color: #B9C5D0;
+            margin-top: 4px;
+        }
+
+        .palavra-hebraica-grande {
+            font-family: "Noto Sans Hebrew", serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            color: #E6C875;
+            text-align: center;
+            direction: rtl;
+            line-height: 1.8;
+            margin: 12px 0;
+        }
+
+        .cartao-palavra {
+            padding: 22px;
+            border-radius: 14px;
+            background: rgba(36, 84, 63, 0.15);
+            border: 1px solid rgba(210, 172, 82, 0.3);
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .cartao-palavra h3 {
+            color: #E6C875;
+            margin-bottom: 8px;
+        }
+
+        .cartao-palavra .transliteracao {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #F5F7F9;
+        }
+
+        .cartao-palavra .significado {
+            color: #B9C5D0;
+            margin-top: 5px;
+        }
+
+        .estrutura-palavra {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .estrutura-palavra span {
+            padding: 12px 18px;
+            border-radius: 10px;
+            background: rgba(36, 84, 63, 0.25);
+            color: #E6C875;
+            font-family: "Noto Sans Hebrew", serif;
+            font-size: 2.3rem;
+        }
+
+        .estrutura-palavra .sinal {
+            color: #F5F7F9;
+            font-family: "Inter", sans-serif;
+            font-size: 1rem;
+        }
+
+        .dica-leitura {
+            padding: 18px;
+            border-left: 4px solid #D2AC52;
+            background: rgba(210, 172, 82, 0.09);
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .dica-leitura strong {
+            color: #E6C875;
+        }
+
+        @media (max-width: 600px) {
+
+            .alfabeto-pratico {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 9px;
+            }
+
+            .letra-pratica .caractere {
+                font-size: 2.8rem;
+            }
+
+            .letra-pratica {
+                padding: 12px 6px;
+            }
+
+            .estrutura-palavra span {
+                font-size: 1.8rem;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =====================================================
+         CABEÇALHO
+    ====================================================== -->
+
+    <header class="cabecalho-aula">
+
+        <a href="aula-04.html" class="botao-voltar">
+            ← Aula anterior
+        </a>
+
+        <div class="identidade-aula">
+
+            <span class="identificacao-disciplina">
+                HEBRAICO BÍBLICO
+            </span>
+
+            <span>LINGUAE</span>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         CONTEÚDO PRINCIPAL
+    ====================================================== -->
+
+    <main class="conteudo-aula">
+
+
+        <!-- =================================================
+             APRESENTAÇÃO
+        ================================================== -->
+
+        <section class="introducao-aula">
+
+            <div class="informacoes-aula">
+
+                <span class="etiqueta-aula">
+                    MÓDULO 01 · AULA 05
+                </span>
+
+                <h1>
+                    Primeiras descobertas
+                </h1>
+
+                <p>
+                    Chegou a hora de colocar nossos conhecimentos
+                    em prática!
+                </p>
+
+                <p>
+                    Vamos reconhecer letras, observar sinais
+                    vocálicos e descobrir algumas palavras
+                    importantes do vocabulário hebraico bíblico.
+                </p>
+
+            </div>
+
+            <div class="simbolo-aula">
+
+                <span>שָׁלוֹם</span>
+
+                <small>
+                    Shalom · Paz
+                </small>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             OBJETIVOS
+        ================================================== -->
+
+        <section class="secao-aula">
+
+            <h2 class="titulo-secao">
+                O que vamos aprender?
+            </h2>
+
+            <div class="cartoes-objetivos">
+
+                <article class="cartao-objetivo">
+
+                    <h3>Reconhecer</h3>
+
+                    <p>
+                        Identificar algumas letras
+                        hebraicas em palavras.
+                    </p>
+
+                </article>
+
+                <article class="cartao-objetivo">
+
+                    <h3>Observar</h3>
+
+                    <p>
+                        Perceber como os sinais vocálicos
+                        acompanham as consoantes.
+                    </p>
+
+                </article>
+
+                <article class="cartao-objetivo">
+
+                    <h3>Ler</h3>
+
+                    <p>
+                        Experimentar a leitura de
+                        palavras simples.
+                    </p>
+
+                </article>
+
+                <article class="cartao-objetivo">
+
+                    <h3>Descobrir</h3>
+
+                    <p>
+                        Conhecer palavras importantes
+                        do vocabulário bíblico.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             1. RECONHECENDO AS LETRAS
+        ================================================== -->
+
+        <section class="secao-aula">
+
+            <h2 class="titulo-secao">
+                1. Vamos reconhecer algumas letras?
+            </h2>
+
+            <div class="bloco-explicacao">
+
+                <p>
+                    Na aula anterior, conhecemos as 22 letras
+                    do alfabeto hebraico.
+                </p>
+
+                <p>
+                    Agora vamos selecionar algumas delas e
+                    começar a reconhecê-las visualmente.
+                </p>
+
+                <p>
+                    Observe cada caractere e procure associá-lo
+                    ao seu nome.
+                </p>
+
+            </div>
+
+
+            <div class="alfabeto-pratico">
+
+                <div class="letra-pratica">
+
+                    <span class="caractere">א</span>
+
+                    <strong>Alef</strong>
+
+                    <small>Consoante</small>
+
+                </div>
+
+                <div class="letra-pratica">
+
+                    <span class="caractere">ב</span>
+
+                    <strong>Bet</strong>
+
+                    <small>B / V</small>
+
+                </div>
+
+                <div class="letra-pratica">
+
+                    <span class="caractere">מ</span>
+
+                    <strong>Mem</strong>
+
+                    <small>M</small>
+
+                </div>
+
+                <div class="letra-pratica">
+
+                    <span class="caractere">ל</span>
+
+                    <strong>Lamed</strong>
+
+                    <small>L</small>
+
+                </div>
+
+                <div class="letra-pratica">
+
+                    <span class="caractere">ש</span>
+
+                    <strong>Shin</strong>
+
+                    <small>SH</small>
+
+                </div>
+
+                <div class="letra-pratica">
+
+                    <span class="caractere">ת</span>
+
+                    <strong>Tav</strong>
+
+                    <small>T</small>
+
+                </div>
+
+                <div class="letra-pratica">
+
+                    <span class="caractere">ר</span>
+
+                    <strong>Resh</strong>
+
+                    <small>R</small>
+
+                </div>
+
+                <div class="letra-pratica">
+
+                    <span class="caractere">ס</span>
+
+                    <strong>Samekh</strong>
+
+                    <small>S</small>
+
+                </div>
+
+                <div class="letra-pratica">
+
+                    <span class="caractere">פ</span>
+
+                    <strong>Pe</strong>
+
+                    <small>P / F</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="dica-leitura">
+
+                <strong>Uma dica importante:</strong>
+
+                <p>
+                    Não tente memorizar todas as letras de uma
+                    só vez. Primeiro, observe o formato de cada
+                    uma. Depois, associe o caractere ao nome e
+                    ao som que representa.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             2. CONSOANTES E SINAIS VOCÁLICOS
+        ================================================== -->
+
+        <section class="secao-aula">
+
+            <h2 class="titulo-secao">
+                2. Como as letras recebem sons vocálicos?
+            </h2>
+
+            <div class="bloco-explicacao">
+
+                <p>
+                    Já sabemos que as letras hebraicas
+                    representam principalmente consoantes.
+                </p>
+
+                <p>
+                    Mas como sabemos qual vogal deve acompanhar
+                    uma consoante?
+                </p>
+
+                <p>
+                    Uma das maneiras é observar os sinais
+                    vocálicos chamados de <strong>niqqud</strong>.
+                </p>
+
+            </div>
+
+
+            <div class="cartao-palavra">
+
+                <h3>Observe a letra Bet</h3>
+
+                <div class="palavra-hebraica-grande">
+                    ב
+                </div>
+
+                <p>
+                    Esta é a letra Bet.
+                </p>
+
+            </div>
+
+
+            <div class="comparacao-linguas">
+
+                <div class="cartao-lingua">
+
+                    <h3>Bet + Pataḥ</h3>
+
+                    <div class="palavra-hebraica-grande">
+                        בַ
+                    </div>
+
+                    <p>
+                        Som aproximado: BA
+                    </p>
+
+                </div>
+
+
+                <div class="cartao-lingua">
+
+                    <h3>Bet + Hiriq</h3>
+
+                    <div class="palavra-hebraica-grande">
+                        בִ
+                    </div>
+
+                    <p>
+                        Som aproximado: BI
+                    </p>
+
+                </div>
+
+
+                <div class="cartao-lingua">
+
+                    <h3>Bet + Qamats</h3>
+
+                    <div class="palavra-hebraica-grande">
+                        בָ
+                    </div>
+
+                    <p>
+                        Som aproximado: BA
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="bloco-explicacao">
+
+                <p>
+                    Perceba que a letra principal permanece
+                    a mesma. O que muda é o sinal vocálico
+                    que aparece associado a ela.
+                </p>
+
+                <p>
+                    Os exemplos apresentam sons aproximados.
+                    A pronúncia histórica do hebraico bíblico
+                    possui particularidades que estudaremos
+                    progressivamente.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             3. PRIMEIRAS PALAVRAS
+        ================================================== -->
+
+        <section class="secao-aula">
+
+            <h2 class="titulo-secao">
+                3. Vamos descobrir nossas primeiras palavras!
+            </h2>
+
+            <div class="bloco-explicacao">
+
+                <p>
+                    Agora vamos observar palavras reais do
+                    vocabulário hebraico.
+                </p>
+
+                <p>
+                    Não precisamos dominar todas as regras
+                    gramaticais para começar a reconhecer
+                    algumas palavras.
+                </p>
+
+                <p>
+                    Observe os caracteres, a pronúncia
+                    aproximada e o significado.
+                </p>
+
+            </div>
+
+
+            <!-- PALAVRA 1 -->
+
+            <div class="cartao-palavra">
+
+                <h3>1. Pai</h3>
+
+                <div class="palavra-hebraica-grande" dir="rtl">
+                    אָב
+                </div>
+
+                <p class="transliteracao">
+                    Av
+                </p>
+
+                <p class="significado">
+                    Significado: pai.
+                </p>
+
+                <p>
+                    Uma palavra muito importante na linguagem
+                    familiar e religiosa do Antigo Testamento.
+                </p>
+
+            </div>
+
+
+            <!-- PALAVRA 2 -->
+
+            <div class="cartao-palavra">
+
+                <h3>2. Mãe</h3>
+
+                <div class="palavra-hebraica-grande" dir="rtl">
+                    אֵם
+                </div>
+
+                <p class="transliteracao">
+                    Em
+                </p>
+
+                <p class="significado">
+                    Significado: mãe.
+                </p>
+
+            </div>
+
+
+            <!-- PALAVRA 3 -->
+
+            <div class="cartao-palavra">
+
+                <h3>3. Rei</h3>
+
+                <div class="palavra-hebraica-grande" dir="rtl">
+                    מֶלֶךְ
+                </div>
+
+                <p class="transliteracao">
+                    Melekh
+                </p>
+
+                <p class="significado">
+                    Significado: rei.
+                </p>
+
+                <p>
+                    Observe as letras Mem, Lamed e Kaf.
+                    A letra Kaf aparece em sua forma final.
+                </p>
+
+            </div>
+
+
+            <!-- PALAVRA 4 -->
+
+            <div class="cartao-palavra">
+
+                <h3>4. Paz</h3>
+
+                <div class="palavra-hebraica-grande" dir="rtl">
+                    שָׁלוֹם
+                </div>
+
+                <p class="transliteracao">
+                    Shalom
+                </p>
+
+                <p class="significado">
+                    Significado: paz.
+                </p>
+
+                <p>
+                    Uma das palavras hebraicas mais conhecidas.
+                    Seu significado pode envolver também
+                    integridade, bem-estar e plenitude.
+                </p>
+
+            </div>
+
+
+            <!-- PALAVRA 5 -->
+
+            <div class="cartao-palavra">
+
+                <h3>5. Livro</h3>
+
+                <div class="palavra-hebraica-grande" dir="rtl">
+                    סֵפֶר
+                </div>
+
+                <p class="transliteracao">
+                    Sefer
+                </p>
+
+                <p class="significado">
+                    Significado: livro, documento ou escrito.
+                </p>
+
+            </div>
+
+
+            <!-- PALAVRA 6 -->
+
+            <div class="cartao-palavra">
+
+                <h3>6. Torá</h3>
+
+                <div class="palavra-hebraica-grande" dir="rtl">
+                    תּוֹרָה
+                </div>
+
+                <p class="transliteracao">
+                    Torá
+                </p>
+
+                <p class="significado">
+                    Significado: instrução, ensinamento ou lei.
+                </p>
+
+                <p>
+                    No contexto bíblico, a palavra Torá possui
+                    um sentido muito mais amplo do que a ideia
+                    moderna de legislação.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             4. DESCOBRINDO A ESTRUTURA DAS PALAVRAS
+        ================================================== -->
+
+        <section class="secao-aula">
+
+            <h2 class="titulo-secao">
+                4. Como uma palavra é formada?
+            </h2>
+
+            <div class="bloco-explicacao">
+
+                <p>
+                    Vamos observar novamente a palavra
+                    <strong>Melekh</strong>, que significa rei.
+                </p>
+
+                <div class="palavra-hebraica-grande" dir="rtl">
+                    מֶלֶךְ
+                </div>
+
+                <p>
+                    Podemos identificar três letras principais:
+                </p>
+
+                <div class="estrutura-palavra">
+
+                    <span>מ</span>
+
+                    <span class="sinal">+</span>
+
+                    <span>ל</span>
+
+                    <span class="sinal">+</span>
+
+                    <span>ך</span>
+
+                </div>
+
+                <p>
+                    Mem + Lamed + Kaf final.
+                </p>
+
+                <p>
+                    Os sinais vocálicos ajudam a indicar
+                    como essas consoantes devem ser pronunciadas.
+                </p>
+
+            </div>
+
+
+            <div class="bloco-explicacao">
+
+                <h3>Observe outro exemplo</h3>
+
+                <div class="palavra-hebraica-grande" dir="rtl">
+                    אָב
+                </div>
+
+                <p>
+                    A palavra Av possui duas letras:
+                    Alef e Bet.
+                </p>
+
+                <div class="estrutura-palavra">
+
+                    <span>א</span>
+
+                    <span class="sinal">+</span>
+
+                    <span>ב</span>
+
+                </div>
+
+                <p>
+                    O sinal vocálico associado à primeira
+                    letra ajuda a indicar a pronúncia.
+                </p>
+
+            </div>
+
+
+            <div class="dica-leitura">
+
+                <strong>Uma descoberta importante:</strong>
+
+                <p>
+                    Em hebraico, precisamos aprender a observar
+                    simultaneamente as letras e os sinais
+                    que aparecem junto delas.
+                </p>
+
+                <p>
+                    Não basta reconhecer os caracteres:
+                    precisamos compreender como eles trabalham
+                    juntos na formação das palavras.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             5. UM PRIMEIRO CONTATO COM A BÍBLIA
+        ================================================== -->
+
+        <section class="secao-aula">
+
+            <h2 class="titulo-secao">
+                5. O hebraico dentro das Escrituras
+            </h2>
+
+            <div class="bloco-explicacao">
+
+                <p>
+                    O hebraico não é apenas um sistema de letras.
+                    É a língua na qual grande parte do Antigo
+                    Testamento foi originalmente composta.
+                </p>
+
+                <p>
+                    Vamos observar uma expressão muito conhecida
+                    do início do livro de Gênesis.
+                </p>
+
+            </div>
+
+
+            <div class="cartao-palavra">
+
+                <h3>Gênesis 1:1</h3>
+
+                <div class="palavra-hebraica-grande" dir="rtl">
+                    בְּרֵאשִׁית
+                </div>
+
+                <p class="transliteracao">
+                    Bereshit
+                </p>
+
+                <p class="significado">
+                    No princípio.
+                </p>
+
+                <p>
+                    Essa é a primeira palavra do texto hebraico
+                    de Gênesis.
+                </p>
+
+            </div>
+
+
+            <div class="bloco-explicacao">
+
+                <p>
+                    Observe alguns elementos presentes nessa
+                    palavra:
+                </p>
+
+                <div class="estrutura-palavra">
+
+                    <span>ב</span>
+
+                    <span>ר</span>
+
+                    <span>א</span>
+
+                    <span>ש</span>
+
+                    <span>י</span>
+
+                    <span>ת</span>
+
+                </div>
+
+                <p>
+                    Você já consegue reconhecer algumas letras
+                    que estudamos?
+                </p>
+
+                <p>
+                    Essa é a primeira aproximação entre o
+                    aprendizado do alfabeto e a leitura
+                    das Escrituras em sua língua original.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             RESUMO
+        ================================================== -->
+
+        <section class="secao-aula">
+
+            <h2 class="titulo-secao">
+                6. O que descobrimos?
+            </h2>
+
+            <div class="resumo-cartao">
+
+                <h3>Nossas primeiras leituras</h3>
+
+                <p>
+                    Reconhecemos algumas letras do alfabeto.
+                </p>
+
+                <p>
+                    Observamos como os sinais vocálicos
+                    acompanham as consoantes.
+                </p>
+
+                <p>
+                    Conhecemos palavras como Av, Em,
+                    Melekh, Shalom, Sefer e Torá.
+                </p>
+
+                <p>
+                    Identificamos letras e sinais dentro
+                    de palavras hebraicas.
+                </p>
+
+                <p>
+                    Tivemos nosso primeiro contato com
+                    uma palavra de Gênesis 1:1.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             QUESTIONÁRIO
+        ================================================== -->
+
+        <section class="secao-aula questionario-aula">
+
+            <h2 class="titulo-secao">
+                Vamos testar o conhecimento?
+            </h2>
+
+            <p>
+                Leia as perguntas e escolha a alternativa correta.
+            </p>
+
+
+            <!-- PERGUNTA 1 -->
+
+            <div class="pergunta" data-resposta="b">
+
+                <h3>
+                    1. Qual é o significado da palavra אָב?
+                </h3>
+
+                <button class="alternativa" data-opcao="a">
+                    Mãe.
+                </button>
+
+                <button class="alternativa" data-opcao="b">
+                    Pai.
+                </button>
+
+                <button class="alternativa" data-opcao="c">
+                    Rei.
+                </button>
+
+                <p class="feedback"></p>
+
+            </div>
+
+
+            <!-- PERGUNTA 2 -->
+
+            <div class="pergunta" data-resposta="c">
+
+                <h3>
+                    2. O que significa שָׁלוֹם (Shalom)?
+                </h3>
+
+                <button class="alternativa" data-opcao="a">
+                    Livro.
+                </button>
+
+                <button class="alternativa" data-opcao="b">
+                    Instrução.
+                </button>
+
+                <button class="alternativa" data-opcao="c">
+                    Paz.
+                </button>
+
+                <p class="feedback"></p>
+
+            </div>
+
+
+            <!-- PERGUNTA 3 -->
+
+            <div class="pergunta" data-resposta="a">
+
+                <h3>
+                    3. Qual é a palavra hebraica para rei?
+                </h3>
+
+                <button class="alternativa" data-opcao="a">
+                    מֶלֶךְ — Melekh.
+                </button>
+
+                <button class="alternativa" data-opcao="b">
+                    אֵם — Em.
+                </button>
+
+                <button class="alternativa" data-opcao="c">
+                    סֵפֶר — Sefer.
+                </button>
+
+                <p class="feedback"></p>
+
+            </div>
+
+
+            <!-- PERGUNTA 4 -->
+
+            <div class="pergunta" data-resposta="b">
+
+                <h3>
+                    4. Qual é a função dos sinais vocálicos?
+                </h3>
+
+                <button class="alternativa" data-opcao="a">
+                    Substituir todas as consoantes.
+                </button>
+
+                <button class="alternativa" data-opcao="b">
+                    Ajudar a indicar os sons vocálicos.
+                </button>
+
+                <button class="alternativa" data-opcao="c">
+                    Indicar apenas o final das palavras.
+                </button>
+
+                <p class="feedback"></p>
+
+            </div>
+
+
+            <!-- PERGUNTA 5 -->
+
+            <div class="pergunta" data-resposta="c">
+
+                <h3>
+                    5. Qual é a primeira palavra de Gênesis
+                    no texto hebraico?
+                </h3>
+
+                <button class="alternativa" data-opcao="a">
+                    Shalom.
+                </button>
+
+                <button class="alternativa" data-opcao="b">
+                    Melekh.
+                </button>
+
+                <button class="alternativa" data-opcao="c">
+                    Bereshit.
+                </button>
+
+                <p class="feedback"></p>
+
+            </div>
+
+
+            <!-- RESULTADO -->
+
+            <div class="resultado-questionario" id="resultado">
+
+                <h3>
+                    Resultado da atividade
+                </h3>
+
+                <p id="pontuacao">
+                    Você acertou 0 de 5 questões.
+                </p>
+
+                <p id="mensagem-resultado"></p>
+
+                <button id="reiniciar">
+                    Refazer questionário
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+     CONCLUSÃO
+================================================== -->
+
+<section class="conclusao-aula">
+
+    <span class="simbolo-conclusao">ה</span>
+
+    <h2>
+        Você começou a ler hebraico!
+    </h2>
+
+    <p>
+        Agora você já reconhece algumas letras,
+        sinais vocálicos e palavras importantes
+        do vocabulário hebraico.
+    </p>
+
+    <p>
+        Na próxima aula, vamos reunir tudo o que
+        aprendemos e consolidar nossos primeiros
+        conhecimentos de leitura.
+    </p>
+
+    <a href="aula-06.html" class="botao-proxima-aula">
+        Próxima aula →
+    </a>
+
+</section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+     RODAPÉ
+====================================================== -->
+
+<footer class="rodape-aula">
+
+    <p>
+        LINGUAE — Escola de Línguas Bíblicas
+    </p>
+
+    <small>
+        Aprender as línguas. Compreender as Escrituras.
+    </small>
+
+</footer>
+
+
+
+    <!-- =====================================================
+         QUESTIONÁRIO — JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+        const perguntas = document.querySelectorAll(".pergunta");
+
+        const resultado = document.getElementById("resultado");
+
+        const pontuacao = document.getElementById("pontuacao");
+
+        const mensagemResultado =
+            document.getElementById("mensagem-resultado");
+
+        const botaoReiniciar =
+            document.getElementById("reiniciar");
+
+
+        let acertos = 0;
+
+        let respondidas = 0;
+
+        const totalPerguntas = perguntas.length;
+
+
+        perguntas.forEach((pergunta) => {
+
+            const alternativas =
+                pergunta.querySelectorAll(".alternativa");
+
+            const respostaCorreta =
+                pergunta.dataset.resposta;
+
+            alternativas.forEach((botao) => {
+
+                botao.addEventListener("click", () => {
+
+                    if (pergunta.dataset.respondida === "true") {
+                        return;
+                    }
+
+                    pergunta.dataset.respondida = "true";
+
+                    respondidas++;
+
+                    const feedback =
+                        pergunta.querySelector(".feedback");
+
+                    const respostaEscolhida =
+                        botao.dataset.opcao;
+
+
+                    alternativas.forEach((alternativa) => {
+
+                        alternativa.disabled = true;
+
+                        if (
+                            alternativa.dataset.opcao === respostaCorreta
+                        ) {
+
+                            alternativa.classList.add("correta");
+
+                        }
+
+                    });
+
+
+                    if (respostaEscolhida === respostaCorreta) {
+
+                        acertos++;
+
+                        feedback.textContent =
+                            "Muito bem! Resposta correta.";
+
+                        feedback.classList.add("correta");
+
+                        botao.classList.add("correta");
+
+                    } else {
+
+                        feedback.textContent =
+                            "Não foi dessa vez. Observe a alternativa destacada.";
+
+                        feedback.classList.add("incorreta");
+
+                        botao.classList.add("incorreta");
+
+                    }
+
+
+                    if (respondidas === totalPerguntas) {
+
+                        mostrarResultado();
+
+                    }
+
+                });
+
+            });
+
+        });
+
+
+
+        function mostrarResultado() {
+
+            resultado.style.display = "block";
+
+            pontuacao.textContent =
+                `Você acertou ${acertos} de ${totalPerguntas} questões.`;
+
+
+            if (acertos === totalPerguntas) {
+
+                mensagemResultado.textContent =
+                    "Excelente! Você já está reconhecendo suas primeiras palavras hebraicas!";
+
+            } else if (acertos >= 3) {
+
+                mensagemResultado.textContent =
+                    "Muito bom! Você está avançando. Continue praticando!";
+
+            } else {
+
+                mensagemResultado.textContent =
+                    "Vamos revisar o conteúdo e tentar novamente. A prática fortalece a memória.";
+
+            }
+
+
+            localStorage.setItem(
+                "linguae_hebraico_modulo01_aula05",
+                JSON.stringify({
+                    acertos: acertos,
+                    total: totalPerguntas,
+                    concluido: true
+                })
+            );
+
+
+            resultado.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }
+
+
+
+        botaoReiniciar.addEventListener("click", () => {
+
+            acertos = 0;
+
+            respondidas = 0;
+
+
+            perguntas.forEach((pergunta) => {
+
+                pergunta.dataset.respondida = "false";
+
+                const alternativas =
+                    pergunta.querySelectorAll(".alternativa");
+
+                const feedback =
+                    pergunta.querySelector(".feedback");
+
+
+                alternativas.forEach((botao) => {
+
+                    botao.disabled = false;
+
+                    botao.classList.remove("correta", "incorreta");
+
+                });
+
+
+                feedback.textContent = "";
+
+                feedback.classList.remove("correta", "incorreta");
+
+            });
+
+
+            resultado.style.display = "none";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>
