@@ -1,0 +1,1976 @@
+/* =====================================================
+   ÉTICA CRISTÃ
+   LABORATÓRIO DE PENSAMENTO
+
+   IDENTIDADE VISUAL:
+   Verde-palmeiras
+   Amarelo-dourado
+   Vermelho-sangue
+   Azul-celeste
+
+   CSS PRINCIPAL
+===================================================== */
+
+
+/* =====================================================
+   01. VARIÁVEIS E CONFIGURAÇÕES GERAIS
+===================================================== */
+
+:root {
+
+    --verde: #176B45;
+    --verde-escuro: #10452F;
+    --verde-claro: #E5F2E9;
+
+    --dourado: #D9A520;
+    --dourado-claro: #F5E6B8;
+
+    --vermelho: #A52632;
+    --vermelho-claro: #F8E8E9;
+
+    --azul-celeste: #DCEFFC;
+    --azul-profundo: #173653;
+    --azul-medio: #39749B;
+
+    --branco: #FFFFFF;
+    --creme: #FFF8E9;
+    --texto: #263238;
+    --texto-suave: #61717B;
+
+    --sombra-leve: 0 8px 30px rgba(23, 54, 83, 0.07);
+
+    --sombra-forte: 0 20px 55px rgba(23, 54, 83, 0.13);
+
+    --borda: rgba(23, 54, 83, 0.10);
+
+    --fonte-titulo: "Cinzel", serif;
+    --fonte-texto: "Inter", sans-serif;
+    --fonte-literaria: "Cormorant Garamond", serif;
+
+    --largura: 1240px;
+
+}
+
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+    scroll-padding-top: 100px;
+
+}
+
+
+body {
+
+    font-family: var(--fonte-texto);
+
+    background: var(--azul-celeste);
+
+    color: var(--texto);
+
+    line-height: 1.6;
+
+    overflow-x: hidden;
+
+}
+
+
+a {
+
+    text-decoration: none;
+
+    color: inherit;
+
+}
+
+
+button {
+
+    font-family: inherit;
+
+}
+
+
+::selection {
+
+    background: var(--verde);
+
+    color: var(--branco);
+
+}
+
+
+
+/* =====================================================
+   02. CABEÇALHO
+===================================================== */
+
+.cabecalho {
+
+    width: 100%;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    backdrop-filter: blur(18px);
+
+    -webkit-backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid var(--borda);
+
+}
+
+
+.cabecalho-conteudo {
+
+    max-width: var(--largura);
+
+    min-height: 86px;
+
+    margin: auto;
+
+    padding: 0 30px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+}
+
+
+.marca {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    flex-shrink: 0;
+
+}
+
+
+.marca-simbolo {
+
+    width: 46px;
+
+    height: 46px;
+
+    border-radius: 13px;
+
+    display: grid;
+
+    place-items: center;
+
+    background: var(--verde);
+
+    color: var(--dourado);
+
+    box-shadow: 0 5px 15px rgba(23, 107, 69, 0.20);
+
+}
+
+
+.marca-simbolo span {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+}
+
+
+.marca-texto {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 2px;
+
+}
+
+
+.marca-texto strong {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 14px;
+
+    letter-spacing: 1.5px;
+
+    color: var(--verde-escuro);
+
+}
+
+
+.marca-texto small {
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.1px;
+
+    color: var(--texto-suave);
+
+}
+
+
+.menu-principal {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 31px;
+
+}
+
+
+.menu-principal a {
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    color: var(--texto-suave);
+
+    transition: 0.25s ease;
+
+    position: relative;
+
+}
+
+
+.menu-principal a::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: -9px;
+
+    left: 0;
+
+    width: 0;
+
+    height: 2px;
+
+    background: var(--dourado);
+
+    transition: width 0.25s ease;
+
+}
+
+
+.menu-principal a:hover {
+
+    color: var(--verde);
+
+}
+
+
+.menu-principal a:hover::after {
+
+    width: 100%;
+
+}
+
+
+.botao-cabecalho {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px 17px;
+
+    border-radius: 7px;
+
+    background: var(--verde);
+
+    color: var(--branco);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.8px;
+
+    transition: 0.25s ease;
+
+}
+
+
+.botao-cabecalho:hover {
+
+    background: var(--verde-escuro);
+
+    transform: translateY(-2px);
+
+}
+
+
+.botao-cabecalho span {
+
+    color: var(--dourado);
+
+    font-size: 16px;
+
+}
+
+
+
+/* =====================================================
+   03. HERO — APRESENTAÇÃO PRINCIPAL
+===================================================== */
+
+.hero {
+
+    max-width: var(--largura);
+
+    min-height: 660px;
+
+    margin: auto;
+
+    padding: 90px 30px 75px;
+
+    display: grid;
+
+    grid-template-columns: 1fr 0.95fr;
+
+    align-items: center;
+
+    gap: 50px;
+
+}
+
+
+.hero-conteudo {
+
+    max-width: 580px;
+
+}
+
+
+.hero-etiqueta {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 9px 15px;
+
+    border: 1px solid rgba(23, 107, 69, 0.20);
+
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.65);
+
+    color: var(--verde-escuro);
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.4px;
+
+    margin-bottom: 28px;
+
+}
+
+
+.ponto-verde {
+
+    width: 8px;
+
+    height: 8px;
+
+    background: var(--verde);
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 4px rgba(23, 107, 69, 0.10);
+
+}
+
+
+.hero h1 {
+
+    display: flex;
+
+    flex-direction: column;
+
+    font-family: var(--fonte-titulo);
+
+    font-size: clamp(65px, 8vw, 100px);
+
+    line-height: 0.98;
+
+    font-weight: 700;
+
+    letter-spacing: -4px;
+
+    color: var(--verde-escuro);
+
+}
+
+
+.hero h1 span {
+
+    color: var(--dourado);
+
+    font-size: 0.72em;
+
+    letter-spacing: 3px;
+
+}
+
+
+.hero-linha {
+
+    width: 95px;
+
+    height: 4px;
+
+    margin: 28px 0;
+
+    background: linear-gradient(
+
+        90deg,
+
+        var(--verde),
+
+        var(--dourado),
+
+        var(--vermelho)
+
+    );
+
+}
+
+
+.hero-subtitulo {
+
+    max-width: 500px;
+
+    font-family: var(--fonte-literaria);
+
+    font-size: 27px;
+
+    line-height: 1.3;
+
+    font-weight: 600;
+
+    color: var(--azul-profundo);
+
+    margin-bottom: 18px;
+
+}
+
+
+.hero-descricao {
+
+    max-width: 480px;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    color: var(--texto-suave);
+
+}
+
+
+.hero-acoes {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 30px;
+
+}
+
+
+.botao-principal {
+
+    min-height: 51px;
+
+    padding: 0 21px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 18px;
+
+    background: var(--verde);
+
+    color: var(--branco);
+
+    border-radius: 6px;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.8px;
+
+    box-shadow: 0 8px 20px rgba(23, 107, 69, 0.17);
+
+    transition: 0.3s ease;
+
+}
+
+
+.botao-principal:hover {
+
+    background: var(--verde-escuro);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 12px 25px rgba(23, 107, 69, 0.24);
+
+}
+
+
+.botao-principal span {
+
+    font-size: 19px;
+
+    color: var(--dourado);
+
+}
+
+
+.botao-secundario {
+
+    padding: 14px 10px;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.7px;
+
+    color: var(--azul-profundo);
+
+    transition: 0.25s ease;
+
+}
+
+
+.botao-secundario:hover {
+
+    color: var(--vermelho);
+
+}
+
+
+.hero-informacoes {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 35px;
+
+    margin-top: 52px;
+
+    padding-top: 25px;
+
+    border-top: 1px solid rgba(23, 54, 83, 0.12);
+
+}
+
+
+.hero-informacoes div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+
+.hero-informacoes strong {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 25px;
+
+    color: var(--verde);
+
+}
+
+
+.hero-informacoes span {
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.7px;
+
+    color: var(--texto-suave);
+
+}
+
+
+
+/* =====================================================
+   04. MAPA CONCEITUAL PRINCIPAL
+===================================================== */
+
+.hero-visual {
+
+    min-height: 490px;
+
+    position: relative;
+
+    display: grid;
+
+    place-items: center;
+
+}
+
+
+.visual-fundo {
+
+    position: absolute;
+
+    width: 410px;
+
+    height: 410px;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+
+            circle,
+
+            rgba(255, 255, 255, 0.9) 0%,
+
+            rgba(255, 255, 255, 0.48) 48%,
+
+            rgba(217, 165, 32, 0.08) 75%,
+
+            transparent 76%
+
+        );
+
+}
+
+
+.visual-circulo {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(23, 107, 69, 0.22);
+
+}
+
+
+.circulo-externo {
+
+    width: 390px;
+
+    height: 390px;
+
+    border-style: dashed;
+
+    animation: girar 65s linear infinite;
+
+}
+
+
+.circulo-interno {
+
+    width: 285px;
+
+    height: 285px;
+
+    border-color: rgba(217, 165, 32, 0.55);
+
+}
+
+
+.visual-centro {
+
+    width: 195px;
+
+    height: 195px;
+
+    position: relative;
+
+    z-index: 3;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    border-radius: 50%;
+
+    background: var(--verde);
+
+    border: 7px solid rgba(255, 255, 255, 0.9);
+
+    box-shadow:
+
+        0 0 0 1px var(--dourado),
+
+        0 15px 45px rgba(23, 107, 69, 0.25);
+
+}
+
+
+.centro-legenda {
+
+    color: var(--dourado-claro);
+
+    font-size: 7px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+}
+
+
+.visual-centro strong {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 24px;
+
+    line-height: 1.2;
+
+    color: var(--branco);
+
+    margin: 9px 0;
+
+}
+
+
+.centro-linha {
+
+    width: 38px;
+
+    height: 2px;
+
+    background: var(--dourado);
+
+}
+
+
+.visual-centro small {
+
+    margin-top: 9px;
+
+    font-size: 7px;
+
+    letter-spacing: 1px;
+
+    color: var(--dourado-claro);
+
+}
+
+
+.visual-no {
+
+    position: absolute;
+
+    z-index: 4;
+
+    min-width: 125px;
+
+    padding: 12px 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    border-radius: 8px;
+
+    background: var(--branco);
+
+    box-shadow: var(--sombra-forte);
+
+    border: 1px solid rgba(23, 54, 83, 0.07);
+
+}
+
+
+.visual-no span {
+
+    width: 27px;
+
+    height: 27px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 6px;
+
+    background: var(--azul-celeste);
+
+    color: var(--verde);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+}
+
+
+.visual-no strong {
+
+    font-size: 9px;
+
+    letter-spacing: 0.5px;
+
+    color: var(--azul-profundo);
+
+}
+
+
+.visual-no-1 {
+
+    top: 65px;
+
+    left: 0;
+
+}
+
+
+.visual-no-2 {
+
+    top: 65px;
+
+    right: 0;
+
+}
+
+
+.visual-no-3 {
+
+    bottom: 65px;
+
+    left: 0;
+
+}
+
+
+.visual-no-4 {
+
+    bottom: 65px;
+
+    right: 0;
+
+}
+
+
+.visual-no-2 span {
+
+    background: var(--dourado-claro);
+
+    color: #85610B;
+
+}
+
+
+.visual-no-3 span {
+
+    background: var(--vermelho-claro);
+
+    color: var(--vermelho);
+
+}
+
+
+.visual-no-4 span {
+
+    background: var(--verde-claro);
+
+}
+
+
+.visual-legenda {
+
+    position: absolute;
+
+    bottom: 5px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.2px;
+
+    color: var(--texto-suave);
+
+}
+
+
+.visual-legenda span {
+
+    width: 20px;
+
+    height: 2px;
+
+    background: var(--dourado);
+
+}
+
+
+@keyframes girar {
+
+    from {
+
+        transform: rotate(0deg);
+
+    }
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+
+
+/* =====================================================
+   05. IDENTIFICAÇÃO DAS SEÇÕES
+===================================================== */
+
+.secao-identificacao {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin-bottom: 50px;
+
+}
+
+
+.secao-identificacao span {
+
+    flex-shrink: 0;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    color: var(--verde);
+
+}
+
+
+.secao-identificacao div {
+
+    width: 100%;
+
+    height: 1px;
+
+    background: rgba(23, 54, 83, 0.15);
+
+}
+
+
+
+/* =====================================================
+   06. INVESTIGAÇÃO FILOSÓFICA
+===================================================== */
+
+.investigacao {
+
+    padding: 100px max(30px, calc((100% - var(--largura)) / 2));
+
+    background: var(--branco);
+
+}
+
+
+.investigacao-conteudo {
+
+    display: grid;
+
+    grid-template-columns: 1.1fr 0.8fr;
+
+    align-items: center;
+
+    gap: 100px;
+
+}
+
+
+.pequeno-titulo {
+
+    display: block;
+
+    margin-bottom: 17px;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    color: var(--vermelho);
+
+}
+
+
+.investigacao-texto h2 {
+
+    max-width: 600px;
+
+    font-family: var(--fonte-titulo);
+
+    font-size: clamp(30px, 4vw, 45px);
+
+    line-height: 1.35;
+
+    color: var(--azul-profundo);
+
+    margin-bottom: 25px;
+
+}
+
+
+.investigacao-texto h2 span {
+
+    color: var(--verde);
+
+}
+
+
+.investigacao-texto p {
+
+    max-width: 570px;
+
+    margin-bottom: 15px;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    color: var(--texto-suave);
+
+}
+
+
+.investigacao-texto .texto-destaque {
+
+    padding-left: 17px;
+
+    border-left: 3px solid var(--dourado);
+
+    color: var(--verde-escuro);
+
+    font-weight: 700;
+
+}
+
+
+.investigacao-card {
+
+    position: relative;
+
+    padding: 38px;
+
+    border-radius: 12px;
+
+    background: var(--azul-celeste);
+
+    border: 1px solid rgba(23, 54, 83, 0.08);
+
+    box-shadow: var(--sombra-leve);
+
+}
+
+
+.card-numero {
+
+    width: 55px;
+
+    height: 55px;
+
+    display: grid;
+
+    place-items: center;
+
+    margin-bottom: 25px;
+
+    border-radius: 50%;
+
+    background: var(--vermelho);
+
+    color: var(--branco);
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 29px;
+
+}
+
+
+.investigacao-card > span {
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    color: var(--vermelho);
+
+}
+
+
+.investigacao-card h3 {
+
+    margin: 15px 0;
+
+    font-family: var(--fonte-literaria);
+
+    font-size: 28px;
+
+    line-height: 1.25;
+
+    color: var(--azul-profundo);
+
+}
+
+
+.card-separador {
+
+    width: 50px;
+
+    height: 3px;
+
+    background: var(--dourado);
+
+    margin: 22px 0;
+
+}
+
+
+.investigacao-card p {
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+    color: var(--texto-suave);
+
+}
+
+
+.investigacao-card a {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 25px;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    color: var(--verde);
+
+}
+
+
+.investigacao-card a span {
+
+    font-size: 17px;
+
+}
+
+
+
+/* =====================================================
+   07. PERCURSO DE APRENDIZAGEM
+===================================================== */
+
+.percurso {
+
+    max-width: var(--largura);
+
+    margin: auto;
+
+    padding: 100px 30px;
+
+}
+
+
+.percurso-cabecalho {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: end;
+
+    gap: 50px;
+
+    margin-bottom: 45px;
+
+}
+
+
+.percurso-cabecalho h2,
+
+.perspectivas-cabecalho h2 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: clamp(29px, 4vw, 43px);
+
+    line-height: 1.4;
+
+    color: var(--azul-profundo);
+
+}
+
+
+.percurso-cabecalho h2 span,
+
+.perspectivas-cabecalho h2 span {
+
+    color: var(--verde);
+
+}
+
+
+.percurso-cabecalho > p {
+
+    max-width: 390px;
+
+    font-size: 12px;
+
+    line-height: 1.9;
+
+    color: var(--texto-suave);
+
+}
+
+
+.modulos-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+
+}
+
+
+.modulo-card {
+
+    min-height: 270px;
+
+    padding: 25px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    border-radius: 10px;
+
+    background: var(--branco);
+
+    border: 1px solid rgba(23, 54, 83, 0.07);
+
+    box-shadow: var(--sombra-leve);
+
+    transition: 0.3s ease;
+
+}
+
+
+.modulo-card:hover {
+
+    transform: translateY(-7px);
+
+    box-shadow: var(--sombra-forte);
+
+}
+
+
+.modulo-topo {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+
+.modulo-topo > span:first-child {
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    color: var(--texto-suave);
+
+}
+
+
+.modulo-seta {
+
+    font-size: 19px;
+
+    color: var(--verde);
+
+}
+
+
+.modulo-icone {
+
+    width: 45px;
+
+    height: 45px;
+
+    display: grid;
+
+    place-items: center;
+
+    margin: 24px 0 16px;
+
+    border-radius: 9px;
+
+    background: var(--verde-claro);
+
+    color: var(--verde);
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+}
+
+
+.modulo-card h3 {
+
+    margin-bottom: 9px;
+
+    font-family: var(--fonte-literaria);
+
+    font-size: 25px;
+
+    line-height: 1.2;
+
+    color: var(--azul-profundo);
+
+}
+
+
+.modulo-card p {
+
+    flex: 1;
+
+    font-size: 11px;
+
+    line-height: 1.8;
+
+    color: var(--texto-suave);
+
+}
+
+
+.modulo-rodape {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding-top: 18px;
+
+    margin-top: 20px;
+
+    border-top: 1px solid var(--borda);
+
+}
+
+
+.modulo-rodape span:first-child {
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.8px;
+
+    color: var(--verde);
+
+}
+
+
+.modulo-rodape span:last-child {
+
+    font-size: 17px;
+
+    color: var(--dourado);
+
+}
+
+
+.modulo-dourado .modulo-icone {
+
+    background: var(--dourado-claro);
+
+    color: #85610B;
+
+}
+
+
+.modulo-vermelho .modulo-icone {
+
+    background: var(--vermelho-claro);
+
+    color: var(--vermelho);
+
+}
+
+
+.modulo-azul .modulo-icone {
+
+    background: var(--azul-celeste);
+
+    color: var(--azul-profundo);
+
+}
+
+
+
+/* =====================================================
+   08. DUAS PERSPECTIVAS
+===================================================== */
+
+.perspectivas {
+
+    padding: 100px max(30px, calc((100% - var(--largura)) / 2));
+
+    background: var(--branco);
+
+}
+
+
+.perspectivas-cabecalho {
+
+    margin-bottom: 45px;
+
+}
+
+
+.perspectivas-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 25px;
+
+}
+
+
+.perspectiva-card {
+
+    position: relative;
+
+    min-height: 350px;
+
+    padding: 40px;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+}
+
+
+.perspectiva-autor {
+
+    background: var(--verde-escuro);
+
+    color: var(--branco);
+
+}
+
+
+.perspectiva-investigacao {
+
+    background: var(--azul-celeste);
+
+    color: var(--azul-profundo);
+
+    border: 1px solid rgba(23, 54, 83, 0.08);
+
+}
+
+
+.perspectiva-numero {
+
+    position: absolute;
+
+    top: 15px;
+
+    right: 25px;
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 75px;
+
+    font-weight: 700;
+
+    opacity: 0.10;
+
+}
+
+
+.perspectiva-etiqueta {
+
+    display: block;
+
+    margin-bottom: 22px;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    color: var(--dourado);
+
+}
+
+
+.perspectiva-card h3 {
+
+    max-width: 350px;
+
+    margin-bottom: 15px;
+
+    font-family: var(--fonte-literaria);
+
+    font-size: 34px;
+
+    line-height: 1.15;
+
+}
+
+
+.perspectiva-card p {
+
+    max-width: 440px;
+
+    font-size: 12px;
+
+    line-height: 1.9;
+
+    opacity: 0.85;
+
+}
+
+
+.perspectiva-lista {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-top: 25px;
+
+}
+
+
+.perspectiva-lista span {
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+
+.perspectiva-autor .perspectiva-lista span {
+
+    color: #E7F5EC;
+
+}
+
+
+.perspectiva-investigacao .perspectiva-etiqueta {
+
+    color: var(--vermelho);
+
+}
+
+
+.perspectiva-investigacao .perspectiva-lista span {
+
+    color: var(--verde-escuro);
+
+}
+
+
+
+/* =====================================================
+   09. CADERNO DE REFLEXÃO
+===================================================== */
+
+.caderno-chamada {
+
+    max-width: var(--largura);
+
+    margin: auto;
+
+    padding: 100px 30px;
+
+    display: grid;
+
+    grid-template-columns: 1fr 0.9fr;
+
+    align-items: center;
+
+    gap: 70px;
+
+}
+
+
+.caderno-conteudo h2 {
+
+    margin-bottom: 20px;
+
+    font-family: var(--fonte-titulo);
+
+    font-size: clamp(30px, 4vw, 44px);
+
+    line-height: 1.4;
+
+    color: var(--azul-profundo);
+
+}
+
+
+.caderno-conteudo h2 span {
+
+    color: var(--verde);
+
+}
+
+
+.caderno-conteudo p {
+
+    max-width: 480px;
+
+    margin-bottom: 28px;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    color: var(--texto-suave);
+
+}
+
+
+.caderno-visual {
+
+    min-height: 340px;
+
+    display: grid;
+
+    place-items: center;
+
+    background: rgba(255, 255, 255, 0.38);
+
+    border: 1px dashed rgba(23, 107, 69, 0.22);
+
+    border-radius: 12px;
+
+}
+
+
+.caderno-folha {
+
+    width: 270px;
+
+    min-height: 290px;
+
+    padding: 30px;
+
+    background: var(--creme);
+
+    border-radius: 4px;
+
+    transform: rotate(-4deg);
+
+    box-shadow: 12px 15px 35px rgba(23, 54, 83, 0.15);
+
+    border-top: 5px solid var(--dourado);
+
+}
+
+
+.caderno-folha > span {
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    color: var(--verde);
+
+}
+
+
+.caderno-folha h3 {
+
+    margin: 35px 0 25px;
+
+    font-family: var(--fonte-literaria);
+
+    font-size: 30px;
+
+    line-height: 1.15;
+
+    color: var(--azul-profundo);
+
+}
+
+
+.caderno-linhas {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+
+.caderno-linhas i {
+
+    width: 100%;
+
+    height: 1px;
+
+    background: rgba(23, 54, 83, 0.18);
+
+}
+
+
+.caderno-folha > strong {
+
+    display: block;
+
+    margin-top: 25px;
+
+    font-size: 7px;
+
+    letter-spacing: 0.6px;
+
+    color: var(--vermelho);
+
+}
+
+
+
+/* =====================================================
+   10. RODAPÉ
+===================================================== */
+
+.rodape {
+
+    background: var(--verde-escuro);
+
+    color: var(--branco);
+
+}
+
+
+.rodape-conteudo {
+
+    max-width: var(--largura);
+
+    margin: auto;
+
+    padding: 50px 30px 25px;
+
+}
+
+
+.rodape-marca {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+
+.rodape-marca strong {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 19px;
+
+    letter-spacing: 2px;
+
+    color: var(--dourado);
+
+}
+
+
+.rodape-marca span {
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    color: rgba(255, 255, 255, 0.65);
+
+}
+
+
+.rodape-conteudo > p {
+
+    margin-top: 18px;
+
+    font-family: var(--fonte-literaria);
+
+    font-size: 20px;
+
+    color: rgba(255, 255, 255, 0.85);
+
+}
+
+
+.rodape-linha {
+
+    height: 1px;
+
+    margin: 35px 0 20px;
+
+    background: rgba(255, 255, 255, 0.15);
+
+}
+
+
+.rodape-final {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+}
+
+
+.rodape-final span {
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    color: rgba(255, 255, 255, 0.65);
+
+}
+
+
+/* =====================================================
+   FIM DO CSS PRINCIPAL
+===================================================== */
