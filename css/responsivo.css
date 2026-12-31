@@ -1,589 +1,675 @@
+/* ==========================================================
+   ÉTICA CRISTÃ
+   LABORATÓRIO DE PENSAMENTO
 
-/* =====================================================
-   CENTRAL DA EMBAIXADA
-   RESPONSIVIDADE
-   COMPUTADOR | TABLET | CELULAR
-   ===================================================== */
+   CSS RESPONSIVO
+   Computadores | Tablets | Smartphones
+
+   Objetivos:
+   - Preservar a identidade visual.
+   - Garantir excelente legibilidade.
+   - Facilitar a navegação.
+   - Adaptar mapas conceituais.
+   - Proporcionar conforto durante o estudo.
+========================================================== */
 
 
-/* =====================================================
-   1. TABLETS E TELAS MÉDIAS
-   ATÉ 1100px
-   ===================================================== */
+/* ==========================================================
+   01. TELAS GRANDES E NOTEBOOKS
+========================================================== */
 
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
 
-    .menu-lateral {
-
-        width: 230px;
-
-        min-width: 230px;
-
+    :root {
+        --largura: 1100px;
     }
 
-    .conteudo-principal {
-
-        margin-left: 230px;
-
-        width: calc(100% - 230px);
-
+    .hero {
+        gap: 35px;
     }
 
-    .painel {
-
-        padding: 25px 20px;
-
+    .hero-visual {
+        transform: scale(0.94);
+        transform-origin: center;
     }
+
+    .modulos-grid {
+        gap: 22px;
+    }
+
+    .caderno {
+        gap: 35px;
+    }
+
+}
+
+
+/* ==========================================================
+   02. TABLETS E NOTEBOOKS MENORES
+========================================================== */
+
+@media (max-width: 992px) {
+
+    /* CABEÇALHO */
 
     .cabecalho {
-
-        padding: 20px;
-
+        min-height: 76px;
+        padding-left: 24px;
+        padding-right: 24px;
     }
 
-    .indicadores {
-
-        gap: 12px;
-
-    }
-
-    .cartao-indicador {
-
-        padding: 15px;
-
+    .marca {
         gap: 10px;
-
     }
 
-    .indicador-icone {
-
-        width: 45px;
-
-        height: 45px;
-
-        font-size: 18px;
-
+    .menu-principal {
+        gap: 16px;
     }
 
-    .cartao-indicador span {
 
-        font-size: 9px;
+    /* APRESENTAÇÃO */
 
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 25px;
+        padding-top: 55px;
+        padding-bottom: 55px;
     }
 
-    .cartao-indicador strong {
-
-        font-size: 21px;
-
+    .hero-conteudo {
+        max-width: 760px;
+        margin: 0 auto;
     }
 
-    .dia-calendario {
-
-        min-height: 110px;
-
-        padding: 7px;
-
+    .hero-visual {
+        width: 100%;
+        max-width: 560px;
+        margin: 0 auto;
+        transform: none;
     }
 
-    .evento-calendario {
 
-        font-size: 8px;
+    /* INVESTIGAÇÃO */
 
+    .investigacao {
+        gap: 25px;
+    }
+
+    .investigacao-card {
+        max-width: 100%;
+    }
+
+
+    /* MÓDULOS */
+
+    .modulos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+
+    /* PERSPECTIVAS */
+
+    .perspectivas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+
+    /* CADERNO */
+
+    .caderno {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .caderno-folha {
+        max-width: 600px;
+        width: 100%;
+        margin: 0 auto;
     }
 
 }
 
 
-/* =====================================================
-   2. TABLETS
-   ATÉ 850px
-   ===================================================== */
+/* ==========================================================
+   03. TABLETS VERTICAIS
+========================================================== */
 
-@media (max-width: 850px) {
+@media (max-width: 768px) {
 
-    .menu-lateral {
+    /* CONFIGURAÇÕES GERAIS */
 
-        transform: translateX(-100%);
-
-        width: 265px;
-
-        min-width: 265px;
-
-        box-shadow: var(--sombra-forte);
-
+    body {
+        overflow-x: hidden;
     }
 
-    .menu-lateral.aberto {
-
-        transform: translateX(0);
-
+    section {
+        padding-left: 22px;
+        padding-right: 22px;
     }
 
-    .conteudo-principal {
 
-        margin-left: 0;
-
-        width: 100%;
-
-    }
-
-    .botao-menu {
-
-        display: flex;
-
-        align-items: center;
-
-        justify-content: center;
-
-        width: 38px;
-
-        height: 38px;
-
-        flex-shrink: 0;
-
-        background: var(--azul-escuro);
-
-        color: var(--dourado-claro);
-
-        border-radius: 7px;
-
-        font-size: 16px;
-
-    }
+    /* CABEÇALHO */
 
     .cabecalho {
-
-        justify-content: flex-start;
-
+        min-height: auto;
+        padding: 17px 22px;
+        flex-wrap: wrap;
         gap: 15px;
-
     }
 
-    .cabecalho-titulo {
-
-        flex: 1;
-
+    .marca {
+        max-width: 100%;
     }
 
-    .cabecalho-titulo h2 {
-
-        font-size: 19px;
-
+    .menu-principal {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 22px;
     }
 
-    .cabecalho-direita {
-
-        gap: 12px;
-
+    .botao-cabecalho {
+        margin: 0 auto;
     }
 
-    .data-atual {
 
-        display: none;
+    /* HERO */
 
+    .hero {
+        padding: 45px 22px;
     }
 
-    .indicadores {
-
-        grid-template-columns: repeat(3, 1fr);
-
+    .hero h1 {
+        font-size: clamp(2rem, 6vw, 3.2rem);
+        line-height: 1.15;
     }
 
-    .cartao-indicador {
-
-        flex-direction: column;
-
-        align-items: flex-start;
-
+    .hero p {
+        font-size: 1rem;
+        line-height: 1.7;
     }
 
-    .calendario-grade {
-
-        min-width: 650px;
-
+    .hero-visual {
+        max-width: 470px;
     }
 
-    .calendario-container {
 
-        overflow-x: auto;
+    /* MAPA CONCEITUAL */
 
+    .hero-visual .visual-circulo,
+    .hero-visual .visual-circulo-externo {
+        max-width: 100%;
+    }
+
+    .visual-no {
+        font-size: 0.85rem;
+    }
+
+
+    /* INVESTIGAÇÃO */
+
+    .investigacao {
+        grid-template-columns: 1fr;
+    }
+
+    .investigacao-card {
+        padding: 25px;
+    }
+
+
+    /* PERCURSO */
+
+    .percurso {
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    .percurso h2 {
+        font-size: clamp(1.7rem, 5vw, 2.3rem);
+    }
+
+
+    /* MÓDULOS */
+
+    .modulos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px;
+    }
+
+    .modulo-card {
+        padding: 20px;
+    }
+
+
+    /* PERSPECTIVAS */
+
+    .perspectivas-grid {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .perspectiva-card {
+        padding: 25px;
+    }
+
+
+    /* CADERNO */
+
+    .caderno-folha {
+        padding: 25px;
+    }
+
+
+    /* RODAPÉ */
+
+    .rodape {
+        padding: 40px 25px 25px;
+    }
+
+    .rodape-conteudo {
+        gap: 25px;
     }
 
 }
 
 
-/* =====================================================
-   3. CELULARES
-   ATÉ 600px
-   ===================================================== */
+/* ==========================================================
+   04. SMARTPHONES
+========================================================== */
 
 @media (max-width: 600px) {
 
-    .cabecalho {
+    /* BASE */
 
-        min-height: 80px;
-
-        padding: 12px 15px;
-
-        gap: 10px;
-
-    }
-
-    .cabecalho-titulo h2 {
-
+    html {
         font-size: 15px;
-
+        scroll-behavior: smooth;
     }
 
-    .cabecalho-titulo p {
-
-        font-size: 9px;
-
+    body {
+        font-size: 1rem;
+        line-height: 1.65;
     }
 
-    .cabecalho-titulo .subtitulo {
-
-        font-size: 8px;
-
+    section {
+        padding-left: 18px;
+        padding-right: 18px;
     }
 
-    .perfil-conselheiro {
 
-        padding-left: 10px;
+    /* CABEÇALHO */
 
-        border: none;
-
-    }
-
-    .perfil-icone {
-
-        width: 35px;
-
-        height: 35px;
-
-        font-size: 14px;
-
-    }
-
-    .perfil-informacoes {
-
-        display: none;
-
-    }
-
-    .painel {
-
-        padding: 18px 12px;
-
-    }
-
-    .boas-vindas {
-
-        padding: 22px 18px;
-
-        min-height: 140px;
-
-    }
-
-    .boas-vindas h2 {
-
-        font-size: 18px;
-
-    }
-
-    .boas-vindas p {
-
-        font-size: 10px;
-
-        max-width: 260px;
-
-    }
-
-    .boas-vindas-icone {
-
-        width: 50px;
-
-        height: 50px;
-
-        font-size: 22px;
-
-        margin-right: 0;
-
-        flex-shrink: 0;
-
-    }
-
-    .indicadores {
-
-        grid-template-columns: 1fr;
-
-        gap: 10px;
-
-        margin: 18px 0;
-
-    }
-
-    .cartao-indicador {
-
-        flex-direction: row;
-
-        align-items: center;
-
-        padding: 14px;
-
-    }
-
-    .cartao-indicador strong {
-
-        font-size: 20px;
-
-    }
-
-    .area-calendario {
-
-        padding: 15px 10px;
-
-    }
-
-    .calendario-cabecalho {
-
-        flex-direction: column;
-
-        align-items: flex-start;
-
-        gap: 15px;
-
-    }
-
-    .calendario-cabecalho h2 {
-
-        font-size: 16px;
-
-    }
-
-    .calendario-cabecalho p {
-
-        font-size: 10px;
-
-    }
-
-    .botao-adicionar {
-
-        width: 100%;
-
-        padding: 12px;
-
-    }
-
-    .controles-calendario {
-
-        flex-direction: column;
-
-        align-items: stretch;
-
-        padding: 10px;
-
-    }
-
-    .navegacao-meses {
-
-        justify-content: space-between;
-
-    }
-
-    .navegacao-meses h3 {
-
-        font-size: 14px;
-
-        min-width: auto;
-
-    }
-
-    .acoes-calendario {
-
-        justify-content: space-between;
-
-    }
-
-    .acoes-calendario button,
-    .acoes-calendario select {
-
-        flex: 1;
-
-    }
-
-    .calendario-grade {
-
-        min-width: 630px;
-
-    }
-
-    .dia-semana {
-
-        min-height: 38px;
-
-        font-size: 9px;
-
-    }
-
-    .dia-calendario {
-
-        min-height: 95px;
-
-        padding: 5px;
-
-    }
-
-    .numero-dia {
-
-        width: 24px;
-
-        height: 24px;
-
-        font-size: 10px;
-
-    }
-
-    .evento-calendario {
-
-        font-size: 8px;
-
-        padding: 4px;
-
-    }
-
-    .legenda-calendario {
-
+    .cabecalho {
+        padding: 14px 18px;
         gap: 12px;
-
     }
 
-    .legenda-calendario div {
-
-        font-size: 9px;
-
+    .marca {
+        justify-content: center;
+        width: 100%;
+        text-align: center;
     }
+
+    .marca h1,
+    .marca h2 {
+        font-size: 1.15rem;
+    }
+
+    .menu-principal {
+        gap: 10px 17px;
+        justify-content: center;
+    }
+
+    .menu-principal a {
+        font-size: 0.85rem;
+    }
+
+    .botao-cabecalho {
+        width: 100%;
+        max-width: 260px;
+        text-align: center;
+        justify-content: center;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        padding: 38px 18px;
+        gap: 28px;
+    }
+
+    .hero h1 {
+        font-size: clamp(2rem, 9vw, 2.7rem);
+        line-height: 1.12;
+        margin-bottom: 18px;
+    }
+
+    .hero p {
+        font-size: 0.98rem;
+        line-height: 1.7;
+    }
+
+    .hero-conteudo {
+        width: 100%;
+    }
+
+    .hero-conteudo .botao-principal,
+    .hero-conteudo .botao-secundario {
+        width: 100%;
+        max-width: 320px;
+        margin: 8px auto;
+        justify-content: center;
+    }
+
+
+    /* MAPA CONCEITUAL */
+
+    .hero-visual {
+        width: 100%;
+        max-width: 100%;
+        min-height: 320px;
+        overflow: visible;
+        transform: none;
+    }
+
+    .hero-visual .visual-circulo,
+    .hero-visual .visual-circulo-externo {
+        max-width: 100%;
+    }
+
+    .visual-no {
+        font-size: 0.76rem;
+        line-height: 1.25;
+        padding: 9px 11px;
+        max-width: 125px;
+    }
+
+
+    /* IDENTIFICAÇÃO DAS SEÇÕES */
+
+    .secao-identificacao {
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+    }
+
+    .pequeno-titulo {
+        font-size: 0.75rem;
+    }
+
+
+    /* INVESTIGAÇÃO */
+
+    .investigacao {
+        gap: 20px;
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .investigacao h2 {
+        font-size: 1.8rem;
+        line-height: 1.25;
+    }
+
+    .investigacao p {
+        font-size: 0.97rem;
+    }
+
+    .investigacao-card {
+        padding: 21px;
+        border-radius: 16px;
+    }
+
+
+    /* PERCURSO DE ESTUDO */
+
+    .percurso {
+        padding-top: 45px;
+        padding-bottom: 45px;
+    }
+
+    .percurso h2 {
+        font-size: 1.8rem;
+        line-height: 1.25;
+    }
+
+    .percurso p {
+        font-size: 0.96rem;
+    }
+
+
+    /* CARTÕES DOS MÓDULOS */
+
+    .modulos-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .modulo-card {
+        padding: 23px;
+        border-radius: 16px;
+    }
+
+    .modulo-card h3 {
+        font-size: 1.15rem;
+        line-height: 1.35;
+    }
+
+    .modulo-card p {
+        font-size: 0.94rem;
+        line-height: 1.65;
+    }
+
+    .modulo-card a {
+        min-height: 42px;
+    }
+
+
+    /* PERSPECTIVAS */
+
+    .perspectivas {
+        padding-top: 45px;
+        padding-bottom: 45px;
+    }
+
+    .perspectivas h2 {
+        font-size: 1.8rem;
+        line-height: 1.25;
+    }
+
+    .perspectivas-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .perspectiva-card {
+        padding: 22px;
+        border-radius: 16px;
+    }
+
+    .perspectiva-card h3 {
+        font-size: 1.2rem;
+    }
+
+    .perspectiva-card p {
+        font-size: 0.95rem;
+    }
+
+
+    /* CADERNO FILOSÓFICO */
+
+    .caderno {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding-top: 45px;
+        padding-bottom: 45px;
+    }
+
+    .caderno h2 {
+        font-size: 1.8rem;
+        line-height: 1.25;
+    }
+
+    .caderno p {
+        font-size: 0.96rem;
+    }
+
+    .caderno-folha {
+        width: 100%;
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    .caderno-linhas {
+        max-width: 100%;
+    }
+
+
+    /* BOTÕES */
+
+    .botao-principal,
+    .botao-secundario {
+        min-height: 46px;
+        padding: 12px 20px;
+        font-size: 0.92rem;
+    }
+
+
+    /* RODAPÉ */
 
     .rodape {
-
-        flex-direction: column;
-
-        align-items: flex-start;
-
-        gap: 12px;
-
+        padding: 35px 20px 22px;
     }
 
-    .modal-conteudo {
+    .rodape-conteudo {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        text-align: center;
+    }
 
-        padding: 20px 15px;
+    .rodape h3 {
+        font-size: 1.1rem;
+    }
 
+    .rodape p,
+    .rodape a {
+        font-size: 0.88rem;
     }
 
 }
 
 
-/* =====================================================
-   4. CELULARES PEQUENOS
-   ATÉ 380px
-   ===================================================== */
+/* ==========================================================
+   05. SMARTPHONES PEQUENOS
+========================================================== */
 
 @media (max-width: 380px) {
 
-    .cabecalho-titulo h2 {
-
-        font-size: 13px;
-
+    html {
+        font-size: 14px;
     }
 
-    .botao-menu {
-
-        width: 34px;
-
-        height: 34px;
-
+    section {
+        padding-left: 15px;
+        padding-right: 15px;
     }
 
-    .boas-vindas h2 {
-
-        font-size: 16px;
-
+    .cabecalho {
+        padding-left: 14px;
+        padding-right: 14px;
     }
 
-    .boas-vindas-icone {
-
-        display: none;
-
+    .hero {
+        padding: 32px 15px;
     }
 
-    .navegacao-meses {
-
-        gap: 8px;
-
+    .hero h1 {
+        font-size: 2rem;
     }
 
-    .navegacao-meses h3 {
-
-        font-size: 12px;
-
+    .hero-visual {
+        min-height: 285px;
     }
 
-    .linha-formulario {
-
-        flex-direction: column;
-
-        gap: 0;
-
+    .visual-no {
+        font-size: 0.7rem;
+        padding: 7px 9px;
+        max-width: 105px;
     }
 
-    .botoes-formulario {
-
-        flex-direction: column;
-
+    .modulo-card,
+    .perspectiva-card {
+        padding: 19px;
     }
 
-    .botao-cancelar,
-    .botao-salvar {
-
-        width: 100%;
-
-        justify-content: center;
-
+    .caderno-folha {
+        padding: 16px;
     }
 
 }
 
 
-/* =====================================================
-   5. SOBREPOSIÇÃO DO MENU EM DISPOSITIVOS MÓVEIS
-   ===================================================== */
+/* ==========================================================
+   06. ACESSIBILIDADE E CONFORTO VISUAL
+========================================================== */
 
-@media (max-width: 850px) {
+/* Evita que imagens ultrapassem seus espaços */
 
-    .menu-lateral.aberto::after {
+img,
+svg {
+    max-width: 100%;
+}
 
-        content: "";
 
-        position: fixed;
+/* Melhora a leitura de textos longos */
 
-        top: 0;
+p {
+    overflow-wrap: break-word;
+}
 
-        left: 265px;
 
-        width: calc(100vw - 265px);
+/* Facilita a utilização dos elementos interativos */
 
-        height: 100vh;
+a,
+button {
+    -webkit-tap-highlight-color: transparent;
+}
 
-        background: rgba(0, 0, 0, 0.35);
 
-        z-index: -1;
+/* Área confortável para interação em telas sensíveis ao toque */
 
+@media (pointer: coarse) {
+
+    button,
+    a {
+        touch-action: manipulation;
     }
 
 }
 
 
-/* =====================================================
-   FIM DA RESPONSIVIDADE
-   CENTRAL DA EMBAIXADA
-   ===================================================== */
+/* Respeita usuários que preferem movimento reduzido */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* ==========================================================
+   FIM DO CSS RESPONSIVO
+========================================================== */
