@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Ética Cristã — Laboratório de Pensamento. Investigação dos fundamentos bíblicos da moralidade cristã.">
+
+    <meta name="theme-color" content="#176B45">
+
+    <title>Fundamentos Bíblicos | Ética Cristã</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/etica.css">
+    <link rel="stylesheet" href="../../css/estudo.css">
+    <link rel="stylesheet" href="../../css/responsivo.css">
+
+    <style>
+
+        .estudo-pagina {
+            width: min(1120px, 92%);
+            margin: 0 auto;
+            padding: 45px 0 75px;
+            color: #263238;
+        }
+
+        .estudo-topo {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .estudo-etiqueta {
+            display: inline-block;
+            padding: 8px 17px;
+            border-radius: 30px;
+            background: #E5F2E9;
+            color: #176B45;
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .estudo-topo h1 {
+            margin: 20px 0 12px;
+            color: #173653;
+            font-family: "Cinzel", serif;
+            font-size: clamp(2rem, 5vw, 3.1rem);
+        }
+
+        .estudo-topo p {
+            max-width: 760px;
+            margin: auto;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .questao-central {
+            margin: 35px 0;
+            padding: 30px;
+            border-left: 6px solid #D9A520;
+            border-radius: 15px;
+            background: #FFF8E9;
+        }
+
+        .questao-central span {
+            color: #A52632;
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .questao-central h2 {
+            margin: 12px 0;
+            color: #173653;
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(1.7rem, 4vw, 2.4rem);
+        }
+
+        .bloco-estudo {
+            margin: 35px 0;
+            padding: 30px;
+            border: 1px solid #dce5df;
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: 0 8px 25px rgba(23, 54, 83, .06);
+        }
+
+        .bloco-estudo h2 {
+            margin: 0 0 18px;
+            color: #176B45;
+            font-family: "Cinzel", serif;
+            font-size: 1.45rem;
+        }
+
+        .bloco-estudo h3 {
+            color: #173653;
+            margin-top: 23px;
+        }
+
+        .bloco-estudo p {
+            line-height: 1.85;
+            margin: 12px 0;
+        }
+
+        .conceito-destaque {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+            background: #EAF4FB;
+            border-left: 5px solid #39749B;
+            line-height: 1.8;
+        }
+
+        .comparacao {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .conceito-card {
+            padding: 24px;
+            border-radius: 15px;
+            background: #F4F8F5;
+            border-top: 5px solid #176B45;
+        }
+
+        .conceito-card.dourado {
+            border-top-color: #D9A520;
+            background: #FFF9E9;
+        }
+
+        .conceito-card.vermelho {
+            border-top-color: #A52632;
+            background: #F8E8E9;
+        }
+
+        .conceito-card h3 {
+            margin-top: 0;
+            font-family: "Cinzel", serif;
+        }
+
+        .versiculo {
+            padding: 22px;
+            margin: 20px 0;
+            border-radius: 13px;
+            background: #FFF8E9;
+            border-left: 5px solid #D9A520;
+        }
+
+        .versiculo strong {
+            display: block;
+            color: #176B45;
+            margin-bottom: 10px;
+        }
+
+        .versiculo p {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .fluxo {
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            gap: 12px;
+            margin: 28px 0;
+        }
+
+        .fluxo-item {
+            flex: 1;
+            padding: 20px 12px;
+            text-align: center;
+            border-radius: 12px;
+            background: #E5F2E9;
+            border: 1px solid #b9d8c2;
+        }
+
+        .fluxo-item strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #176B45;
+        }
+
+        .fluxo-seta {
+            align-self: center;
+            color: #D9A520;
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .reflexao {
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 14px;
+            background: #173653;
+            color: white;
+        }
+
+        .reflexao h3 {
+            color: #F5E6B8;
+            margin-top: 0;
+        }
+
+        .reflexao p {
+            line-height: 1.8;
+        }
+
+        .alerta-conceitual {
+            padding: 20px;
+            border-radius: 12px;
+            background: #F5E6B8;
+            border-left: 5px solid #D9A520;
+            line-height: 1.8;
+        }
+
+        .atividade {
+            padding: 25px;
+            border: 2px dashed #D9A520;
+            border-radius: 15px;
+            background: #FFFDF7;
+        }
+
+        .atividade ol {
+            padding-left: 22px;
+            line-height: 2;
+        }
+
+        .mapa-biblico {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .mapa-no {
+            padding: 22px 15px;
+            text-align: center;
+            border-radius: 13px;
+            background: #E5F2E9;
+            border-bottom: 4px solid #176B45;
+        }
+
+        .mapa-no:nth-child(2),
+        .mapa-no:nth-child(5) {
+            background: #FFF8E9;
+            border-color: #D9A520;
+        }
+
+        .mapa-no:nth-child(3),
+        .mapa-no:nth-child(6) {
+            background: #F8E8E9;
+            border-color: #A52632;
+        }
+
+        .mapa-no strong {
+            display: block;
+            color: #173653;
+            margin-bottom: 8px;
+        }
+
+        .navegacao-estudo {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 45px;
+        }
+
+        .botao-estudo {
+            display: inline-block;
+            padding: 14px 22px;
+            border-radius: 9px;
+            background: #176B45;
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .botao-estudo:hover {
+            background: #10452F;
+            transform: translateY(-2px);
+        }
+
+        .botao-estudo.anterior {
+            background: #173653;
+        }
+
+        @media (max-width: 700px) {
+
+            .estudo-pagina {
+                padding-top: 28px;
+            }
+
+            .bloco-estudo {
+                padding: 21px;
+            }
+
+            .comparacao {
+                grid-template-columns: 1fr;
+            }
+
+            .mapa-biblico {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .fluxo {
+                flex-direction: column;
+            }
+
+            .fluxo-seta {
+                transform: rotate(90deg);
+                align-self: center;
+            }
+
+            .navegacao-estudo {
+                flex-direction: column;
+            }
+
+            .botao-estudo {
+                text-align: center;
+            }
+
+        }
+
+        @media (max-width: 400px) {
+
+            .mapa-biblico {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main class="estudo-pagina">
+
+        <header class="estudo-topo">
+
+            <span class="estudo-etiqueta">
+                Laboratório de Pensamento · Capítulo 01
+            </span>
+
+            <h1>Fundamentos Bíblicos</h1>
+
+            <p>
+                De onde vem o bem? Por que devemos praticá-lo?
+                Existe uma realidade moral fundamentada em Deus?
+                Nesta última etapa, investigaremos os fundamentos
+                bíblicos da ética cristã.
+            </p>
+
+        </header>
+
+        <section class="questao-central">
+
+            <span>Questão central</span>
+
+            <h2>Se Deus é a fonte da moralidade, como sua natureza se relaciona com aquilo que é certo e errado?</h2>
+
+            <p>
+                A ética cristã não começa simplesmente com opiniões humanas.
+                Ela procura compreender a moralidade à luz de Deus,
+                de sua revelação e de sua vontade.
+            </p>
+
+        </section>
+
+        <section class="bloco-estudo">
+
+            <h2>01. Deus e o fundamento da moralidade</h2>
+
+            <p>
+                A cosmovisão cristã compreende Deus como o fundamento
+                último da realidade. Isso inclui a existência, a ordem
+                moral e o significado da vida humana.
+            </p>
+
+            <p>
+                Deus não é apresentado nas Escrituras como alguém que
+                simplesmente inventa regras arbitrárias. Sua própria
+                natureza é santa, justa, verdadeira e boa.
+            </p>
+
+            <div class="versiculo">
+
+                <strong>1 Pedro 1:15-16</strong>
+
+                <p>
+                    A santidade de Deus é apresentada como fundamento
+                    para o chamado à santidade de seu povo.
+                </p>
+
+            </div>
+
+            <h3>O que podemos compreender?</h3>
+
+            <div class="comparacao">
+
+                <article class="conceito-card">
+
+                    <h3>Caráter de Deus</h3>
+
+                    <p>
+                        Deus é apresentado nas Escrituras como santo,
+                        justo, verdadeiro e bom.
+                    </p>
+
+                </article>
+
+                <article class="conceito-card dourado">
+
+                    <h3>Conduta humana</h3>
+
+                    <p>
+                        O ser humano é chamado a viver de maneira
+                        coerente com o caráter e a vontade de Deus.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="alerta-conceitual">
+
+                <strong>Questão filosófica:</strong>
+
+                <p>
+                    Se Deus é bom por natureza, a bondade moral não é
+                    uma preferência arbitrária. Ela está relacionada
+                    ao próprio caráter daquele que é o fundamento
+                    da realidade.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="bloco-estudo">
+
+            <h2>02. A criação e a dignidade humana</h2>
+
+            <p>
+                A Bíblia apresenta o ser humano como criatura de Deus,
+                criado à sua imagem e semelhança.
+            </p>
+
+            <div class="versiculo">
+
+                <strong>Gênesis 1:26-27</strong>
+
+                <p>
+                    O ser humano é criado à imagem e semelhança de Deus.
+                </p>
+
+            </div>
+
+            <p>
+                Essa afirmação possui consequências importantes para
+                a ética cristã.
+            </p>
+
+            <div class="comparacao">
+
+                <article class="conceito-card">
+
+                    <h3>Dignidade</h3>
+
+                    <p>
+                        A dignidade humana não depende exclusivamente
+                        da capacidade intelectual, posição social,
+                        produtividade ou reconhecimento público.
+                    </p>
+
+                </article>
+
+                <article class="conceito-card dourado">
+
+                    <h3>Responsabilidade</h3>
+
+                    <p>
+                        O ser humano recebe responsabilidades diante
+                        de Deus, de outras pessoas e da criação.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <h3>Uma consequência moral</h3>
+
+            <div class="reflexao">
+
+                <h3>Por que devemos respeitar o próximo?</h3>
+
+                <p>
+                    Na perspectiva bíblica, o próximo não é apenas
+                    alguém que possui utilidade para nós.
+                </p>
+
+                <p>
+                    Sua dignidade está relacionada ao fato de também
+                    ser criatura de Deus e portador da imagem divina.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="bloco-estudo">
+
+            <h2>03. A lei moral e a consciência humana</h2>
+
+            <p>
+                A Bíblia apresenta o ser humano como alguém que possui
+                responsabilidade moral. Mesmo quando não conhece
+                integralmente a revelação escrita, a pessoa pode
+                apresentar consciência de deveres e obrigações.
+            </p>
+
+            <div class="versiculo">
+
+                <strong>Romanos 2:14-15</strong>
+
+                <p>
+                    Paulo discute a relação entre a lei, a consciência
+                    e os pensamentos humanos que acusam ou defendem
+                    suas próprias ações.
+                </p>
+
+            </div>
+
+            <h3>O que é consciência moral?</h3>
+
+            <p>
+                É a capacidade humana de reconhecer, avaliar e julgar
+                moralmente suas próprias ações e as ações de outras pessoas.
+            </p>
+
+            <div class="conceito-destaque">
+
+                <strong>Exemplo cotidiano:</strong>
+
+                <p>
+                    Uma pessoa encontra uma carteira com dinheiro e
+                    documentos. Mesmo sem alguém observando, percebe
+                    que existe uma responsabilidade moral em procurar
+                    devolver aquilo que não lhe pertence.
+                </p>
+
+            </div>
+
+            <h3>A consciência é infalível?</h3>
+
+            <p>
+                Não. A consciência pode ser influenciada por ignorância,
+                hábitos, interesses pessoais, educação e deformações
+                morais.
+            </p>
+
+            <div class="versiculo">
+
+                <strong>Provérbios 14:12</strong>
+
+                <p>
+                    Um caminho pode parecer correto aos olhos humanos
+                    e, ainda assim, conduzir à morte.
+                </p>
+
+            </div>
+
+            <div class="alerta-conceitual">
+
+                <strong>Conclusão:</strong>
+
+                <p>
+                    A consciência possui importância moral, mas não deve
+                    ser tratada como autoridade absoluta e independente
+                    de qualquer critério de verdade.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="bloco-estudo">
+
+            <h2>04. O pecado e a distorção moral</h2>
+
+            <p>
+                A doutrina bíblica do pecado ajuda a explicar por que
+                os seres humanos nem sempre reconhecem ou praticam
+                aquilo que é moralmente correto.
+            </p>
+
+            <p>
+                O problema humano não é apenas falta de informação.
+                Também envolve desejos desordenados, orgulho, egoísmo
+                e resistência à vontade de Deus.
+            </p>
+
+            <div class="comparacao">
+
+                <article class="conceito-card">
+
+                    <h3>Conhecimento moral</h3>
+
+                    <p>
+                        Saber que determinada ação é correta
+                        ou incorreta.
+                    </p>
+
+                </article>
+
+                <article class="conceito-card vermelho">
+
+                    <h3>Conduta moral</h3>
+
+                    <p>
+                        Agir de acordo com aquilo que reconhecemos
+                        como correto.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="versiculo">
+
+                <strong>Romanos 3:23</strong>
+
+                <p>
+                    Paulo ensina que todos pecaram e carecem
+                    da glória de Deus.
+                </p>
+
+            </div>
+
+            <p>
+                A existência de normas morais não significa que
+                os seres humanos conseguirão cumpri-las perfeitamente.
+            </p>
+
+            <div class="reflexao">
+
+                <h3>Uma pergunta importante</h3>
+
+                <p>
+                    Por que alguém pode saber que determinada atitude
+                    é errada e, mesmo assim, escolher praticá-la?
+                </p>
+
+                <p>
+                    Essa questão nos leva a investigar a relação entre
+                    conhecimento, vontade, desejos e responsabilidade.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="bloco-estudo">
+
+            <h2>05. A transformação e a renovação da mente</h2>
+
+            <p>
+                A ética cristã não se limita a apresentar regras.
+                Ela também envolve transformação interior e formação
+                de uma maneira renovada de pensar e agir.
+            </p>
+
+            <div class="versiculo">
+
+                <strong>Romanos 12:2</strong>
+
+                <p>
+                    Paulo ensina sobre a transformação pela renovação
+                    da mente e o discernimento da vontade de Deus.
+                </p>
+
+            </div>
+
+            <h3>Uma transformação que envolve a vida inteira</h3>
+
+            <div class="fluxo">
+
+                <div class="fluxo-item">
+
+                    <strong>01 · Pensamento</strong>
+
+                    Renovação da mente.
+
+                </div>
+
+                <div class="fluxo-seta">→</div>
+
+                <div class="fluxo-item">
+
+                    <strong>02 · Discernimento</strong>
+
+                    Compreensão da vontade de Deus.
+
+                </div>
+
+                <div class="fluxo-seta">→</div>
+
+                <div class="fluxo-item">
+
+                    <strong>03 · Conduta</strong>
+
+                    Vida orientada pela vontade de Deus.
+
+                </div>
+
+            </div>
+
+            <p>
+                Esse esquema é uma representação didática da relação
+                entre transformação e discernimento apresentada
+                no texto bíblico.
+            </p>
+
+            <h3>O amor como princípio da vida cristã</h3>
+
+            <div class="versiculo">
+
+                <strong>Mateus 22:37-40</strong>
+
+                <p>
+                    Jesus apresenta o amor a Deus e o amor ao próximo
+                    como os dois grandes mandamentos dos quais dependem
+                    a Lei e os Profetas.
+                </p>
+
+            </div>
+
+            <p>
+                O amor cristão não deve ser reduzido a um sentimento
+                agradável ou a uma preferência pessoal. Ele envolve
+                compromisso, responsabilidade, justiça e disposição
+                para buscar o bem do próximo.
+            </p>
+
+        </section>
+
+        <section class="bloco-estudo">
+
+            <h2>06. A relação entre princípios e consequências</h2>
+
+            <p>
+                A Bíblia apresenta princípios morais e também demonstra
+                preocupação com os frutos das ações humanas.
+            </p>
+
+            <div class="comparacao">
+
+                <article class="conceito-card">
+
+                    <h3>Princípios</h3>
+
+                    <p>
+                        A justiça, a verdade, a santidade e o amor
+                        orientam a conduta.
+                    </p>
+
+                </article>
+
+                <article class="conceito-card dourado">
+
+                    <h3>Consequências</h3>
+
+                    <p>
+                        As ações produzem efeitos sobre o próprio agente,
+                        sobre o próximo e sobre a sociedade.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="versiculo">
+
+                <strong>Provérbios 21:3</strong>
+
+                <p>
+                    A prática da justiça e do juízo é apresentada
+                    como mais agradável ao Senhor do que o sacrifício.
+                </p>
+
+            </div>
+
+            <div class="conceito-destaque">
+
+                <strong>Uma observação:</strong>
+
+                <p>
+                    A ética bíblica não deve ser reduzida a uma escolha
+                    simplista entre princípios e consequências.
+                    Precisamos investigar como a vontade de Deus,
+                    a justiça, o amor, a intenção e os efeitos das
+                    ações se relacionam.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="bloco-estudo">
+
+            <h2>07. Mapa geral dos fundamentos bíblicos</h2>
+
+            <p>
+                Observe como os temas estudados se relacionam
+                dentro da cosmovisão cristã.
+            </p>
+
+            <div class="mapa-biblico">
+
+                <div class="mapa-no">
+
+                    <strong>DEUS</strong>
+
+                    Caráter santo, justo e bom.
+
+                </div>
+
+                <div class="mapa-no">
+
+                    <strong>CRIAÇÃO</strong>
+
+                    Dignidade e responsabilidade humanas.
+
+                </div>
+
+                <div class="mapa-no">
+
+                    <strong>LEI MORAL</strong>
+
+                    Princípios e orientação para a conduta.
+
+                </div>
+
+                <div class="mapa-no">
+
+                    <strong>CONSCIÊNCIA</strong>
+
+                    Reconhecimento e julgamento moral.
+
+                </div>
+
+                <div class="mapa-no">
+
+                    <strong>PECADO</strong>
+
+                    Distorção da vontade e da conduta.
+
+                </div>
+
+                <div class="mapa-no">
+
+                    <strong>TRANSFORMAÇÃO</strong>
+
+                    Renovação da mente e vida cristã.
+
+                </div>
+
+            </div>
+
+            <div class="alerta-conceitual">
+
+                Esses elementos não são apresentados como uma sequência
+                cronológica. São dimensões relacionadas que ajudam
+                a compreender a ética dentro da perspectiva bíblica.
+
+            </div>
+
+        </section>
+
+        <section class="bloco-estudo">
+
+            <h2>08. Laboratório de reflexão teológica</h2>
+
+            <div class="atividade">
+
+                <p>
+                    Agora vamos construir uma compreensão própria
+                    a partir das Escrituras.
+                </p>
+
+                <ol>
+
+                    <li>
+                        Por que o caráter de Deus é importante
+                        para fundamentar a moralidade cristã?
+                    </li>
+
+                    <li>
+                        O que significa dizer que o ser humano
+                        foi criado à imagem e semelhança de Deus?
+                    </li>
+
+                    <li>
+                        A consciência humana pode estar equivocada?
+                        Explique utilizando um exemplo.
+                    </li>
+
+                    <li>
+                        Qual é a relação entre pecado e distorção
+                        do julgamento moral?
+                    </li>
+
+                    <li>
+                        Por que a transformação da mente é importante
+                        para a vida ética cristã?
+                    </li>
+
+                    <li>
+                        Como o amor a Deus e ao próximo influencia
+                        nossas decisões morais?
+                    </li>
+
+                    <li>
+                        A ética cristã deve considerar os princípios
+                        morais e as consequências das ações?
+                        Desenvolva sua resposta.
+                    </li>
+
+                </ol>
+
+            </div>
+
+        </section>
+
+        <section class="bloco-estudo">
+
+            <h2>09. Conclusão do primeiro capítulo</h2>
+
+            <p>
+                Chegamos ao final do nosso percurso introdutório.
+                Durante esta investigação, encontramos questões
+                fundamentais para compreender o pensamento ético.
+            </p>
+
+            <div class="conceito-destaque">
+
+                <strong>O que investigamos:</strong>
+
+                <p>
+                    <strong>Introdução à Ética:</strong>
+                    o significado da reflexão sobre a conduta humana.
+                </p>
+
+                <p>
+                    <strong>Fundamentos Morais:</strong>
+                    a possibilidade de princípios morais objetivos.
+                </p>
+
+                <p>
+                    <strong>Alternativas Éticas:</strong>
+                    diferentes maneiras de compreender normas e decisões.
+                </p>
+
+                <p>
+                    <strong>Princípios e Consequências:</strong>
+                    a relação entre deveres, finalidades e resultados.
+                </p>
+
+                <p>
+                    <strong>Normas Morais:</strong>
+                    a discussão sobre validade e universalidade.
+                </p>
+
+                <p>
+                    <strong>Fundamentos Bíblicos:</strong>
+                    a compreensão da moralidade à luz das Escrituras.
+                </p>
+
+            </div>
+
+            <div class="reflexao">
+
+                <h3>A grande pergunta que permanece</h3>
+
+                <p>
+                    Se precisamos distinguir o certo do errado,
+                    qual fundamento oferece a justificativa mais
+                    consistente para nossas convicções morais?
+                </p>
+
+                <p>
+                    A ética cristã procura responder a essa pergunta
+                    considerando Deus, sua natureza, sua revelação
+                    e a responsabilidade humana diante dele.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="bloco-estudo">
+
+            <h2>10. Encerramento da jornada</h2>
+
+            <p>
+                Estudar ética não significa simplesmente aprender
+                a repetir regras ou decorar teorias filosóficas.
+            </p>
+
+            <p>
+                Significa desenvolver a capacidade de pensar,
+                investigar fundamentos, reconhecer problemas,
+                avaliar argumentos e assumir responsabilidade
+                pelas próprias decisões.
+            </p>
+
+            <div class="questao-central">
+
+                <span>Desafio final</span>
+
+                <h2>Não basta perguntar o que é certo. Precisamos investigar por que é certo.</h2>
+
+                <p>
+                    Uma convicção moral amadurece quando conseguimos
+                    compreender, examinar e justificar seus fundamentos.
+                </p>
+
+            </div>
+
+        </section>
+
+        <nav class="navegacao-estudo">
+
+            <a href="normas.html" class="botao-estudo anterior">
+                ← Voltar: Normas Morais
+            </a>
+
+            <a href="../../etica.html" class="botao-estudo">
+                Voltar ao Laboratório →
+            </a>
+
+        </nav>
+
+    </main>
+
+</body>
+
+</html>

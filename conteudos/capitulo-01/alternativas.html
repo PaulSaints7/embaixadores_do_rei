@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Alternativas Éticas — conheça as seis posições fundamentais apresentadas por Norman Geisler em Ética Cristã.">
+
+    <meta name="theme-color" content="#176B45">
+
+    <title>Alternativas Éticas | Ética Cristã</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/etica.css">
+    <link rel="stylesheet" href="../../css/estudo.css">
+    <link rel="stylesheet" href="../../css/responsivo.css">
+
+    <style>
+
+        /* =====================================================
+           ALTERNATIVAS ÉTICAS
+           UNIDADE 03 — LABORATÓRIO DE PENSAMENTO
+        ===================================================== */
+
+        .alternativas-page {
+            min-height: 100vh;
+            background: #DCEFFC;
+            color: #263238;
+        }
+
+        .alternativas-container {
+            width: min(1120px, 92%);
+            margin: auto;
+        }
+
+        .alternativas-topo {
+            padding: 65px 0 45px;
+        }
+
+        .alternativas-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #176B45;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: .88rem;
+            margin-bottom: 35px;
+        }
+
+        .alternativas-etiqueta {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 30px;
+            background: #F5E6B8;
+            color: #73530A;
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+        }
+
+        .alternativas-topo h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 5vw, 3.7rem);
+            line-height: 1.15;
+            color: #173653;
+            margin: 22px 0 18px;
+        }
+
+        .alternativas-topo h1 span {
+            color: #A52632;
+        }
+
+        .alternativas-subtitulo {
+            max-width: 780px;
+            font-size: 1.08rem;
+            line-height: 1.8;
+            color: #455A64;
+        }
+
+        .alternativas-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .alternativas-meta span {
+            padding: 9px 14px;
+            border: 1px solid rgba(23,54,83,.15);
+            border-radius: 8px;
+            background: rgba(255,255,255,.55);
+            font-size: .78rem;
+            font-weight: 700;
+            color: #173653;
+        }
+
+        /* QUESTÃO CENTRAL */
+
+        .questao-central {
+            background: #173653;
+            color: white;
+            border-radius: 18px;
+            padding: 42px;
+            margin: 20px 0 65px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .questao-central small {
+            color: #F5D77E;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .questao-central h2 {
+            max-width: 780px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            line-height: 1.25;
+            margin: 18px 0;
+        }
+
+        .questao-central p {
+            max-width: 730px;
+            color: #DCE8F0;
+            line-height: 1.8;
+        }
+
+        /* SEÇÕES */
+
+        .alternativas-secao {
+            margin-bottom: 75px;
+        }
+
+        .secao-identificacao {
+            color: #176B45;
+            font-size: .75rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 13px;
+        }
+
+        .alternativas-secao > h2 {
+            font-family: 'Cinzel', serif;
+            color: #173653;
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .alternativas-secao > p {
+            max-width: 850px;
+            line-height: 1.9;
+            color: #455A64;
+            margin-bottom: 20px;
+        }
+
+        /* EXEMPLO */
+
+        .caso-etico {
+            background: #FFF8E9;
+            border-left: 5px solid #D9A520;
+            border-radius: 0 14px 14px 0;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .caso-etico .rotulo {
+            color: #96700E;
+            font-size: .73rem;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+        }
+
+        .caso-etico h3 {
+            color: #73530A;
+            margin: 13px 0;
+            font-family: 'Cinzel', serif;
+        }
+
+        .caso-etico p {
+            color: #51472D;
+            line-height: 1.85;
+        }
+
+        /* MAPA DAS SEIS POSIÇÕES */
+
+        .mapa-alternativas {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            margin-top: 30px;
+            box-shadow: 0 8px 25px rgba(23,54,83,.06);
+        }
+
+        .mapa-alternativas h3 {
+            color: #173653;
+            text-align: center;
+            margin-bottom: 25px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .mapa-lista {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 13px;
+        }
+
+        .mapa-item {
+            padding: 19px;
+            border-radius: 10px;
+            background: #E5F2E9;
+            border-top: 4px solid #176B45;
+        }
+
+        .mapa-item:nth-child(2),
+        .mapa-item:nth-child(5) {
+            background: #FFF8E9;
+            border-color: #D9A520;
+        }
+
+        .mapa-item:nth-child(3),
+        .mapa-item:nth-child(6) {
+            background: #F8E8E9;
+            border-color: #A52632;
+        }
+
+        .mapa-item strong {
+            display: block;
+            color: #173653;
+            margin-bottom: 8px;
+        }
+
+        .mapa-item span {
+            display: block;
+            color: #52636B;
+            font-size: .84rem;
+            line-height: 1.6;
+        }
+
+        /* POSIÇÕES */
+
+        .posicoes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .posicao-card {
+            background: white;
+            border-radius: 14px;
+            padding: 27px;
+            border-top: 5px solid #176B45;
+            box-shadow: 0 8px 25px rgba(23,54,83,.06);
+        }
+
+        .posicao-card:nth-child(2) {
+            border-color: #D9A520;
+        }
+
+        .posicao-card:nth-child(3) {
+            border-color: #39749B;
+        }
+
+        .posicao-card:nth-child(4) {
+            border-color: #A52632;
+        }
+
+        .posicao-card:nth-child(5) {
+            border-color: #7353A6;
+        }
+
+        .posicao-card:nth-child(6) {
+            border-color: #176B45;
+        }
+
+        .posicao-numero {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #176B45;
+            opacity: .7;
+        }
+
+        .posicao-card h3 {
+            color: #173653;
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            line-height: 1.4;
+            margin: 10px 0;
+        }
+
+        .posicao-tese {
+            color: #176B45;
+            font-weight: 800;
+            font-size: .82rem;
+            margin-bottom: 13px;
+        }
+
+        .posicao-card p {
+            color: #52636B;
+            font-size: .91rem;
+            line-height: 1.8;
+        }
+
+        .posicao-exemplo {
+            margin-top: 17px;
+            padding: 15px;
+            background: #F1F5F6;
+            border-radius: 8px;
+            color: #455A64;
+            font-size: .86rem;
+            line-height: 1.7;
+        }
+
+        /* DESTAQUE GEISLER */
+
+        .geisler-box {
+            background: #E5F2E9;
+            border-left: 5px solid #176B45;
+            padding: 28px;
+            border-radius: 0 12px 12px 0;
+            margin: 30px 0;
+        }
+
+        .geisler-box .rotulo {
+            color: #176B45;
+            font-size: .73rem;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+        }
+
+        .geisler-box h3 {
+            color: #10452F;
+            margin: 12px 0;
+            font-size: 1.2rem;
+        }
+
+        .geisler-box p {
+            line-height: 1.85;
+            color: #344D40;
+        }
+
+        /* TABELA COMPARATIVA */
+
+        .tabela-wrapper {
+            overflow-x: auto;
+            background: white;
+            border-radius: 14px;
+            margin-top: 30px;
+            box-shadow: 0 8px 25px rgba(23,54,83,.06);
+        }
+
+        .tabela-alternativas {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .tabela-alternativas th {
+            background: #173653;
+            color: white;
+            padding: 17px;
+            text-align: left;
+            font-size: .82rem;
+        }
+
+        .tabela-alternativas td {
+            padding: 16px;
+            border-bottom: 1px solid #E5EDEF;
+            color: #455A64;
+            font-size: .86rem;
+            line-height: 1.6;
+        }
+
+        .tabela-alternativas tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tabela-alternativas td:first-child {
+            color: #173653;
+            font-weight: 800;
+        }
+
+        /* PERGUNTAS */
+
+        .investigacao-box {
+            background: #FFF8E9;
+            border: 1px solid #E8D6A5;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .investigacao-box .rotulo {
+            color: #96700E;
+            font-size: .73rem;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+        }
+
+        .investigacao-box h3 {
+            color: #73530A;
+            margin: 12px 0;
+            font-family: 'Cinzel', serif;
+        }
+
+        .investigacao-box p {
+            line-height: 1.9;
+            color: #51472D;
+        }
+
+        .reflexao-box {
+            background: #A52632;
+            color: white;
+            border-radius: 16px;
+            padding: 35px;
+            margin-top: 30px;
+        }
+
+        .reflexao-box h3 {
+            font-family: 'Cinzel', serif;
+            margin-bottom: 15px;
+        }
+
+        .reflexao-box p {
+            line-height: 1.8;
+            color: #FBEAEC;
+        }
+
+        .reflexao-pergunta {
+            background: rgba(255,255,255,.12);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            line-height: 1.5;
+        }
+
+        /* NAVEGAÇÃO */
+
+        .alternativas-navegacao {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 35px 0 70px;
+            border-top: 1px solid rgba(23,54,83,.15);
+        }
+
+        .alternativas-navegacao a {
+            display: inline-block;
+            text-decoration: none;
+            padding: 15px 22px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: .88rem;
+        }
+
+        .botao-anterior {
+            background: white;
+            color: #173653;
+            border: 1px solid #173653;
+        }
+
+        .botao-proximo {
+            background: #176B45;
+            color: white;
+        }
+
+        .botao-proximo:hover {
+            background: #10452F;
+        }
+
+        @media (max-width: 700px) {
+
+            .alternativas-topo {
+                padding-top: 38px;
+            }
+
+            .questao-central {
+                padding: 28px 23px;
+                margin-bottom: 50px;
+            }
+
+            .mapa-lista,
+            .posicoes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mapa-alternativas {
+                padding: 23px 15px;
+            }
+
+            .posicao-card {
+                padding: 23px;
+            }
+
+            .alternativas-navegacao {
+                flex-direction: column;
+            }
+
+            .alternativas-navegacao a {
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="alternativas-page">
+
+
+<main class="alternativas-container">
+
+
+    <!-- =====================================
+         CABEÇALHO
+    ====================================== -->
+
+    <header class="alternativas-topo">
+
+        <a href="../../etica.html#percurso"
+            class="alternativas-voltar">
+
+            ← VOLTAR AO PERCURSO
+
+        </a>
+
+
+        <span class="alternativas-etiqueta">
+
+            UNIDADE 03 — TEORIAS ÉTICAS
+
+        </span>
+
+
+        <h1>
+
+            Alternativas<br>
+
+            <span>Éticas.</span>
+
+        </h1>
+
+
+        <p class="alternativas-subtitulo">
+
+            Se existem normas morais, quantas são?
+            Elas admitem exceções? E o que devemos
+            fazer quando duas exigências morais
+            parecem entrar em conflito?
+
+            Vamos conhecer seis respostas
+            fundamentais apresentadas por
+            Norman Geisler.
+
+        </p>
+
+
+        <div class="alternativas-meta">
+
+            <span>SEIS POSIÇÕES ÉTICAS</span>
+
+            <span>ÉTICA NORMATIVA</span>
+
+            <span>ANÁLISE COMPARATIVA</span>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================
+         QUESTÃO CENTRAL
+    ====================================== -->
+
+    <section class="questao-central">
+
+        <small>O DILEMA QUE ORIENTA A INVESTIGAÇÃO</small>
+
+        <h2>
+
+            É correto mentir para salvar uma vida?
+
+        </h2>
+
+        <p>
+
+            Imagine uma situação em que uma pessoa
+            inocente está sendo perseguida por alguém
+            que deseja matá-la.
+
+            Você sabe onde ela está escondida.
+            O perseguidor pergunta diretamente
+            se você sabe onde encontrá-la.
+
+            Dizer a verdade pode colocar uma vida
+            em perigo. Mentir pode protegê-la.
+
+            Qual seria a decisão moralmente correta?
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =====================================
+         01 — O PROBLEMA DAS NORMAS
+    ====================================== -->
+
+    <section class="alternativas-secao">
+
+        <div class="secao-identificacao">
+
+            01 — O PROBLEMA DAS NORMAS
+
+        </div>
+
+
+        <h2>
+
+            Se duas obrigações entram em conflito, o que fazemos?
+
+        </h2>
+
+
+        <p>
+
+            O dilema apresentado por Geisler não trata
+            simplesmente da preferência entre dizer
+            a verdade e proteger uma vida.
+
+            Ele coloca em discussão a existência,
+            a quantidade e a validade das normas morais.
+
+        </p>
+
+
+        <p>
+
+            Se acreditamos que dizer a verdade é uma
+            obrigação moral, mas também acreditamos
+            que devemos proteger uma pessoa inocente,
+            como devemos agir quando essas exigências
+            parecem incompatíveis?
+
+        </p>
+
+
+        <div class="caso-etico">
+
+            <span class="rotulo">
+
+                EXEMPLO UTILIZADO NA INTRODUÇÃO DE GEISLER
+
+            </span>
+
+            <h3>
+
+                O caso do comandante Lloyd Bucher
+
+            </h3>
+
+            <p>
+
+                Geisler apresenta o caso de Lloyd Bucher,
+                comandante do navio Pueblo.
+
+                Diante da ameaça de morte contra sua
+                tripulação, Bucher assinou confissões
+                falsas. Essas confissões contribuíram
+                para preservar vidas e permitir
+                a libertação dos tripulantes.
+
+                O caso levanta uma questão:
+                sua falsificação foi moralmente
+                justificável para salvar vidas?
+
+            </p>
+
+        </div>
+
+
+        <p>
+
+            As seis posições seguintes representam
+            diferentes maneiras de responder
+            a esse problema.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =====================================
+         02 — MAPA GERAL
+    ====================================== -->
+
+    <section class="alternativas-secao">
+
+        <div class="secao-identificacao">
+
+            02 — VISÃO GERAL
+
+        </div>
+
+
+        <h2>
+
+            Seis respostas para o problema moral.
+
+        </h2>
+
+
+        <p>
+
+            Antes de examinar cada posição,
+            observe a estrutura geral do debate.
+
+        </p>
+
+
+        <div class="mapa-alternativas">
+
+            <h3>
+
+                AS SEIS ALTERNATIVAS DE GEISLER
+
+            </h3>
+
+
+            <div class="mapa-lista">
+
+                <div class="mapa-item">
+
+                    <strong>01. Antinomismo</strong>
+
+                    <span>
+
+                        Não existem normas morais
+                        objetivas.
+
+                    </span>
+
+                </div>
+
+
+                <div class="mapa-item">
+
+                    <strong>02. Generalismo</strong>
+
+                    <span>
+
+                        Existem normas gerais,
+                        mas não normas universais.
+
+                    </span>
+
+                </div>
+
+
+                <div class="mapa-item">
+
+                    <strong>03. Situacionismo</strong>
+
+                    <span>
+
+                        Existe uma norma universal:
+                        o amor.
+
+                    </span>
+
+                </div>
+
+
+                <div class="mapa-item">
+
+                    <strong>04. Absolutismo não-conflitante</strong>
+
+                    <span>
+
+                        Existem várias normas
+                        universais que não entram
+                        em conflito.
+
+                    </span>
+
+                </div>
+
+
+                <div class="mapa-item">
+
+                    <strong>05. Absolutismo ideal</strong>
+
+                    <span>
+
+                        Existem normas universais
+                        que podem entrar em conflito.
+
+                    </span>
+
+                </div>
+
+
+                <div class="mapa-item">
+
+                    <strong>06. Hierarquismo</strong>
+
+                    <span>
+
+                        Existem normas universais
+                        organizadas hierarquicamente.
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         03 — AS SEIS POSIÇÕES
+    ====================================== -->
+
+    <section class="alternativas-secao">
+
+        <div class="secao-identificacao">
+
+            03 — EXAME DAS POSIÇÕES
+
+        </div>
+
+
+        <h2>
+
+            Conhecendo as seis alternativas éticas.
+
+        </h2>
+
+
+        <p>
+
+            Cada posição apresenta uma maneira
+            diferente de compreender as normas
+            morais e resolver o dilema proposto.
+
+            Vamos examiná-las separadamente.
+
+        </p>
+
+
+        <div class="posicoes-grid">
+
+
+            <!-- ANTINOMISMO -->
+
+            <article class="posicao-card">
+
+                <div class="posicao-numero">
+
+                    01
+
+                </div>
+
+
+                <h3>
+
+                    Antinomismo
+
+                </h3>
+
+
+                <div class="posicao-tese">
+
+                    NÃO HÁ NORMAS OBJETIVAS
+
+                </div>
+
+
+                <p>
+
+                    O antinomismo rejeita a existência
+                    de normas éticas objetivas capazes
+                    de determinar universalmente
+                    o que é certo ou errado.
+
+                    Sem um padrão moral objetivo,
+                    não seria possível julgar
+                    uma ação como moralmente correta
+                    ou incorreta.
+
+                </p>
+
+
+                <div class="posicao-exemplo">
+
+                    <strong>Aplicação ao dilema:</strong>
+
+                    não existe uma norma objetiva
+                    que permita declarar a mentira
+                    moralmente certa ou errada.
+
+                </div>
+
+            </article>
+
+
+
+            <!-- GENERALISMO -->
+
+            <article class="posicao-card">
+
+                <div class="posicao-numero">
+
+                    02
+
+                </div>
+
+
+                <h3>
+
+                    Generalismo
+
+                </h3>
+
+
+                <div class="posicao-tese">
+
+                    NÃO HÁ NORMAS UNIVERSAIS
+
+                </div>
+
+
+                <p>
+
+                    O generalismo reconhece normas
+                    morais gerais, mas nega que elas
+                    sejam universais e sem exceção.
+
+                    As regras orientam normalmente
+                    nossas decisões, mas podem ser
+                    ultrapassadas quando as
+                    circunstâncias exigem.
+
+                    O resultado ou o maior bem
+                    pode ajudar a determinar
+                    a decisão correta.
+
+                </p>
+
+
+                <div class="posicao-exemplo">
+
+                    <strong>Aplicação ao dilema:</strong>
+
+                    mentir pode ser justificável
+                    quando essa decisão produz
+                    um resultado moralmente melhor.
+
+                </div>
+
+            </article>
+
+
+
+            <!-- SITUACIONISMO -->
+
+            <article class="posicao-card">
+
+                <div class="posicao-numero">
+
+                    03
+
+                </div>
+
+
+                <h3>
+
+                    Situacionismo
+
+                </h3>
+
+
+                <div class="posicao-tese">
+
+                    UMA NORMA UNIVERSAL: O AMOR
+
+                </div>
+
+
+                <p>
+
+                    O situacionismo sustenta que
+                    existe uma única norma universal:
+                    o amor.
+
+                    As demais regras não possuem
+                    validade absoluta em todas
+                    as circunstâncias.
+
+                    A decisão deve ser tomada
+                    considerando o que o amor
+                    exige naquela situação.
+
+                </p>
+
+
+                <div class="posicao-exemplo">
+
+                    <strong>Aplicação ao dilema:</strong>
+
+                    mentir pode ser correto se,
+                    naquela situação, for a atitude
+                    que melhor expressa o amor
+                    ao próximo.
+
+                </div>
+
+            </article>
+
+
+
+            <!-- ABSOLUTISMO NÃO-CONFLITANTE -->
+
+            <article class="posicao-card">
+
+                <div class="posicao-numero">
+
+                    04
+
+                </div>
+
+
+                <h3>
+
+                    Absolutismo não-conflitante
+
+                </h3>
+
+
+                <div class="posicao-tese">
+
+                    VÁRIAS NORMAS UNIVERSAIS NÃO-CONFLITANTES
+
+                </div>
+
+
+                <p>
+
+                    Essa posição afirma a existência
+                    de várias normas morais universais.
+
+                    Entretanto, entende que essas
+                    normas não entram realmente
+                    em conflito.
+
+                    Quando parece existir uma
+                    contradição, a situação pode
+                    ser interpretada de maneira
+                    que as normas permaneçam
+                    compatíveis.
+
+                </p>
+
+
+                <div class="posicao-exemplo">
+
+                    <strong>Aplicação ao dilema:</strong>
+
+                    uma resposta possível é argumentar
+                    que a falsificação de Bucher,
+                    naquela circunstância, não
+                    constituiu uma mentira no sentido
+                    moralmente condenável.
+
+                </div>
+
+            </article>
+
+
+
+            <!-- ABSOLUTISMO IDEAL -->
+
+            <article class="posicao-card">
+
+                <div class="posicao-numero">
+
+                    05
+
+                </div>
+
+
+                <h3>
+
+                    Absolutismo ideal
+
+                </h3>
+
+
+                <div class="posicao-tese">
+
+                    VÁRIAS NORMAS UNIVERSAIS CONFLITANTES
+
+                </div>
+
+
+                <p>
+
+                    O absolutismo ideal reconhece
+                    várias normas universais
+                    que podem entrar em conflito.
+
+                    Quando uma pessoa enfrenta
+                    exigências morais incompatíveis,
+                    pode haver uma situação em que
+                    não seja possível cumprir
+                    todas as obrigações.
+
+                    A pessoa deve reconhecer
+                    a obrigação moral, mesmo
+                    quando precisa violar
+                    outra norma.
+
+                </p>
+
+
+                <div class="posicao-exemplo">
+
+                    <strong>Aplicação ao dilema:</strong>
+
+                    a pessoa pode enfrentar um conflito
+                    moral real entre dizer a verdade
+                    e preservar uma vida, tendo de
+                    escolher qual obrigação cumprir.
+
+                </div>
+
+            </article>
+
+
+
+            <!-- HIERARQUISMO -->
+
+            <article class="posicao-card">
+
+                <div class="posicao-numero">
+
+                    06
+
+                </div>
+
+
+                <h3>
+
+                    Hierarquismo
+
+                </h3>
+
+
+                <div class="posicao-tese">
+
+                    NORMAS UNIVERSAIS HIERARQUICAMENTE ORDENADAS
+
+                </div>
+
+
+                <p>
+
+                    O hierarquismo afirma a existência
+                    de várias normas universais,
+                    organizadas segundo uma
+                    hierarquia de valores.
+
+                    Quando duas normas entram
+                    em conflito, a obrigação moral
+                    superior deve prevalecer
+                    sobre a inferior.
+
+                    Assim, não se trata de abandonar
+                    todas as normas, mas de reconhecer
+                    uma ordem entre elas.
+
+                </p>
+
+
+                <div class="posicao-exemplo">
+
+                    <strong>Aplicação ao dilema:</strong>
+
+                    salvar uma vida pode representar
+                    uma obrigação moral superior
+                    à obrigação de dizer a verdade
+                    naquela situação.
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+
+        <div class="geisler-box">
+
+            <span class="rotulo">
+
+                IMPORTANTE — LEITURA DO AUTOR
+
+            </span>
+
+            <h3>
+
+                Não confunda as seis posições.
+
+            </h3>
+
+            <p>
+
+                A principal diferença entre elas
+                está na maneira como compreendem
+                a existência, a quantidade e a relação
+                entre as normas morais.
+
+                Duas posições podem admitir normas
+                universais e ainda assim discordar
+                profundamente sobre o que fazer
+                quando duas obrigações parecem
+                entrar em conflito.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         04 — COMPARAÇÃO
+    ====================================== -->
+
+    <section class="alternativas-secao">
+
+        <div class="secao-identificacao">
+
+            04 — COMPARAÇÃO DAS ALTERNATIVAS
+
+        </div>
+
+
+        <h2>
+
+            Onde está a diferença entre elas?
+
+        </h2>
+
+
+        <p>
+
+            A tabela resume a estrutura de cada
+            posição. Observe especialmente
+            a quantidade de normas universais
+            que cada uma admite e a maneira
+            como compreende os conflitos.
+
+        </p>
+
+
+        <div class="tabela-wrapper">
+
+            <table class="tabela-alternativas">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Posição</th>
+
+                        <th>Normas universais</th>
+
+                        <th>Conflitos</th>
+
+                        <th>Critério central</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr>
+
+                        <td>Antinomismo</td>
+
+                        <td>Nenhuma</td>
+
+                        <td>Não há normas objetivas para resolver</td>
+
+                        <td>Sem padrão moral objetivo</td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>Generalismo</td>
+
+                        <td>Nenhuma norma universal</td>
+
+                        <td>Regras gerais podem admitir exceções</td>
+
+                        <td>Resultados e maior bem</td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>Situacionismo</td>
+
+                        <td>Uma</td>
+
+                        <td>As regras particulares cedem ao amor</td>
+
+                        <td>Amor</td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>Absolutismo não-conflitante</td>
+
+                        <td>Várias</td>
+
+                        <td>Não existem conflitos reais entre normas</td>
+
+                        <td>Compatibilidade das normas</td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>Absolutismo ideal</td>
+
+                        <td>Várias</td>
+
+                        <td>Podem existir conflitos reais</td>
+
+                        <td>Reconhecimento das obrigações conflitantes</td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>Hierarquismo</td>
+
+                        <td>Várias</td>
+
+                        <td>Uma norma superior prevalece</td>
+
+                        <td>Hierarquia de valores</td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         05 — DISTINÇÕES IMPORTANTES
+    ====================================== -->
+
+    <section class="alternativas-secao">
+
+        <div class="secao-identificacao">
+
+            05 — DISTINÇÕES IMPORTANTES
+
+        </div>
+
+
+        <h2>
+
+            Três diferenças que precisamos compreender.
+
+        </h2>
+
+
+        <div class="investigacao-box">
+
+            <span class="rotulo">
+
+                PRIMEIRA DISTINÇÃO
+
+            </span>
+
+
+            <h3>
+
+                Generalismo e situacionismo
+
+            </h3>
+
+
+            <p>
+
+                O generalismo admite normas gerais,
+                mas não reconhece uma norma universal
+                que se aplique a todas as situações.
+
+                O situacionismo, por sua vez,
+                reconhece uma norma universal:
+                o amor.
+
+                Portanto, não são a mesma posição.
+
+            </p>
+
+        </div>
+
+
+        <div class="investigacao-box">
+
+            <span class="rotulo">
+
+                SEGUNDA DISTINÇÃO
+
+            </span>
+
+
+            <h3>
+
+                Absolutismo não-conflitante e absolutismo ideal
+
+            </h3>
+
+
+            <p>
+
+                Ambos reconhecem várias normas
+                universais.
+
+                A diferença fundamental é que
+                o absolutismo não-conflitante
+                nega a existência de conflitos
+                reais entre essas normas.
+
+                O absolutismo ideal admite
+                que conflitos morais verdadeiros
+                podem acontecer.
+
+            </p>
+
+        </div>
+
+
+        <div class="investigacao-box">
+
+            <span class="rotulo">
+
+                TERCEIRA DISTINÇÃO
+
+            </span>
+
+
+            <h3>
+
+                Absolutismo ideal e hierarquismo
+
+            </h3>
+
+
+            <p>
+
+                Ambos reconhecem a possibilidade
+                de conflitos entre obrigações morais.
+
+                Entretanto, o hierarquismo sustenta
+                que as normas estão organizadas
+                hierarquicamente.
+
+                Quando existe conflito, a norma
+                moral superior deve prevalecer.
+
+                Essa organização hierárquica
+                é uma característica fundamental
+                da proposta de Geisler.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         06 — INVESTIGAÇÃO
+    ====================================== -->
+
+    <section class="alternativas-secao">
+
+        <div class="secao-identificacao">
+
+            06 — INVESTIGAÇÃO FILOSÓFICA
+
+        </div>
+
+
+        <h2>
+
+            Qual dessas posições apresenta
+            a melhor explicação?
+
+        </h2>
+
+
+        <p>
+
+            Conhecer as alternativas é apenas
+            o primeiro passo.
+
+            Agora precisamos avaliar os argumentos
+            que sustentam cada uma delas.
+
+        </p>
+
+
+        <div class="reflexao-box">
+
+            <h3>
+
+                DESAFIO DE RACIOCÍNIO
+
+            </h3>
+
+
+            <p>
+
+                Imagine que uma pessoa esconda
+                um inocente de um assassino.
+
+                O assassino pergunta diretamente
+                se a pessoa sabe onde ele está.
+
+                A resposta verdadeira pode permitir
+                que o inocente seja encontrado
+                e morto.
+
+                A resposta falsa pode preservar
+                sua vida.
+
+            </p>
+
+
+            <div class="reflexao-pergunta">
+
+                Qual princípio deve orientar
+                a decisão: dizer a verdade,
+                proteger a vida ou considerar
+                uma hierarquia entre essas
+                obrigações?
+
+            </div>
+
+        </div>
+
+
+        <div class="fundamentos-grid">
+
+            <article class="posicao-card">
+
+                <h3>
+
+                    Pergunta 01
+
+                </h3>
+
+                <p>
+
+                    Se não existem normas morais
+                    objetivas, como podemos afirmar
+                    que uma injustiça é realmente
+                    errada?
+
+                </p>
+
+            </article>
+
+
+            <article class="posicao-card">
+
+                <h3>
+
+                    Pergunta 02
+
+                </h3>
+
+                <p>
+
+                    Uma norma que admite exceções
+                    ainda pode ser considerada
+                    uma orientação moral confiável?
+
+                </p>
+
+            </article>
+
+
+            <article class="posicao-card">
+
+                <h3>
+
+                    Pergunta 03
+
+                </h3>
+
+                <p>
+
+                    O amor, sozinho, é suficiente
+                    para determinar todas as decisões
+                    morais?
+
+                </p>
+
+            </article>
+
+
+            <article class="posicao-card">
+
+                <h3>
+
+                    Pergunta 04
+
+                </h3>
+
+                <p>
+
+                    Se duas obrigações entram
+                    em conflito, existe alguma
+                    maneira racional de estabelecer
+                    qual delas deve prevalecer?
+
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         07 — SÍNTESE
+    ====================================== -->
+
+    <section class="alternativas-secao">
+
+        <div class="secao-identificacao">
+
+            07 — SÍNTESE DA UNIDADE
+
+        </div>
+
+
+        <h2>
+
+            O que aprendemos?
+
+        </h2>
+
+
+        <div class="geisler-box">
+
+            <h3>
+
+                Seis posições, seis maneiras
+                de compreender as normas morais.
+
+            </h3>
+
+
+            <p>
+
+                <strong>Antinomismo:</strong>
+                nega normas morais objetivas.
+
+            </p>
+
+            <br>
+
+            <p>
+
+                <strong>Generalismo:</strong>
+                admite normas gerais, mas não
+                normas universais.
+
+            </p>
+
+            <br>
+
+            <p>
+
+                <strong>Situacionismo:</strong>
+                reconhece uma norma universal,
+                o amor.
+
+            </p>
+
+            <br>
+
+            <p>
+
+                <strong>Absolutismo não-conflitante:</strong>
+                reconhece várias normas universais
+                que não entram em conflito.
+
+            </p>
+
+            <br>
+
+            <p>
+
+                <strong>Absolutismo ideal:</strong>
+                reconhece várias normas universais
+                que podem entrar em conflito.
+
+            </p>
+
+            <br>
+
+            <p>
+
+                <strong>Hierarquismo:</strong>
+                reconhece várias normas universais
+                organizadas hierarquicamente.
+
+            </p>
+
+        </div>
+
+
+        <div class="investigacao-box">
+
+            <span class="rotulo">
+
+                PREPARAÇÃO PARA A PRÓXIMA UNIDADE
+
+            </span>
+
+
+            <h3>
+
+                Princípios ou consequências?
+
+            </h3>
+
+
+            <p>
+
+                As posições que acabamos de estudar
+                também levantam outra questão:
+
+                nossas decisões devem ser orientadas
+                principalmente por regras e princípios
+                morais ou pelos resultados que
+                nossas ações produzem?
+
+                Essa será a questão central
+                da próxima unidade.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         NAVEGAÇÃO
+    ====================================== -->
+
+    <nav class="alternativas-navegacao">
+
+        <a href="fundamentos.html"
+            class="botao-anterior">
+
+            ← Unidade anterior
+
+        </a>
+
+
+        <a href="principios.html"
+            class="botao-proximo">
+
+            Próxima unidade →
+
+        </a>
+
+    </nav>
+
+
+</main>
+
+
+</body>
+
+</html>

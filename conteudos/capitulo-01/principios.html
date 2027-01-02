@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Ética Cristã — Laboratório de Pensamento. Estudo das abordagens teleológica e deontológica.">
+
+    <meta name="theme-color" content="#176B45">
+
+    <title>Princípios e Consequências | Ética Cristã</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/etica.css">
+    <link rel="stylesheet" href="../../css/estudo.css">
+    <link rel="stylesheet" href="../../css/responsivo.css">
+
+    <style>
+        .estudo-pagina {
+            width: min(1120px, 92%);
+            margin: 0 auto;
+            padding: 45px 0 75px;
+            color: #263238;
+        }
+
+        .estudo-topo {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .estudo-etiqueta {
+            display: inline-block;
+            padding: 8px 17px;
+            border-radius: 30px;
+            background: #E5F2E9;
+            color: #176B45;
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .estudo-topo h1 {
+            margin: 20px 0 12px;
+            color: #173653;
+            font-family: "Cinzel", serif;
+            font-size: clamp(2rem, 5vw, 3.1rem);
+        }
+
+        .estudo-topo p {
+            max-width: 760px;
+            margin: auto;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .questao-central {
+            margin: 35px 0;
+            padding: 30px;
+            border-left: 6px solid #D9A520;
+            border-radius: 15px;
+            background: #FFF8E9;
+        }
+
+        .questao-central span {
+            color: #A52632;
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .questao-central h2 {
+            margin: 12px 0;
+            color: #173653;
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(1.7rem, 4vw, 2.4rem);
+        }
+
+        .bloco-estudo {
+            margin: 35px 0;
+            padding: 30px;
+            border: 1px solid #dce5df;
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: 0 8px 25px rgba(23, 54, 83, .06);
+        }
+
+        .bloco-estudo h2 {
+            margin: 0 0 18px;
+            color: #176B45;
+            font-family: "Cinzel", serif;
+            font-size: 1.45rem;
+        }
+
+        .bloco-estudo h3 {
+            color: #173653;
+            margin-top: 23px;
+        }
+
+        .bloco-estudo p {
+            line-height: 1.85;
+            margin: 12px 0;
+        }
+
+        .conceito-destaque {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+            background: #EAF4FB;
+            border-left: 5px solid #39749B;
+            line-height: 1.8;
+        }
+
+        .comparacao {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .conceito-card {
+            padding: 24px;
+            border-radius: 15px;
+            background: #F4F8F5;
+            border-top: 5px solid #176B45;
+        }
+
+        .conceito-card.teleologica {
+            border-top-color: #D9A520;
+            background: #FFF9E9;
+        }
+
+        .conceito-card h3 {
+            margin-top: 0;
+            font-family: "Cinzel", serif;
+        }
+
+        .pergunta-guia {
+            margin-top: 18px;
+            padding: 13px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, .8);
+            font-weight: 700;
+        }
+
+        .fluxo {
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            gap: 12px;
+            margin: 28px 0;
+        }
+
+        .fluxo-item {
+            flex: 1;
+            padding: 20px 12px;
+            text-align: center;
+            border-radius: 12px;
+            background: #E5F2E9;
+            border: 1px solid #b9d8c2;
+        }
+
+        .fluxo-item strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #176B45;
+        }
+
+        .fluxo-seta {
+            align-self: center;
+            color: #D9A520;
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .exemplo-caso {
+            margin: 25px 0;
+            padding: 24px;
+            border-radius: 14px;
+            background: #F8E8E9;
+            border-left: 5px solid #A52632;
+        }
+
+        .exemplo-caso h3 {
+            margin-top: 0;
+            color: #A52632;
+        }
+
+        .tabela-container {
+            width: 100%;
+            overflow-x: auto;
+            margin: 22px 0;
+        }
+
+        .tabela-comparativa {
+            width: 100%;
+            min-width: 570px;
+            border-collapse: collapse;
+        }
+
+        .tabela-comparativa th,
+        .tabela-comparativa td {
+            padding: 15px;
+            border: 1px solid #dce5df;
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        .tabela-comparativa th {
+            background: #176B45;
+            color: white;
+        }
+
+        .tabela-comparativa tr:nth-child(even) {
+            background: #F4F8F5;
+        }
+
+        .alerta-conceitual {
+            padding: 20px;
+            border-radius: 12px;
+            background: #F5E6B8;
+            border-left: 5px solid #D9A520;
+            line-height: 1.8;
+        }
+
+        .reflexao {
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 14px;
+            background: #173653;
+            color: white;
+        }
+
+        .reflexao h3 {
+            color: #F5E6B8;
+            margin-top: 0;
+        }
+
+        .reflexao p {
+            line-height: 1.8;
+        }
+
+        .atividade {
+            padding: 25px;
+            border: 2px dashed #D9A520;
+            border-radius: 15px;
+            background: #FFFDF7;
+        }
+
+        .atividade ol {
+            padding-left: 22px;
+            line-height: 2;
+        }
+
+        .navegacao-estudo {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 45px;
+        }
+
+        .botao-estudo {
+            display: inline-block;
+            padding: 14px 22px;
+            border-radius: 9px;
+            background: #176B45;
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .botao-estudo:hover {
+            background: #10452F;
+            transform: translateY(-2px);
+        }
+
+        .botao-estudo.anterior {
+            background: #173653;
+        }
+
+        @media (max-width: 700px) {
+            .estudo-pagina {
+                padding-top: 28px;
+            }
+
+            .bloco-estudo {
+                padding: 21px;
+            }
+
+            .comparacao {
+                grid-template-columns: 1fr;
+            }
+
+            .fluxo {
+                flex-direction: column;
+            }
+
+            .fluxo-seta {
+                transform: rotate(90deg);
+                align-self: center;
+            }
+
+            .navegacao-estudo {
+                flex-direction: column;
+            }
+
+            .botao-estudo {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="estudo-pagina">
+
+        <header class="estudo-topo">
+
+            <span class="estudo-etiqueta">
+                Laboratório de Pensamento · Capítulo 01
+            </span>
+
+            <h1>Princípios e Consequências</h1>
+
+            <p>
+                Uma decisão moral deve ser avaliada principalmente por seus resultados
+                ou pela fidelidade aos princípios que orientam nossa conduta?
+                Nesta investigação, vamos conhecer duas grandes maneiras de abordar
+                essa questão.
+            </p>
+
+        </header>
+
+        <section class="questao-central">
+
+            <span>Questão central</span>
+
+            <h2>O que torna uma ação moralmente correta?</h2>
+
+            <p>
+                Será que uma ação é correta porque produz um bom resultado?
+                Ou existem princípios que devemos respeitar independentemente
+                das consequências?
+            </p>
+
+        </section>
+
+        <section class="bloco-estudo">
+
+            <h2>01. Duas maneiras de pensar a moralidade</h2>
+
+            <p>
+                Na filosofia moral, duas abordagens importantes ajudam a organizar
+                a discussão sobre o que torna uma ação correta: a abordagem
+                teleológica e a abordagem deontológica.
+            </p>
+
+            <div class="comparacao">
+
+                <article class="conceito-card teleologica">
+
+                    <h3>Abordagem teleológica</h3>
+
+                    <p>
+                        O termo vem do grego <strong>telos</strong>, relacionado
+                        a fim, finalidade ou objetivo.
+                    </p>
+
+                    <p>
+                        Essa abordagem considera as consequências e os resultados
+                        de uma ação como elementos fundamentais para avaliar
+                        sua correção moral.
+                    </p>
+
+                    <div class="pergunta-guia">
+                        Pergunta: que resultado essa ação produzirá?
+                    </div>
+
+                </article>
+
+                <article class="conceito-card">
+
+                    <h3>Abordagem deontológica</h3>
+
+                    <p>
+                        O termo está relacionado ao grego <strong>deon</strong>,
+                        que significa dever ou obrigação.
+                    </p>
+
+                    <p>
+                        Essa abordagem enfatiza os deveres, princípios e normas
+                        que orientam a conduta humana.
+                    </p>
+
+                    <div class="pergunta-guia">
+                        Pergunta: qual princípio ou dever devo respeitar?
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="alerta-conceitual">
+
+                <strong>Uma distinção importante:</strong>
+
+                <p>
+                    Não devemos imaginar que toda teoria teleológica despreza
+                    princípios ou que toda teoria deontológica ignora consequências.
+                    A diferença está principalmente no critério utilizado para
+                    fundamentar a avaliação moral.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="bloco-estudo">
+
+            <h2>02. Como funciona cada abordagem?</h2>
+
+            <p>
+                Vamos visualizar a lógica geral de cada perspectiva.
+            </p>
+
+            <h3>Raciocínio teleológico</h3>
+
+            <div class="fluxo">
+
+                <div class="fluxo-item">
+                    <strong>01</strong>
+                    Ação
+                    <br>
+                    O que será feito?
+                </div>
+
+                <div class="fluxo-seta">→</div>
+
+                <div class="fluxo-item">
+                    <strong>02</strong>
+                    Consequências
+                    <br>
+                    O que acontecerá?
+                </div>
+
+                <div class="fluxo-seta">→</div>
+
+                <div class="fluxo-item">
+                    <strong>03</strong>
+                    Avaliação
+                    <br>
+                    Os resultados são bons?
+                </div>
+
+            </div>
+
+            <h3>Raciocínio deontológico</h3>
+
+            <div class="fluxo">
+
+                <div class="fluxo-item">
+                    <strong>01</strong>
+                    Princípio
+                    <br>
+                    Qual norma se aplica?
+                </div>
+
+                <div class="fluxo-seta">→</div>
+
+                <div class="fluxo-item">
+                    <strong>02</strong>
+                    Dever
+                    <br>
+                    O que devo fazer?
+                </div>
+
+                <div class="fluxo-seta">→</div>
+
+                <div class="fluxo-item">
+                    <strong>03</strong>
+                    Conduta
+                    <br>
+                    Como agir corretamente?
+                </div>
+
+            </div>
+
+            <p>
+                Esses esquemas são simplificações didáticas. Na realidade,
+                decisões morais podem envolver princípios e consequências
+                simultaneamente.
+            </p>
+
+        </section>
+
+        <section class="bloco-estudo">
+
+            <h2>03. Um dilema para investigar</h2>
+
+            <div class="exemplo-caso">
+
+                <h3>O dilema da mentira para salvar uma vida</h3>
+
+                <p>
+                    Imagine que uma pessoa inocente está sendo perseguida por
+                    alguém que deseja matá-la. O perseguidor pergunta se você
+                    sabe onde ela está escondida.
+                </p>
+
+                <p>
+                    Você sabe a localização. Dizer a verdade poderá colocar
+                    aquela vida em perigo. Mentir poderá protegê-la.
+                </p>
+
+                <p>
+                    <strong>O que você deveria fazer?</strong>
+                </p>
+
+            </div>
+
+            <h3>O olhar das duas abordagens</h3>
+
+            <div class="comparacao">
+
+                <article class="conceito-card teleologica">
+
+                    <h3>Perspectiva teleológica</h3>
+
+                    <p>
+                        Consideraria as consequências das alternativas:
+                        dizer a verdade poderia facilitar a morte da pessoa,
+                        enquanto mentir poderia preservar sua vida.
+                    </p>
+
+                    <p>
+                        A proteção da vida aparece como um resultado moralmente
+                        relevante.
+                    </p>
+
+                </article>
+
+                <article class="conceito-card">
+
+                    <h3>Perspectiva deontológica</h3>
+
+                    <p>
+                        Investigaria os deveres e princípios envolvidos:
+                        existe um dever de dizer a verdade? Existe também
+                        um dever de proteger o inocente?
+                    </p>
+
+                    <p>
+                        A questão passa a ser como os deveres devem orientar
+                        a decisão.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="alerta-conceitual">
+
+                <strong>Atenção:</strong>
+
+                <p>
+                    Essas duas abordagens não determinam, por si mesmas,
+                    uma resposta única para o dilema. Diferentes teorias
+                    podem chegar a conclusões distintas, mesmo quando
+                    partem de uma orientação semelhante.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="bloco-estudo">
+
+            <h2>04. Comparando as abordagens</h2>
+
+            <div class="tabela-container">
+
+                <table class="tabela-comparativa">
+
+                    <thead>
+                        <tr>
+                            <th>Critério</th>
+                            <th>Teleológica</th>
+                            <th>Deontológica</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Ênfase</td>
+                            <td>Finalidades e consequências.</td>
+                            <td>Deveres, princípios e normas.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Pergunta principal</td>
+                            <td>Que resultados a ação produzirá?</td>
+                            <td>Que dever ou princípio deve orientar a ação?</td>
+                        </tr>
+
+                        <tr>
+                            <td>Elemento de avaliação</td>
+                            <td>O valor moral dos resultados.</td>
+                            <td>A conformidade com deveres e princípios.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Risco de simplificação</td>
+                            <td>Reduzir a moralidade ao resultado.</td>
+                            <td>Ignorar circunstâncias relevantes.</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="bloco-estudo">
+
+            <h2>05. Investigação bíblica</h2>
+
+            <p>
+                A Bíblia apresenta tanto princípios morais quanto preocupações
+                com os resultados das ações. Isso nos permite investigar
+                a relação entre dever, intenção, justiça e consequências.
+            </p>
+
+            <h3>Provérbios 21:3</h3>
+
+            <div class="conceito-destaque">
+
+                <p>
+                    "Fazer justiça e julgar com retidão é mais aceitável ao
+                    Senhor do que oferecer-lhe sacrifício."
+                </p>
+
+                <p>
+                    O texto destaca a importância da conduta justa diante de Deus.
+                </p>
+
+            </div>
+
+            <h3>Romanos 12:2</h3>
+
+            <div class="conceito-destaque">
+
+                <p>
+                    Paulo orienta os cristãos a não se conformarem com este século,
+                    mas a serem transformados pela renovação da mente, para
+                    discernirem a vontade de Deus.
+                </p>
+
+                <p>
+                    O texto convida à reflexão sobre discernimento moral,
+                    transformação interior e orientação da conduta.
+                </p>
+
+            </div>
+
+            <h3>Uma pergunta teológica</h3>
+
+            <div class="reflexao">
+
+                <h3>É possível fazer o bem utilizando qualquer meio?</h3>
+
+                <p>
+                    Se uma pessoa deseja alcançar um resultado bom, isso significa
+                    que todos os meios utilizados para alcançá-lo são moralmente
+                    aceitáveis?
+                </p>
+
+                <p>
+                    A investigação cristã precisa considerar não apenas o resultado
+                    desejado, mas também a natureza da ação e os princípios
+                    que orientam a conduta.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="bloco-estudo">
+
+            <h2>06. Laboratório de reflexão</h2>
+
+            <div class="atividade">
+
+                <p>
+                    Antes de avançar, procure responder às seguintes questões
+                    com suas próprias palavras:
+                </p>
+
+                <ol>
+
+                    <li>
+                        Qual é a diferença fundamental entre uma abordagem
+                        teleológica e uma abordagem deontológica?
+                    </li>
+
+                    <li>
+                        Uma boa consequência pode justificar qualquer ação?
+                        Por quê?
+                    </li>
+
+                    <li>
+                        É possível respeitar um princípio moral e, ainda assim,
+                        produzir consequências negativas?
+                    </li>
+
+                    <li>
+                        Como a fé cristã pode considerar simultaneamente
+                        princípios morais e consequências?
+                    </li>
+
+                    <li>
+                        Qual das duas abordagens parece oferecer uma estrutura
+                        mais adequada para avaliar o dilema apresentado?
+                        Justifique sua resposta.
+                    </li>
+
+                </ol>
+
+            </div>
+
+        </section>
+
+        <section class="bloco-estudo">
+
+            <h2>07. Síntese do aprendizado</h2>
+
+            <div class="conceito-destaque">
+
+                <p>
+                    A abordagem teleológica destaca a importância dos fins
+                    e das consequências na avaliação moral.
+                </p>
+
+                <p>
+                    A abordagem deontológica destaca a importância dos deveres,
+                    princípios e normas que orientam nossas decisões.
+                </p>
+
+                <p>
+                    O estudo da ética exige compreender como essas dimensões
+                    se relacionam e quais fundamentos justificam nossas
+                    escolhas morais.
+                </p>
+
+            </div>
+
+            <div class="reflexao">
+
+                <h3>Guarde esta pergunta:</h3>
+
+                <p>
+                    Quando digo que uma ação é correta, estou afirmando que
+                    ela produziu um bom resultado ou que respeitou um princípio
+                    moral verdadeiro?
+                </p>
+
+                <p>
+                    Essa pergunta nos conduz diretamente ao próximo ambiente
+                    de investigação: as normas morais.
+                </p>
+
+            </div>
+
+        </section>
+
+        <nav class="navegacao-estudo">
+
+            <a href="alternativas.html" class="botao-estudo anterior">
+                ← Voltar: Alternativas Éticas
+            </a>
+
+            <a href="normas.html" class="botao-estudo">
+                Próximo: Normas Morais →
+            </a>
+
+        </nav>
+
+    </main>
+
+</body>
+
+</html>
