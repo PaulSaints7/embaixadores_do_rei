@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Fundamentos Morais — uma investigação sobre a existência de princípios éticos objetivos, normas morais e a possibilidade de uma verdade moral.">
+
+    <meta name="theme-color" content="#176B45">
+
+    <title>Fundamentos Morais | Ética Cristã</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/etica.css">
+    <link rel="stylesheet" href="../../css/estudo.css">
+    <link rel="stylesheet" href="../../css/responsivo.css">
+
+    <style>
+
+        /* =====================================================
+           FUNDAMENTOS MORAIS
+           UNIDADE 02 — LABORATÓRIO DE PENSAMENTO
+        ===================================================== */
+
+        .fundamentos-page {
+            min-height: 100vh;
+            background: #DCEFFC;
+            color: #263238;
+        }
+
+        .fundamentos-container {
+            width: min(1120px, 92%);
+            margin: auto;
+        }
+
+        .fundamentos-topo {
+            padding: 65px 0 45px;
+        }
+
+        .fundamentos-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #176B45;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: .88rem;
+            margin-bottom: 35px;
+        }
+
+        .fundamentos-voltar:hover {
+            color: #10452F;
+        }
+
+        .fundamentos-etiqueta {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 30px;
+            background: #F5E6B8;
+            color: #73530A;
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+        }
+
+        .fundamentos-topo h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 5vw, 3.7rem);
+            line-height: 1.15;
+            color: #173653;
+            margin: 22px 0 18px;
+        }
+
+        .fundamentos-topo h1 span {
+            color: #176B45;
+        }
+
+        .fundamentos-subtitulo {
+            max-width: 760px;
+            font-size: 1.08rem;
+            line-height: 1.8;
+            color: #455A64;
+        }
+
+        .fundamentos-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .fundamentos-meta span {
+            padding: 9px 14px;
+            border: 1px solid rgba(23, 54, 83, .15);
+            border-radius: 8px;
+            background: rgba(255,255,255,.55);
+            font-size: .78rem;
+            font-weight: 700;
+            color: #173653;
+        }
+
+        /* PERGUNTA CENTRAL */
+
+        .questao-central {
+            background: #173653;
+            color: white;
+            border-radius: 18px;
+            padding: 42px;
+            margin: 20px 0 65px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .questao-central::after {
+            content: "?";
+            position: absolute;
+            right: 35px;
+            bottom: -75px;
+            font-family: 'Cinzel', serif;
+            font-size: 15rem;
+            color: rgba(255,255,255,.06);
+            pointer-events: none;
+        }
+
+        .questao-central small {
+            color: #F5D77E;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .questao-central h2 {
+            max-width: 750px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            line-height: 1.25;
+            margin: 18px 0;
+        }
+
+        .questao-central p {
+            max-width: 700px;
+            color: #DCE8F0;
+            line-height: 1.8;
+        }
+
+        /* SEÇÕES */
+
+        .fundamentos-secao {
+            margin-bottom: 75px;
+        }
+
+        .fundamentos-secao-identificacao {
+            color: #176B45;
+            font-size: .75rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 13px;
+        }
+
+        .fundamentos-secao h2 {
+            font-family: 'Cinzel', serif;
+            color: #173653;
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .fundamentos-secao > p {
+            max-width: 850px;
+            line-height: 1.9;
+            color: #455A64;
+            margin-bottom: 20px;
+        }
+
+        /* CARDS */
+
+        .fundamentos-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .fundamentos-card {
+            background: white;
+            border-radius: 14px;
+            padding: 28px;
+            border-top: 5px solid #176B45;
+            box-shadow: 0 8px 25px rgba(23,54,83,.06);
+        }
+
+        .fundamentos-card.dourado {
+            border-color: #D9A520;
+        }
+
+        .fundamentos-card.vermelho {
+            border-color: #A52632;
+        }
+
+        .fundamentos-card.azul {
+            border-color: #39749B;
+        }
+
+        .fundamentos-card .numero {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #176B45;
+            opacity: .75;
+        }
+
+        .fundamentos-card h3 {
+            color: #173653;
+            font-size: 1.15rem;
+            margin: 12px 0;
+        }
+
+        .fundamentos-card p {
+            color: #52636B;
+            font-size: .93rem;
+            line-height: 1.8;
+        }
+
+        /* DISTINÇÃO GEISLER */
+
+        .geisler-box {
+            background: #E5F2E9;
+            border-left: 5px solid #176B45;
+            padding: 28px;
+            border-radius: 0 12px 12px 0;
+            margin: 30px 0;
+        }
+
+        .geisler-box .rotulo {
+            color: #176B45;
+            font-size: .73rem;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+        }
+
+        .geisler-box h3 {
+            color: #10452F;
+            margin: 12px 0;
+            font-size: 1.2rem;
+        }
+
+        .geisler-box p {
+            line-height: 1.85;
+            color: #344D40;
+        }
+
+        /* DIAGRAMA */
+
+        .diagrama-fundamentos {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            margin-top: 30px;
+            box-shadow: 0 8px 25px rgba(23,54,83,.06);
+        }
+
+        .diagrama-fundamentos h3 {
+            text-align: center;
+            color: #173653;
+            margin-bottom: 30px;
+        }
+
+        .diagrama-fluxo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .diagrama-item {
+            min-width: 145px;
+            padding: 17px;
+            text-align: center;
+            border-radius: 10px;
+            background: #E5F2E9;
+            border: 2px solid #176B45;
+            color: #10452F;
+            font-weight: 700;
+            font-size: .86rem;
+        }
+
+        .diagrama-seta {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #D9A520;
+        }
+
+        /* INVESTIGAÇÃO */
+
+        .investigacao-box {
+            background: #FFF8E9;
+            border: 1px solid #E8D6A5;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .investigacao-box .rotulo {
+            color: #96700E;
+            font-size: .73rem;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+        }
+
+        .investigacao-box h3 {
+            color: #73530A;
+            margin: 12px 0;
+            font-family: 'Cinzel', serif;
+        }
+
+        .investigacao-box p {
+            line-height: 1.9;
+            color: #51472D;
+        }
+
+        /* EXERCÍCIO */
+
+        .reflexao-box {
+            background: #A52632;
+            color: white;
+            border-radius: 16px;
+            padding: 35px;
+            margin-top: 30px;
+        }
+
+        .reflexao-box h3 {
+            font-family: 'Cinzel', serif;
+            margin-bottom: 15px;
+        }
+
+        .reflexao-box p {
+            line-height: 1.8;
+            color: #FBEAEC;
+        }
+
+        .reflexao-pergunta {
+            background: rgba(255,255,255,.12);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            line-height: 1.5;
+        }
+
+        /* BÍBLIA */
+
+        .texto-biblico {
+            background: white;
+            border-radius: 14px;
+            padding: 28px;
+            border-left: 5px solid #D9A520;
+            margin-top: 20px;
+        }
+
+        .texto-biblico h3 {
+            color: #173653;
+            margin-bottom: 12px;
+        }
+
+        .texto-biblico blockquote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            line-height: 1.7;
+            color: #455A64;
+            margin-bottom: 12px;
+        }
+
+        .texto-biblico cite {
+            color: #176B45;
+            font-weight: 800;
+            font-style: normal;
+        }
+
+        /* NAVEGAÇÃO FINAL */
+
+        .fundamentos-navegacao {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 35px 0 70px;
+            border-top: 1px solid rgba(23,54,83,.15);
+        }
+
+        .fundamentos-navegacao a {
+            display: inline-block;
+            text-decoration: none;
+            padding: 15px 22px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: .88rem;
+        }
+
+        .botao-anterior {
+            background: white;
+            color: #173653;
+            border: 1px solid #173653;
+        }
+
+        .botao-proximo {
+            background: #176B45;
+            color: white;
+        }
+
+        .botao-proximo:hover {
+            background: #10452F;
+        }
+
+        /* RESPONSIVIDADE LOCAL */
+
+        @media (max-width: 700px) {
+
+            .fundamentos-topo {
+                padding-top: 38px;
+            }
+
+            .questao-central {
+                padding: 28px 23px;
+                margin-bottom: 50px;
+            }
+
+            .fundamentos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .fundamentos-card {
+                padding: 23px;
+            }
+
+            .diagrama-fundamentos {
+                padding: 23px 15px;
+            }
+
+            .diagrama-fluxo {
+                flex-direction: column;
+            }
+
+            .diagrama-item {
+                width: 100%;
+            }
+
+            .diagrama-seta {
+                transform: rotate(90deg);
+            }
+
+            .fundamentos-navegacao {
+                flex-direction: column;
+            }
+
+            .fundamentos-navegacao a {
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="fundamentos-page">
+
+
+    <main class="fundamentos-container">
+
+
+        <!-- =========================================
+             CABEÇALHO DA UNIDADE
+        ========================================== -->
+
+        <header class="fundamentos-topo">
+
+            <a href="../../etica.html#percurso"
+                class="fundamentos-voltar">
+
+                ← VOLTAR AO PERCURSO
+
+            </a>
+
+
+            <span class="fundamentos-etiqueta">
+
+                UNIDADE 02 — INVESTIGAÇÃO FILOSÓFICA
+
+            </span>
+
+
+            <h1>
+
+                Fundamentos<br>
+
+                <span>Morais.</span>
+
+            </h1>
+
+
+            <p class="fundamentos-subtitulo">
+
+                Existe uma verdade moral objetiva?
+                Nossos julgamentos sobre o certo e o errado
+                dependem apenas de opiniões pessoais ou
+                existem princípios que ultrapassam nossas
+                preferências e interesses?
+
+            </p>
+
+
+            <div class="fundamentos-meta">
+
+                <span>ÉTICA NORMATIVA</span>
+
+                <span>FUNDAMENTOS MORAIS</span>
+
+                <span>INVESTIGAÇÃO CRÍTICA</span>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =========================================
+             QUESTÃO CENTRAL
+        ========================================== -->
+
+        <section class="questao-central">
+
+            <small>A GRANDE PERGUNTA</small>
+
+            <h2>
+
+                Se uma sociedade considerar
+                algo errado, isso significa
+                necessariamente que aquilo
+                é moralmente errado?
+
+            </h2>
+
+            <p>
+
+                E se uma sociedade inteira aprovar uma
+                injustiça? A aprovação coletiva transforma
+                essa injustiça em algo moralmente correto?
+
+                Antes de responder, precisamos investigar
+                o que fundamenta nossos julgamentos morais.
+
+            </p>
+
+        </section>
+
+
+
+        <!-- =========================================
+             01 — O PROBLEMA MORAL
+        ========================================== -->
+
+        <section class="fundamentos-secao">
+
+            <div class="fundamentos-secao-identificacao">
+
+                01 — O PROBLEMA MORAL
+
+            </div>
+
+
+            <h2>
+
+                De onde vem a distinção entre certo e errado?
+
+            </h2>
+
+
+            <p>
+
+                Todos nós fazemos julgamentos morais.
+                Dizemos que uma atitude é justa ou injusta,
+                que determinada decisão é correta ou
+                incorreta, que uma pessoa deveria ou não
+                deveria ter agido de certa maneira.
+
+            </p>
+
+
+            <p>
+
+                Mas existe uma questão mais profunda:
+                quando afirmamos que algo é moralmente
+                errado, estamos apenas expressando uma
+                preferência pessoal ou estamos reconhecendo
+                uma realidade que não depende da nossa
+                opinião?
+
+            </p>
+
+
+            <div class="fundamentos-grid">
+
+                <article class="fundamentos-card">
+
+                    <div class="numero">01</div>
+
+                    <h3>Opinião pessoal</h3>
+
+                    <p>
+
+                        Uma pessoa considera determinada
+                        atitude errada porque foi educada
+                        assim, porque não gosta dela ou
+                        porque seus valores pessoais
+                        a rejeitam.
+
+                    </p>
+
+                </article>
+
+
+                <article class="fundamentos-card dourado">
+
+                    <div class="numero">02</div>
+
+                    <h3>Princípio moral</h3>
+
+                    <p>
+
+                        Uma pessoa considera determinada
+                        atitude errada porque acredita
+                        que existe um princípio moral
+                        válido que permite avaliar
+                        aquela conduta.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <div class="investigacao-box">
+
+                <span class="rotulo">
+
+                    PARE E PENSE
+
+                </span>
+
+                <h3>
+
+                    Uma diferença importante
+
+                </h3>
+
+                <p>
+
+                    Dizer que eu não gosto de uma atitude
+                    não é a mesma coisa que afirmar que
+                    aquela atitude é moralmente errada.
+
+                    O gosto pessoal descreve uma preferência.
+                    O julgamento moral pretende dizer algo
+                    sobre o valor da própria ação.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             02 — NORMAS MORAIS
+        ========================================== -->
+
+        <section class="fundamentos-secao">
+
+            <div class="fundamentos-secao-identificacao">
+
+                02 — NORMAS E JULGAMENTOS
+
+            </div>
+
+
+            <h2>
+
+                Precisamos de critérios para julgar nossas ações.
+
+            </h2>
+
+
+            <p>
+
+                Imagine que duas pessoas discutam sobre
+                determinada atitude. Uma afirma que ela
+                é correta. A outra afirma que é errada.
+
+                Como poderíamos avaliar essa divergência?
+
+            </p>
+
+
+            <p>
+
+                Se não houver nenhum critério além das
+                opiniões individuais, cada pessoa poderá
+                simplesmente declarar que sua própria
+                opinião é válida.
+
+                Mas, se desejamos avaliar racionalmente
+                as decisões humanas, precisamos perguntar
+                quais critérios podem orientar nossos
+                julgamentos.
+
+            </p>
+
+
+            <div class="diagrama-fundamentos">
+
+                <h3>
+
+                    Como funciona um julgamento moral?
+
+                </h3>
+
+
+                <div class="diagrama-fluxo">
+
+                    <div class="diagrama-item">
+
+                        AÇÃO HUMANA
+
+                    </div>
+
+
+                    <span class="diagrama-seta">→</span>
+
+
+                    <div class="diagrama-item">
+
+                        CRITÉRIO MORAL
+
+                    </div>
+
+
+                    <span class="diagrama-seta">→</span>
+
+
+                    <div class="diagrama-item">
+
+                        JULGAMENTO
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <div class="geisler-box">
+
+                <span class="rotulo">
+
+                    GEISLER — IDEIA CENTRAL DO CAPÍTULO
+
+                </span>
+
+                <h3>
+
+                    Por que uma abordagem normativa?
+
+                </h3>
+
+                <p>
+
+                    Geisler dedica uma parte importante
+                    da introdução à defesa da abordagem
+                    normativa.
+
+                    Em sua argumentação, as normas éticas
+                    são inescapáveis e necessárias.
+
+                    Não basta observar o que as pessoas
+                    fazem ou identificar aquilo de que
+                    gostam. A investigação ética precisa
+                    perguntar o que as pessoas devem fazer
+                    e quais critérios permitem avaliar
+                    suas decisões.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             03 — OBJETIVIDADE MORAL
+        ========================================== -->
+
+        <section class="fundamentos-secao">
+
+            <div class="fundamentos-secao-identificacao">
+
+                03 — OBJETIVIDADE MORAL
+
+            </div>
+
+
+            <h2>
+
+                O certo e o errado dependem de quem observa?
+
+            </h2>
+
+
+            <p>
+
+                Considere esta situação:
+
+                uma pessoa poderosa decide explorar
+                outra pessoa mais fraca para obter
+                vantagens pessoais.
+
+                Ela acredita que sua atitude é correta.
+                Sua sociedade também pode tolerar
+                esse comportamento.
+
+            </p>
+
+
+            <p>
+
+                Entretanto, será que a convicção pessoal
+                e a aprovação social são suficientes
+                para transformar exploração em justiça?
+
+            </p>
+
+
+            <div class="fundamentos-grid">
+
+                <article class="fundamentos-card vermelho">
+
+                    <div class="numero">A</div>
+
+                    <h3>Subjetividade</h3>
+
+                    <p>
+
+                        O julgamento moral depende
+                        fundamentalmente da consciência,
+                        preferência ou avaliação
+                        do indivíduo.
+
+                    </p>
+
+                </article>
+
+
+                <article class="fundamentos-card azul">
+
+                    <div class="numero">B</div>
+
+                    <h3>Objetividade</h3>
+
+                    <p>
+
+                        A validade de um princípio moral
+                        não depende simplesmente daquilo
+                        que uma pessoa ou sociedade
+                        acredita.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <div class="investigacao-box">
+
+                <span class="rotulo">
+
+                    INVESTIGAÇÃO FILOSÓFICA
+
+                </span>
+
+                <h3>
+
+                    Uma pergunta difícil
+
+                </h3>
+
+                <p>
+
+                    Se a maioria de uma sociedade aprovar
+                    uma prática injusta, a aprovação
+                    da maioria será suficiente para
+                    torná-la moralmente correta?
+
+                    Ou precisamos admitir a possibilidade
+                    de avaliar criticamente até mesmo
+                    os valores predominantes de uma
+                    sociedade?
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             04 — NORMAS UNIVERSAIS E GERAIS
+        ========================================== -->
+
+        <section class="fundamentos-secao">
+
+            <div class="fundamentos-secao-identificacao">
+
+                04 — A EXTENSÃO DAS NORMAS
+
+            </div>
+
+
+            <h2>
+
+                Uma norma pode valer para todos?
+
+            </h2>
+
+
+            <p>
+
+                Quando afirmamos que uma norma moral
+                é válida, precisamos perguntar também
+                qual é o alcance dessa norma.
+
+                Ela vale para todas as pessoas e
+                circunstâncias? Ou representa uma
+                orientação que admite exceções?
+
+            </p>
+
+
+            <div class="fundamentos-grid">
+
+                <article class="fundamentos-card dourado">
+
+                    <div class="numero">01</div>
+
+                    <h3>Norma universal</h3>
+
+                    <p>
+
+                        Pretende possuir validade que
+                        ultrapassa indivíduos, culturas
+                        e circunstâncias particulares.
+
+                    </p>
+
+                </article>
+
+
+                <article class="fundamentos-card">
+
+                    <div class="numero">02</div>
+
+                    <h3>Norma geral</h3>
+
+                    <p>
+
+                        Expressa uma orientação que
+                        se aplica normalmente, mas
+                        pode admitir exceções conforme
+                        determinadas circunstâncias.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <div class="geisler-box">
+
+                <span class="rotulo">
+
+                    GEISLER — DISTINÇÃO IMPORTANTE
+
+                </span>
+
+                <h3>
+
+                    Universal não significa simplesmente frequente.
+
+                </h3>
+
+                <p>
+
+                    Uma regra pode ser observada na maioria
+                    das situações sem possuir validade
+                    universal.
+
+                    Por isso, Geisler diferencia normas
+                    universais de normas gerais ao apresentar
+                    as alternativas da ética normativa.
+
+                    Essa distinção será fundamental para
+                    compreendermos as seis posições
+                    examinadas pelo autor na próxima unidade.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             05 — FUNDAMENTAÇÃO CRISTÃ
+        ========================================== -->
+
+        <section class="fundamentos-secao">
+
+            <div class="fundamentos-secao-identificacao">
+
+                05 — INVESTIGAÇÃO BÍBLICA
+
+            </div>
+
+
+            <h2>
+
+                A consciência humana e a lei moral.
+
+            </h2>
+
+
+            <p>
+
+                A tradição cristã também investiga
+                a relação entre a consciência humana,
+                a responsabilidade moral e a existência
+                de princípios que ultrapassam
+                as preferências individuais.
+
+                Alguns textos bíblicos nos ajudam
+                a aprofundar essa discussão.
+
+            </p>
+
+
+            <article class="texto-biblico">
+
+                <h3>
+
+                    Romanos 2:14-15
+
+                </h3>
+
+                <blockquote>
+
+                    Paulo discute a relação entre a lei,
+                    a consciência e a manifestação de
+                    exigências morais no interior
+                    do ser humano.
+
+                </blockquote>
+
+                <cite>
+
+                    LEITURA: ROMANOS 2:14-15
+
+                </cite>
+
+            </article>
+
+
+            <article class="texto-biblico">
+
+                <h3>
+
+                    Isaías 5:20
+
+                </h3>
+
+                <blockquote>
+
+                    O profeta denuncia a inversão dos
+                    critérios morais: chamar o mal de bem
+                    e o bem de mal.
+
+                </blockquote>
+
+                <cite>
+
+                    LEITURA: ISAÍAS 5:20
+
+                </cite>
+
+            </article>
+
+
+            <article class="texto-biblico">
+
+                <h3>
+
+                    Provérbios 14:12
+
+                </h3>
+
+                <blockquote>
+
+                    O texto adverte sobre a possibilidade
+                    de um caminho parecer correto aos
+                    olhos humanos e, ainda assim,
+                    conduzir à destruição.
+
+                </blockquote>
+
+                <cite>
+
+                    LEITURA: PROVÉRBIOS 14:12
+
+                </cite>
+
+            </article>
+
+
+            <div class="investigacao-box">
+
+                <span class="rotulo">
+
+                    QUESTÃO TEOLÓGICA
+
+                </span>
+
+                <h3>
+
+                    A consciência é a própria fonte da moralidade?
+
+                </h3>
+
+                <p>
+
+                    A Bíblia apresenta a consciência
+                    como uma dimensão importante da
+                    experiência moral humana.
+
+                    Mas isso significa que a consciência
+                    cria o bem e o mal, ou que ela
+                    responde a uma realidade moral
+                    que não foi criada por ela?
+
+                    Essa distinção merece uma investigação
+                    cuidadosa.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             06 — LABORATÓRIO DE REFLEXÃO
+        ========================================== -->
+
+        <section class="fundamentos-secao">
+
+            <div class="fundamentos-secao-identificacao">
+
+                06 — LABORATÓRIO DE REFLEXÃO
+
+            </div>
+
+
+            <h2>
+
+                Agora é a sua vez de pensar.
+
+            </h2>
+
+
+            <p>
+
+                Não procure apenas uma resposta pronta.
+                O objetivo é aprender a construir
+                argumentos, identificar pressupostos
+                e examinar as consequências de
+                cada posição.
+
+            </p>
+
+
+            <div class="reflexao-box">
+
+                <h3>
+
+                    DESAFIO FILOSÓFICO
+
+                </h3>
+
+                <p>
+
+                    Imagine que uma sociedade inteira
+                    considere moralmente aceitável
+                    discriminar determinado grupo
+                    de pessoas.
+
+                    Uma pessoa dessa sociedade decide
+                    questionar essa prática e afirma
+                    que ela é injusta.
+
+                </p>
+
+
+                <div class="reflexao-pergunta">
+
+                    Se a maioria acredita que algo
+                    é moralmente correto, existe
+                    algum critério que permita
+                    demonstrar que ela está errada?
+
+                </div>
+
+            </div>
+
+
+            <div class="fundamentos-grid">
+
+                <article class="fundamentos-card">
+
+                    <h3>
+
+                        Pergunta 01
+
+                    </h3>
+
+                    <p>
+
+                        Qual é a diferença entre dizer
+                        que não gosto de uma atitude
+                        e afirmar que ela é moralmente
+                        errada?
+
+                    </p>
+
+                </article>
+
+
+                <article class="fundamentos-card dourado">
+
+                    <h3>
+
+                        Pergunta 02
+
+                    </h3>
+
+                    <p>
+
+                        Uma sociedade pode estar
+                        moralmente equivocada,
+                        mesmo quando a maioria
+                        concorda com seus valores?
+
+                    </p>
+
+                </article>
+
+
+                <article class="fundamentos-card vermelho">
+
+                    <h3>
+
+                        Pergunta 03
+
+                    </h3>
+
+                    <p>
+
+                        Se não existem princípios
+                        morais objetivos, como podemos
+                        condenar racionalmente
+                        uma injustiça?
+
+                    </p>
+
+                </article>
+
+
+                <article class="fundamentos-card azul">
+
+                    <h3>
+
+                        Pergunta 04
+
+                    </h3>
+
+                    <p>
+
+                        Qual é o papel da consciência
+                        na identificação do certo
+                        e do errado?
+
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             07 — SÍNTESE
+        ========================================== -->
+
+        <section class="fundamentos-secao">
+
+            <div class="fundamentos-secao-identificacao">
+
+                07 — SÍNTESE DA UNIDADE
+
+            </div>
+
+
+            <h2>
+
+                O que precisamos levar desta investigação?
+
+            </h2>
+
+
+            <div class="fundamentos-card">
+
+                <h3>
+
+                    Quatro ideias fundamentais
+
+                </h3>
+
+                <p>
+
+                    <strong>1.</strong> Julgamentos morais
+                    não são simplesmente manifestações
+                    de gosto pessoal.
+
+                </p>
+
+                <br>
+
+                <p>
+
+                    <strong>2.</strong> A investigação
+                    ética precisa examinar os critérios
+                    utilizados para avaliar as ações humanas.
+
+                </p>
+
+                <br>
+
+                <p>
+
+                    <strong>3.</strong> A objetividade
+                    moral levanta a questão de saber
+                    se existem princípios válidos
+                    independentemente das opiniões
+                    individuais ou coletivas.
+
+                </p>
+
+                <br>
+
+                <p>
+
+                    <strong>4.</strong> A discussão sobre
+                    normas universais e gerais prepara
+                    o caminho para compreender
+                    as diferentes alternativas
+                    éticas apresentadas por Geisler.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             NAVEGAÇÃO
+        ========================================== -->
+
+        <nav class="fundamentos-navegacao">
+
+            <a href="introducao.html"
+                class="botao-anterior">
+
+                ← Unidade anterior
+
+            </a>
+
+
+            <a href="alternativas.html"
+                class="botao-proximo">
+
+                Próxima unidade →
+
+            </a>
+
+        </nav>
+
+
+    </main>
+
+
+</body>
+
+</html>
